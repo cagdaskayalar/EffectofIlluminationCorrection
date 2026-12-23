@@ -319,7 +319,7 @@ Bu tek cihazlı (iPhone 11), sabit dik düzenekli ve sekiz test sayfalı keşfed
 
 **Yazar Katkısı:** Her iki yazar (Mehmet Çağdaş Kayalarlıoğulları ve Furkan Akbaş) veri setinin hazırlanması, görüntü işleme ve istatistiksel analiz kodlarının geliştirilmesi, deneylerin yürütülmesi ve makale metninin yazımına eşit katkı sağlamıştır.
 
-**Veri ve Kod Erişilebilirliği:** Veri seti (30 görüntü), kaynak metinler, geliştirme referans maskeleri, OCR ve istatistik betikleri ile CSV çıktıları açık erişimli olarak `https://github.com/cagdaskayalar/belge-golge-bolutleme` adresinde paylaşılmıştır.
+**Veri ve Kod Erişilebilirliği:** Veri seti (30 görüntü), kaynak metinler, geliştirme referans maskeleri, OCR ve istatistik betikleri ile CSV çıktıları açık erişimli olarak `https://github.com/cagdaskayalar/EffectofIlluminationCorrection` adresinde paylaşılmıştır.
 
 ```{=typst}
 #v(0.4em)
