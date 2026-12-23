@@ -18,6 +18,7 @@ execute:
 jupyter: python3
 format:
   typst:
+    citeproc: true
     papersize: a4
     margin:
       x: 2.3cm
@@ -336,6 +337,13 @@ Bu tek cihazlı (iPhone 11), sabit dik düzenekli ve sekiz test sayfalı keşfed
 #v(0.4em)
 #set par(leading: 0.43em, spacing: 0.43em)
 #set text(size: 8.4pt)
+```
+
+# Kaynakça {.unnumbered}
+
+```{=typst}
+#set smartquote(enabled: false)
+#set par(hanging-indent: 1.5em)
 ```
 
 ::: {#refs}
