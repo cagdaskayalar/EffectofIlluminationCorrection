@@ -39,8 +39,8 @@ FIG_DIR = ROOT / "figures_kisa_en"
 DATA_DIR = ROOT / "data"
 
 SHORT_TITLE = (
-    "Effect of Illumination Correction on OCR Accuracy in Shadowed "
-    "Smartphone Photographs: An Exploratory Experiment"
+    "Comparison of Gaussian Illumination-Corrected Otsu and Direct Grayscale "
+    "OCR Pipelines in Shadowed Smartphone Photographs: An Exploratory Experiment"
 )
 
 EQUATIONS_LATEX = [
@@ -157,8 +157,8 @@ def patch_short_template_zip(src_zip: Path, dst_zip: Path):
             "illumination correction in smartphone-captured printed text images: A controlled comparison."
         )
         new_title = (
-            "Effect of illumination correction on OCR accuracy in shadowed "
-            "smartphone photographs: An exploratory experiment."
+            "Comparison of Gaussian illumination-corrected Otsu and direct grayscale "
+            "OCR pipelines in shadowed smartphone photographs: An exploratory experiment."
         )
         with zipfile.ZipFile(mid_zip, "r") as zin, zipfile.ZipFile(dst_zip, "w", zipfile.ZIP_DEFLATED) as zout:
             for item in zin.infolist():

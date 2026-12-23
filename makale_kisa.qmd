@@ -1,5 +1,5 @@
 ---
-title: "Gölgeli Telefon Fotoğraflarında Aydınlatma Düzeltmesinin OCR Doğruluğuna Etkisi: Keşfedici Bir Deney"
+title: "Gölgeli Telefon Fotoğraflarında Gauss Aydınlatma Düzeltmeli Otsu ve Doğrudan Gri Düzey OCR Hatlarının Karşılaştırılması: Keşfedici Bir Deney"
 lang: tr
 bibliography: references_kisa.bib
 csl: apa.csl
@@ -73,7 +73,7 @@ format:
 #block(fill: rgb("#F6F7F9"), inset: 9pt, radius: 3pt, stroke: 0.5pt + rgb("#D0D5DD"))[
   #set text(size: 8.8pt, lang: "en")
   #set par(leading: 0.48em, justify: true)
-  #align(center)[#text(size: 9.8pt, weight: "bold")[Effect of Illumination Correction on OCR Accuracy in Shadowed Smartphone Photographs: An Exploratory Experiment]]
+  #align(center)[#text(size: 9.8pt, weight: "bold")[Comparison of Gaussian Illumination-Corrected Otsu and Direct Grayscale OCR Pipelines in Shadowed Smartphone Photographs: An Exploratory Experiment]]
   #v(0.2em)
   #align(center)[#text(size: 10pt, weight: "bold")[Abstract]]
   #v(0.2em)
