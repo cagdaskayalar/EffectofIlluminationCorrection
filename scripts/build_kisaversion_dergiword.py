@@ -57,6 +57,8 @@ REFERENCES_SHORT_APA7: list[tuple[list[tuple[str, str]], str | None]] = [
     ([("n", "Calvo-Zaragoza, J., & Gallego, A.-J. (2019). A selectional auto-encoder approach for document image binarization. "), ("i", "Pattern Recognition, 86"), ("n", ", 37–47. ")], "https://doi.org/10.1016/j.patcog.2018.08.011"),
     ([("n", "Chaves, G. P., Vieira, T., de F. P. e Silva, G., Lins, R. D., & Simske, S. J. (2025). Binarizing photographed document images 2025: Quality, time and space assessment. In "), ("i", "Proceedings of the 2025 ACM Symposium on Document Engineering (DocEng '25)"), ("n", " (pp. 1–10). ACM. ")], "https://doi.org/10.1145/3704268.3758318"),
     ([("n", "Efron, B. (1979). Bootstrap methods: Another look at the jackknife. "), ("i", "The Annals of Statistics, 7"), ("n", "(1), 1–26. ")], "https://doi.org/10.1214/aos/1176344552"),
+    ([("n", "Evangelidis, G. D., & Psarakis, E. Z. (2008). Parametric image alignment using enhanced correlation coefficient maximization. "), ("i", "IEEE Transactions on Pattern Analysis and Machine Intelligence, 30"), ("n", "(10), 1858–1865. ")], "https://doi.org/10.1109/TPAMI.2008.113"),
+    ([("n", "Fischler, M. A., & Bolles, R. C. (1981). Random sample consensus: A paradigm for model fitting with applications to image analysis and automated cartography. "), ("i", "Communications of the ACM, 24"), ("n", "(6), 381–395. ")], "https://doi.org/10.1145/358669.358692"),
     ([("n", "Gonzalez, R. C., & Woods, R. E. (2018). "), ("i", "Digital image processing"), ("n", " (4th ed.). Pearson.")], None),
     ([("n", "Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau, D., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., van Kerkwijk, M. H., Brett, M., Haldane, A., Fernández del Río, J., Wiebe, M., Peterson, P., . . . Oliphant, T. E. (2020). Array programming with NumPy. "), ("i", "Nature, 585"), ("n", "(7825), 357–362. ")], "https://doi.org/10.1038/s41586-020-2649-2"),
     ([("n", "Hesterberg, T. C. (2015). What teachers should know about the bootstrap: Resampling in the undergraduate statistics curriculum. "), ("i", "The American Statistician, 69"), ("n", "(4), 371–386. ")], "https://doi.org/10.1080/00031305.2015.1089789"),
@@ -64,8 +66,10 @@ REFERENCES_SHORT_APA7: list[tuple[list[tuple[str, str]], str | None]] = [
     ([("n", "Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. "), ("i", "Computing in Science & Engineering, 9"), ("n", "(3), 90–95. ")], "https://doi.org/10.1109/MCSE.2007.55"),
     ([("n", "Jung, S., Hasan, M. A., & Kim, C. (2019). Water-filling: An efficient algorithm for digitized document shadow removal. In "), ("i", "Computer Vision – ACCV 2018"), ("n", " (Lecture Notes in Computer Science, Vol. 11361, pp. 398–414). Springer. ")], "https://doi.org/10.1007/978-3-030-20887-5_25"),
     ([("n", "Kittler, J., & Illingworth, J. (1985). On threshold selection using clustering criteria. "), ("i", "IEEE Transactions on Systems, Man, and Cybernetics, SMC-15"), ("n", "(5), 652–655. ")], "https://doi.org/10.1109/TSMC.1985.6313443"),
+    ([("n", "Lowe, D. G. (2004). Distinctive image features from scale-invariant keypoints. "), ("i", "International Journal of Computer Vision, 60"), ("n", "(2), 91–110. ")], "https://doi.org/10.1023/B:VISI.0000029664.99615.94"),
     ([("n", "Lu, S., Su, B., & Tan, C. L. (2010). Document image binarization using background estimation and stroke edges. "), ("i", "International Journal on Document Analysis and Recognition (IJDAR), 13"), ("n", "(4), 303–314. ")], "https://doi.org/10.1007/s10032-010-0130-8"),
     ([("n", "McKinney, W. (2010). Data structures for statistical computing in Python. In "), ("i", "Proceedings of the 9th Python in Science Conference (SciPy 2010)"), ("n", " (pp. 56–61). ")], "https://doi.org/10.25080/Majora-92bf1922-00a"),
+    ([("n", "Michalak, H., & Okarma, K. (2020). Robust combined binarization method of non-uniformly illuminated document images for alphanumerical character recognition. "), ("i", "Sensors, 20"), ("n", "(10), Article 2914. ")], "https://doi.org/10.3390/s20102914"),
     ([("n", "Navarro, G. (2001). A guided tour to approximate string matching. "), ("i", "ACM Computing Surveys, 33"), ("n", "(1), 31–88. ")], "https://doi.org/10.1145/375360.375365"),
     ([("n", "Niblack, W. (1986). "), ("i", "An introduction to digital image processing"), ("n", ". Prentice-Hall.")], None),
     ([("n", "Otsu, N. (1979). A threshold selection method from gray-level histograms. "), ("i", "IEEE Transactions on Systems, Man, and Cybernetics, 9"), ("n", "(1), 62–66. ")], "https://doi.org/10.1109/TSMC.1979.4310076"),
@@ -403,8 +407,10 @@ def build_docx():
         b.body_p(
             "Pages S01 and S02 served strictly for development (parameter selection), while S03–S10 "
             "formed the test set. Table 1 summarizes EXIF settings and luminance statistics across "
-            "the three setups for the central text body (2820 × 2935 px, excluding the top ID strip "
-            "and outer margins). In Figure 1, the raw S03 captures (a–c) are the inputs to the "
+            "the three setups. For the central part of each raw frame (10–90% of the width and "
+            "14–84% of the height; 2419 × 2822 px), it reports the mean gray level at quarter scale "
+            "and the background brightness range estimated with a Gaussian filter (σ = 31). In "
+            "Figure 1, the raw S03 captures (a–c) are the inputs to the "
             "pipeline. Cropping, deskewing, and OCR are applied to every input; illumination "
             "correction appears only in the Gaussian and morphological IC + Otsu inputs, and the "
             "global Otsu step is skipped for direct grayscale. For binarized inputs, rotation "
@@ -431,7 +437,7 @@ def build_docx():
             ])
         b.table_caption(
             "Table 1",
-            "Capture settings and central text-body luminance statistics of the 30-image dataset "
+            "Capture settings and central-region luminance statistics of the 30-image dataset "
             "(10 A4 pages × 3 setups; iPhone 11, 3024 × 4032 px; BG ratio = max BG / min BG; mean ± SD).",
         )
         b.add_src_table(
@@ -509,6 +515,13 @@ def build_docx():
             "on an equal tuning footing."
         )
         b.body_p(
+            "To allow pixel-level comparison during parameter selection, shadowed images were "
+            "aligned to the balanced-light frame of the same page using SIFT feature matching "
+            "(Lowe, 2004), RANSAC homography estimation (Fischler & Bolles, 1981), and enhanced "
+            "correlation coefficient (ECC) refinement (Evangelidis & Psarakis, 2008), and all "
+            "frames were cropped to the same text body (2820 × 2935 px). The vertical limits of "
+            "the inspection region were found by automatic text-line detection and corrected by "
+            "hand on pages where lines were clipped. "
             "For parameter selection on development pages (S01–S02), a fixed region of interest "
             "(ROI, 1880 px wide, centered on the shadow transition boundary and spanning three to "
             "four full lines of text) and pixel F1 (the harmonic mean of precision and recall with "
@@ -778,6 +791,35 @@ def build_docx():
             "harmless, when no shadow is added."
         )
 
+        b.h2("Comparison with Previous Studies")
+        b.body_p(
+            "The findings agree in direction with studies reporting that global thresholding "
+            "markedly lowers OCR performance on unevenly illuminated document photographs. On 176 "
+            "such photographs of *Lorem ipsum* text, Michalak and Okarma (2020) reported OCR "
+            "F-measures with Tesseract 4 of 0.68 for global Otsu and 0.94 for Sauvola. On the same "
+            "WEZUT dataset, Bloechle et al. (2024) reported character F-scores with Google Vision "
+            "OCR of 73.48% for global Otsu, 99.86% for Sauvola, and 99.93% for their adaptive "
+            "ZigZag method. In the present study, CER under shadow was likewise far higher for "
+            "global Otsu (64.29% and 46.35%) than for local mean, Sauvola, or illumination-corrected "
+            "Otsu (1.96–3.69%). Because the metrics (F-measure and CER), OCR engines, cameras, and "
+            "datasets differ, the values cannot be compared directly; the comparison applies only "
+            "to the direction of the effect."
+        )
+        b.body_p(
+            "The similar failure of direct grayscale input and uncorrected Otsu is consistent with "
+            "Tesseract using global Otsu by default (Michalak & Okarma, 2020; Tesseract OCR "
+            "Contributors, n.d.). This suggests that applying illumination correction or local "
+            "thresholding to shadowed smartphone images may be preferable to passing them directly "
+            "to Tesseract. Because adaptive methods perform well in the literature and local "
+            "methods produced CER close to Gaussian correction here, our contribution is not the "
+            "superiority of a particular method but a measurement of the OCR effect of classical "
+            "illumination correction on matched smartphone captures in a reference-free, "
+            "reproducible setup. Compared with broad assessments of binarization methods for "
+            "photographed documents across multiple mobile devices, quality, time, and memory "
+            "(Chaves et al., 2025), the present results are limited to one device and eight test "
+            "pages."
+        )
+
         b.h2("Limitations")
         b.body_p("Eight limitations frame the interpretation of these results:")
         b.list_item(
@@ -877,8 +919,17 @@ def build_docx():
         )
         b.body_p(
             "**Data and Code Availability:** The 30-image dataset, source texts, development "
-            "reference masks, OCR and statistics scripts, and CSV outputs are openly available at "
+            "reference masks, alignment, mask-generation, OCR, and statistics scripts, and CSV "
+            "outputs are openly available at "
             "https://github.com/cagdaskayalar/EffectofIlluminationCorrection.",
+            space_after=4,
+        )
+        b.body_p(
+            "**Declaration of Generative AI Use:** In preparing this work, the authors used "
+            "generative AI tools (Google Antigravity/Gemini and GitHub Copilot) for drafting and "
+            "language editing of the text, Turkish–English consistency, writing analysis and "
+            "document-generation scripts, and checking numerical consistency. The authors reviewed "
+            "and verified all content and take full responsibility for the publication.",
             space_after=4,
         )
 

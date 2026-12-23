@@ -17,7 +17,8 @@ Word deliverable.
   and CSV outputs
 - `figures_kisa/`: Turkish manuscript figures
 - `figures_kisa_en/`: English Word-manuscript figures
-- `scripts/`: parameter-grid, OCR, statistics, figure and Word generation scripts
+- `scripts/`: alignment, reference-mask, parameter-grid, OCR, statistics, figure and
+  Word generation scripts
 - `test_sayfalari/`: Typst source and PDFs of the printed test pages
 - `makale_kisa.pdf`: rendered manuscript
 - `kısaversiondergiword.docx`: journal-format Word output
@@ -39,6 +40,9 @@ py -m pip install -r requirements.txt
 Run commands from the repository root.
 
 ```powershell
+py scripts/run_dataset_manifest.py
+py scripts/run_alignment.py
+py scripts/run_reference_masks.py
 py scripts/run_dev_parameter_grid.py
 py scripts/run_single_image_ocr.py
 py scripts/run_short_stats.py
