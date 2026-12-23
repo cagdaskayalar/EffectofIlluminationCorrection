@@ -400,8 +400,12 @@ def build_docx():
             "capture. Each page was photographed under three setups (10 × 3 = 30 images): **(1) Balanced "
             "Light** (ISO 50–64, 1/100 s), **(2) Soft / Gradient Shadow** (dimmed ambient light; ISO "
             "800–1000, 1/17–1/20 s), and **(3) Sharp Half-Page Shadow** (ISO 80–125, 1/50 s). The "
-            "sharp half-page shadow was produced by placing a low-translucency cardboard in front "
-            "of a single desk lamp about 50 cm above the page. Because "
+            "single desk lamp remained approximately 50 cm above the page in all three setups. "
+            "The sharp half-page shadow was produced by placing low-translucency cardboard in front "
+            "of the lamp. For soft shadow, no separate shadow-casting object was used; ambient light "
+            "around the page was reduced while the illumination from the lamp retained a natural "
+            "brightness gradient. This setup did not have the fixed sharp boundary of the sharp-shadow "
+            "condition; the background range in Table 1 quantifies that gradient. Because "
             "dimmed lighting drove ISO up 12.5–20× and exposure time up 5–6×, *in addition to the "
             "shadow gradient, low-light and high-ISO image noise may also have influenced results "
             "under this setup; these effects were not measured separately*. Original HEIC images "
@@ -650,8 +654,8 @@ def build_docx():
             "HL = −54.96 pp, 95% CI [−71.84, −38.50], unadjusted exact Wilcoxon *p* = **0.0078** < 0.025)."
         )
         b.body_p(
-            "Under sharp half-page shadow, direct grayscale produced a mean CER of **44.92 ± 1.47%**; "
-            "this high whole-page CER does not locate the errors within the page; the S03 visual "
+            "Under sharp half-page shadow, direct grayscale produced a mean CER of **44.92 ± 1.47%**. "
+            "This high whole-page CER does not locate the errors within the page; the S03 visual "
             "example is consistent with a thresholding problem in the shadowed region. "
             "The Gaussian IC + Otsu pipeline reduced CER on **8/8** pages to **2.50 ± 3.28%** "
             "(median 0.77%; mean diff. **−42.42 pp**, HL = −43.13 pp, 95% CI [−44.85, −39.39], "
@@ -718,12 +722,14 @@ def build_docx():
             "Paired reference-free single-image CER (%) differences under shadow (S03–S10, *n* = 8; "
             "Impr. = number of pages on which CER decreased; "
             "negative values favor the first method; Bonferroni *α* = 0.025 for the two primary "
-            "tests). All *p*-values are unadjusted exact Wilcoxon *p*-values; the Bonferroni "
+            "tests). HL is the Hodges–Lehmann estimate; the 95% CI is a percentile bootstrap interval "
+            "for the mean page-level CER difference, from 10,000 resamples. All *p*-values are "
+            "unadjusted exact Wilcoxon *p*-values; the Bonferroni "
             "threshold applies only to the two primary tests, secondary comparisons are "
             "exploratory, and no multiple-comparison correction was applied to them.",
         )
         b.add_src_table(
-            ["Type", "Comparison (CER Diff.)", "Impr.", "Mean (pp)", "Median", "HL", "95% CI", "*p*"],
+            ["Type", "Comparison (CER Diff.)", "Impr.", "Mean (pp)", "Median", "HL", "95% CI (mean diff.)", "*p*"],
             t3_rows,
             col_widths_pct=[11, 34, 7, 9, 10, 8, 15, 8],
             font_pt=8.5,
@@ -746,12 +752,14 @@ def build_docx():
             "Limitations)."
         )
         b.body_p(
-            "Figure 3 illustrates the mechanism on sharp-shadow test page S03. On the raw grayscale "
-            "profile (panel a), global Otsu (*T* = 143) sits above the entire shadowed paper region, "
-            "turning the right half solid black (panel d; full-page single-image CER = 46.54%). After "
-            "Gaussian correction (panel b), the background flattens across the line and the "
+            "Figure 3 provides a qualitative correction example consistent with the result on "
+            "sharp-shadow test page S03. On the raw grayscale profile (panel a), global Otsu "
+            "(*T* = 143) sits above the shadowed paper region in this profile, turning the displayed "
+            "right-hand strip black (panel d; full-page single-image CER = 46.54%). After "
+            "Gaussian correction (panel b), the background flattens in the inspected section and the "
             "Otsu threshold on the normalized [0, 255] scale (*T* = 109; not directly comparable to the raw scale) "
-            "cleanly separates ink from paper across both halves (panel e; CER = 0.38%)."
+            "better preserves ink–background separation in that section (panel e; full-page CER = 0.38%). "
+            "This single section does not establish the mechanism across all pages."
         )
         b.figure(
             FIG_DIR / "fig3_qualitative_en.png",
@@ -782,7 +790,14 @@ def build_docx():
             "The comparable CER reduction with morphological closing (2.98%/3.16%) is consistent "
             "with this example, but one five-row profile cannot establish the mechanism across the "
             "full test set. Because division and min–max rescaling were not ablated separately, "
-            "gains reflect the full normalization pipeline rather than division alone. Direct "
+            "gains reflect the full normalization pipeline rather than division alone. "
+            "In the primary comparison, deskew rotation occurred after external binarization in "
+            "the Gaussian IC + Otsu pipeline but before Tesseract's internal binarization in the "
+            "direct-grayscale pipeline. Thus, the measured CER difference belongs to the complete "
+            "pipelines and the contribution of operation order is not isolated. The secondary "
+            "comparison between Gaussian IC + Otsu and uncorrected external Otsu keeps the external "
+            "thresholding order the same and therefore provides supporting but exploratory "
+            "evidence. Direct "
             "grayscale's high error aligns with the Tesseract User Manual stating that Otsu is the "
             "default internal binarizer (Tesseract OCR Contributors, n.d.), though internal "
             "intermediate masks were not exported."
