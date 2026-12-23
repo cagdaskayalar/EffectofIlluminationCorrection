@@ -55,7 +55,7 @@ REFERENCES_SHORT_APA7: list[tuple[list[tuple[str, str]], str | None]] = [
     ([("n", "Bloechle, J.-L., Hennebert, J., & Gisler, C. (2024). ZigZag: A robust adaptive approach to non-uniformly illuminated document image binarization. In "), ("i", "Proceedings of the ACM Symposium on Document Engineering 2024 (DocEng '24)"), ("n", " (pp. 1–10). ACM. ")], "https://doi.org/10.1145/3685650.3685661"),
     ([("n", "Burie, J.-C., Chazalon, J., Coustaty, M., Eskenazi, S., Luqman, M. M., Mehri, M., Nayef, N., Ogier, J.-M., Prum, S., & Rusiñol, M. (2015). ICDAR2015 competition on smartphone document capture and OCR (SmartDoc). In "), ("i", "2015 13th International Conference on Document Analysis and Recognition (ICDAR)"), ("n", " (pp. 1161–1165). IEEE. ")], "https://doi.org/10.1109/ICDAR.2015.7333943"),
     ([("n", "Calvo-Zaragoza, J., & Gallego, A.-J. (2019). A selectional auto-encoder approach for document image binarization. "), ("i", "Pattern Recognition, 86"), ("n", ", 37–47. ")], "https://doi.org/10.1016/j.patcog.2018.08.011"),
-    ([("n", "Chaves, G. P., Vieira, T., de F. P. e Silva, G., Lins, R. D., & Simske, S. J. (2025). Binarizing photographed document images 2025: Quality, time and space assessment. In "), ("i", "Proceedings of the 2025 ACM Symposium on Document Engineering (DocEng '25)"), ("n", " (pp. 1–10). ACM. ")], "https://doi.org/10.1145/3704268.3758318"),
+    ([("n", "Chaves, G. P., Vieira, T., Pereira e Silva, G. de F., Lins, R. D., & Simske, S. J. (2025). Binarizing photographed document images 2025 quality, time and space assessment. In "), ("i", "Proceedings of the 2025 ACM Symposium on Document Engineering (DocEng '25)"), ("n", " (pp. 1–10). ACM. ")], "https://doi.org/10.1145/3704268.3758318"),
     ([("n", "Efron, B. (1979). Bootstrap methods: Another look at the jackknife. "), ("i", "The Annals of Statistics, 7"), ("n", "(1), 1–26. ")], "https://doi.org/10.1214/aos/1176344552"),
     ([("n", "Evangelidis, G. D., & Psarakis, E. Z. (2008). Parametric image alignment using enhanced correlation coefficient maximization. "), ("i", "IEEE Transactions on Pattern Analysis and Machine Intelligence, 30"), ("n", "(10), 1858–1865. ")], "https://doi.org/10.1109/TPAMI.2008.113"),
     ([("n", "Fischler, M. A., & Bolles, R. C. (1981). Random sample consensus: A paradigm for model fitting with applications to image analysis and automated cartography. "), ("i", "Communications of the ACM, 24"), ("n", "(6), 381–395. ")], "https://doi.org/10.1145/358669.358692"),
@@ -77,7 +77,7 @@ REFERENCES_SHORT_APA7: list[tuple[list[tuple[str, str]], str | None]] = [
     ([("n", "Sezgin, M., & Sankur, B. (2004). Survey over image thresholding techniques and quantitative performance evaluation. "), ("i", "Journal of Electronic Imaging, 13"), ("n", "(1), 146–165. ")], "https://doi.org/10.1117/1.1631315"),
     ([("n", "Smith, R. (2007). An overview of the Tesseract OCR engine. In "), ("i", "Ninth International Conference on Document Analysis and Recognition (ICDAR 2007)"), ("n", " (pp. 629–633). IEEE. ")], "https://doi.org/10.1109/ICDAR.2007.4376991"),
     ([("n", "Souibgui, M. A., & Kessentini, Y. (2022). DE-GAN: A conditional generative adversarial network for document enhancement. "), ("i", "IEEE Transactions on Pattern Analysis and Machine Intelligence, 44"), ("n", "(3), 1180–1191. ")], "https://doi.org/10.1109/TPAMI.2020.3022406"),
-    ([("n", "Tesseract OCR Contributors. (n.d.). "), ("i", "Improving the quality of the output"), ("n", ". Tesseract User Manual. Retrieved December 23, 2026, from ")], "https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html"),
+    ([("n", "Tesseract OCR Contributors. (n.d.). "), ("i", "Improving the quality of the output"), ("n", ". Tesseract User Manual. ")], "https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html"),
     ([("n", "Wilcoxon, F. (1945). Individual comparisons by ranking methods. "), ("i", "Biometrics Bulletin, 1"), ("n", "(6), 80–83. ")], "https://doi.org/10.2307/3001968"),
 ]
 
@@ -586,7 +586,8 @@ def build_docx():
         b.body_p(
             "Table 2 summarizes reference-free single-image CER across all three setups on test pages "
             "S03–S10. Figure 2 plots paired per-page shadow CER trajectories, and Table 3 lists all "
-            "eight paired statistical comparisons."
+            "eight paired statistical comparisons. Differences between methods are reported in "
+            "percentage points (pp)."
         )
 
         m_labels = {
@@ -669,10 +670,12 @@ def build_docx():
 
         b.h2("Secondary Analyses: Uncorrected Otsu and Morphological Closing")
         b.body_p(
-            "Table 3 shows that illumination correction also outperformed external **uncorrected global "
-            "Otsu** on 8/8 pages under both shadows: Gaussian IC + Otsu lowered CER by −62.33 pp under "
-            "soft shadow (64.29% → 1.96%, *p* = 0.0078) and by −43.85 pp under sharp shadow (46.35% → "
-            "2.50%, *p* = 0.0078)."
+            "Table 3 shows that illumination correction produced a similar reduction not only "
+            "relative to Tesseract's internal grayscale thresholding but also relative to external "
+            "**uncorrected global Otsu** input. Under soft shadow, the mean difference between "
+            "Gaussian IC + Otsu and external Otsu (64.29 ± 26.70%) was −62.33 pp (8/8 pages, "
+            "*p* = 0.0078); under sharp shadow (46.35 ± 1.60%) it was −43.85 pp (8/8 pages, "
+            "*p* = 0.0078) in favor of Gaussian IC + Otsu."
         )
         b.body_p(
             "Replacing Gaussian smoothing with **morphological closing** reproduced the same pattern: "
@@ -708,6 +711,7 @@ def build_docx():
         b.table_caption(
             "Table 3",
             "Paired reference-free single-image CER (%) differences under shadow (S03–S10, *n* = 8; "
+            "Impr. = number of pages on which CER decreased; "
             "negative values favor the first method; Bonferroni *α* = 0.025 for the two primary "
             "tests). All *p*-values are unadjusted exact Wilcoxon *p*-values; the Bonferroni "
             "threshold applies only to the two primary tests, secondary comparisons are "
@@ -741,7 +745,7 @@ def build_docx():
             "profile (panel a), global Otsu (*T* = 143) sits above the entire shadowed paper region, "
             "turning the right half solid black (panel d; full-page single-image CER = 46.54%). After "
             "Gaussian correction (panel b), the background flattens across the line and the "
-            "normalized-scale Otsu threshold (*T* = 109; not directly comparable to the raw scale) "
+            "Otsu threshold on the normalized [0, 255] scale (*T* = 109; not directly comparable to the raw scale) "
             "cleanly separates ink from paper across both halves (panel e; CER = 0.38%)."
         )
         b.figure(
