@@ -550,18 +550,25 @@ def build_docx():
             "(2820 × 2935 px) removed the top ID strip and outer margins. Residual page tilt was "
             "estimated directly from each photograph using horizontal projection-profile variance "
             "on a quarter-scale Gaussian-corrected, Otsu-binarized copy (±3° in 0.1° steps) and "
-            "applied identically to all OCR inputs of that image."
+            "the same estimated angle was used for all OCR inputs of that image. In the Gaussian "
+            "IC + Otsu pipeline, rotation followed external binarization; in the direct-grayscale "
+            "pipeline, it preceded Tesseract's internal binarization."
         )
         b.body_p(
             "**OCR and CER metric.** Recognition used **Tesseract OCR 5.4.0** with the English Latin "
             "model (`lang=\"eng\"`) and dictionary modules disabled (`--oem 1 --psm 6 "
-            "-c load_system_dawg=0 -c load_freq_dawg=0`). Using Levenshtein edit distance (substitutions "
-            "*S*~*c*~, deletions *D*~*c*~, insertions *I*~*c*~) between whitespace-normalized OCR output "
-            "and the original printed source text of length *N*~*c*~, CER was computed as (Navarro, 2001):"
+            "-c load_system_dawg=0 -c load_freq_dawg=0`). Both the raw Tesseract output and the original "
+            "source text underwent the same normalization: every whitespace run (`\\s+`), including "
+            "line breaks, tabs, and repeated spaces, was replaced by one ASCII space, and leading and "
+            "trailing spaces were removed. Levenshtein edit distance (substitutions *S*~*c*~, "
+            "deletions *D*~*c*~, insertions *I*~*c*~) between those normalized strings was then used "
+            "to compute CER (Navarro, 2001):"
         )
         b.equation()
         b.body_p(
-            "When insertion errors dominate, CER can exceed 100%."
+            "*N*~*c*~ is the number of characters in the normalized source text, and all edits in the "
+            "numerator were counted on the same normalized strings. CER can exceed 100% when insertion "
+            "errors dominate."
         )
         b.body_p(
             "**Primary and secondary tests.** The sole primary hypothesis states that *Gaussian IC + "
@@ -638,7 +645,8 @@ def build_docx():
             "Table 2",
             "Reference-free single-image dictionary-disabled Tesseract 5.4.0 CER (%) summary on test "
             "pages S03–S10 (*n* = 8; lower is better; local mean and Sauvola are secondary exploratory "
-            "comparisons; balanced light is a secondary control).",
+            "descriptive comparisons without a superiority test against the Gaussian pipeline; "
+            "balanced light is a secondary control).",
         )
         b.add_src_table(
             ["Lighting Setup", "OCR Input", "Mean ± SD (%)", "Median (%)", "Min–Max (%)"],
@@ -663,7 +671,8 @@ def build_docx():
             "and large effect sizes across all eight pages."
         )
         b.body_p(
-            "Local thresholding methods were evaluated only as secondary exploratory comparisons. "
+            "Local-thresholding results were presented only as secondary, exploratory descriptive "
+            "comparisons. "
             "In Table 2, local mean produced **2.85%/2.57%** and Sauvola **3.69%/2.98%** mean CER "
             "under soft/sharp shadow, respectively; no superiority test against Gaussian IC + Otsu "
             "was performed."
@@ -924,7 +933,9 @@ def build_docx():
             "primary comparison, unadjusted *p* = 0.0078). The reduction relative to uncorrected "
             "Otsu was in the same direction but secondary and exploratory; division and min–max "
             "normalization were not isolated. The morphological IC + Otsu pipeline also produced "
-            "lower CER on all eight pages in a secondary, exploratory comparison (2.98% and 3.16%). "
+            "lower CER on all eight pages than both direct grayscale and uncorrected Otsu inputs "
+            "in secondary, exploratory comparisons under both shadow conditions (means 2.98% and "
+            "3.16%, respectively). "
             "Under balanced light, mean CER of Gaussian IC + Otsu (1.74%) was "
             "lower than that of uncorrected Otsu (6.01%), but because page-level results are "
             "sensitive to the image-processing pipeline, no firm conclusion about the benefit of "
@@ -952,13 +963,16 @@ def build_docx():
             "evaluation, and manuscript writing.",
             space_after=4,
         )
-        b.body_p(
+        p_data = b.body_p(
             "**Data and Code Availability:** The 30-image dataset, source texts, development "
             "reference masks, alignment, mask-generation, OCR, and statistics scripts, and CSV "
-            "outputs are openly available at "
-            "https://github.com/cagdaskayalar/EffectofIlluminationCorrection.",
+            "outputs are openly available at ",
             space_after=4,
         )
+        repo_url = "https://github.com/cagdaskayalar/EffectofIlluminationCorrection"
+        bd.add_hyperlink(p_data, repo_url, repo_url, bd.BODY_FONT, 11)
+        rd = p_data.add_run(".")
+        bd.set_run_font(rd, bd.BODY_FONT, 11)
         b.body_p(
             "**Declaration of Generative AI Use:** In preparing this work, the authors used "
             "generative AI tools (Google Antigravity/Gemini and GitHub Copilot) for drafting and "
