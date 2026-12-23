@@ -1,0 +1,13 @@
+.quarto/
+*_files/
+*_cache/
+.jupyter_cache/
+*.quarto_ipynb
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.docx
+
