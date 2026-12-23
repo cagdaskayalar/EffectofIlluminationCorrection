@@ -737,7 +737,10 @@ def build_docx():
             "Impr. = number of pages on which CER decreased; "
             "negative values favor the first method; Bonferroni *α* = 0.025 for the two primary "
             "tests). HL is the Hodges–Lehmann estimate; the 95% CI is a percentile bootstrap interval "
-            "for the mean page-level CER difference, from 10,000 resamples. All *p*-values are "
+            "for the mean page-level CER difference, from 10,000 resamples of the differences in the "
+            "available photographs. Because only one photograph was taken for each page–condition, "
+            "these intervals do not separately estimate same-page same-condition recapture "
+            "variability. All *p*-values are "
             "unadjusted exact Wilcoxon *p*-values; the Bonferroni "
             "threshold applies only to the two primary tests, secondary comparisons are "
             "exploratory, and no multiple-comparison correction was applied to them.",
@@ -874,9 +877,12 @@ def build_docx():
             label="• Single device and fixed setup:",
         )
         b.list_item(
-            "The test set contains *n* = 8 pages; because of this small sample size, all *p*-values "
-            "and CIs should be interpreted as exploratory.",
-            label="• Small sample and exploratory scope:",
+            "The test set contains *n* = 8 pages, with only one photograph for each "
+            "page–lighting-condition combination. All *p*-values and CIs should therefore be "
+            "interpreted as exploratory. The Table 3 bootstrap CIs are based on page-level CER "
+            "differences from the available photographs; variability from recapturing the same "
+            "page under the same condition could not be estimated separately in this design.",
+            label="• Small sample, single capture, and exploratory scope:",
         )
         b.list_item(
             "*Lorem ipsum* Latin text standardized pages, so diacritic-rich real-world documents "
@@ -912,8 +918,16 @@ def build_docx():
             "In the repository's aligned-image pipeline (`data/ocr_results.csv`), uncorrected Otsu "
             "CER for the same balanced-light pages is 1.46% on S04 and 70.69% on S05 (15.68% and "
             "22.77% in the single-image pipeline). The mean over the seven non-S05 pages is 1.52% "
-            "for Otsu and 2.59% for Gaussian IC + Otsu in the aligned pipeline, versus 3.61% and "
-            "1.99% in the single-image pipeline. Under shadow, the mean advantage of Gaussian IC + "
+            "for Otsu and 2.58% for Gaussian IC + Otsu in the aligned pipeline, versus 3.61% and "
+            "1.99% in the single-image pipeline. Thus, uncorrected Otsu has the lower average CER "
+            "in the aligned pipeline, whereas Gaussian IC + Otsu has the lower average CER in the "
+            "single-image pipeline. The pipelines also differ in preprocessing: the aligned "
+            "pipeline uses frames registered to the balanced-light image by SIFT, RANSAC, and ECC "
+            "plus a common page-specific deskew angle estimated from that reference, whereas the "
+            "single-image pipeline applies a fixed crop and an image-specific deskew estimate to "
+            "each raw frame (Section 3.3). This comparison does not identify which preprocessing "
+            "step caused the rank reversal, because stepwise ablation was not performed. Under "
+            "shadow, the mean advantage of Gaussian IC + "
             "Otsu over direct grayscale held in both pipelines (aligned: 2.18% vs. 63.03% soft, "
             "2.09% vs. 44.93% sharp).",
             label="• Sensitivity to the image pipeline:",
