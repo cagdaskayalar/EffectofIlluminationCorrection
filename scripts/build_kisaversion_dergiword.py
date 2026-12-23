@@ -59,7 +59,7 @@ REFERENCES_SHORT_APA7: list[tuple[list[tuple[str, str]], str | None]] = [
     ([("n", "Efron, B. (1979). Bootstrap methods: Another look at the jackknife. "), ("i", "The Annals of Statistics, 7"), ("n", "(1), 1–26. ")], "https://doi.org/10.1214/aos/1176344552"),
     ([("n", "Evangelidis, G. D., & Psarakis, E. Z. (2008). Parametric image alignment using enhanced correlation coefficient maximization. "), ("i", "IEEE Transactions on Pattern Analysis and Machine Intelligence, 30"), ("n", "(10), 1858–1865. ")], "https://doi.org/10.1109/TPAMI.2008.113"),
     ([("n", "Fischler, M. A., & Bolles, R. C. (1981). Random sample consensus: A paradigm for model fitting with applications to image analysis and automated cartography. "), ("i", "Communications of the ACM, 24"), ("n", "(6), 381–395. ")], "https://doi.org/10.1145/358669.358692"),
-    ([("n", "Gonzalez, R. C., & Woods, R. E. (2018). "), ("i", "Digital image processing"), ("n", " (4th ed.). Pearson.")], None),
+    ([("n", "Gonzalez, R. C., & Woods, R. E. (2018). "), ("i", "Digital image processing"), ("n", " (4th ed.). Pearson. ISBN 978-0-13-335672-4.")], None),
     ([("n", "Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau, D., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., van Kerkwijk, M. H., Brett, M., Haldane, A., Fernández del Río, J., Wiebe, M., Peterson, P., . . . Oliphant, T. E. (2020). Array programming with NumPy. "), ("i", "Nature, 585"), ("n", "(7825), 357–362. ")], "https://doi.org/10.1038/s41586-020-2649-2"),
     ([("n", "Hesterberg, T. C. (2015). What teachers should know about the bootstrap: Resampling in the undergraduate statistics curriculum. "), ("i", "The American Statistician, 69"), ("n", "(4), 371–386. ")], "https://doi.org/10.1080/00031305.2015.1089789"),
     ([("n", "Hodges, J. L., & Lehmann, E. L. (1963). Estimates of location based on rank tests. "), ("i", "The Annals of Mathematical Statistics, 34"), ("n", "(2), 598–611. ")], "https://doi.org/10.1214/aoms/1177704172"),
@@ -68,10 +68,10 @@ REFERENCES_SHORT_APA7: list[tuple[list[tuple[str, str]], str | None]] = [
     ([("n", "Kittler, J., & Illingworth, J. (1985). On threshold selection using clustering criteria. "), ("i", "IEEE Transactions on Systems, Man, and Cybernetics, SMC-15"), ("n", "(5), 652–655. ")], "https://doi.org/10.1109/TSMC.1985.6313443"),
     ([("n", "Lowe, D. G. (2004). Distinctive image features from scale-invariant keypoints. "), ("i", "International Journal of Computer Vision, 60"), ("n", "(2), 91–110. ")], "https://doi.org/10.1023/B:VISI.0000029664.99615.94"),
     ([("n", "Lu, S., Su, B., & Tan, C. L. (2010). Document image binarization using background estimation and stroke edges. "), ("i", "International Journal on Document Analysis and Recognition (IJDAR), 13"), ("n", "(4), 303–314. ")], "https://doi.org/10.1007/s10032-010-0130-8"),
-    ([("n", "McKinney, W. (2010). Data structures for statistical computing in Python. In "), ("i", "Proceedings of the 9th Python in Science Conference (SciPy 2010)"), ("n", " (pp. 56–61). ")], "https://doi.org/10.25080/Majora-92bf1922-00a"),
+    ([("n", "McKinney, W. (2010). Data structures for statistical computing in Python. In the peer-reviewed SciPy 2010 proceedings, "), ("i", "Proceedings of the 9th Python in Science Conference (SciPy 2010)"), ("n", " (pp. 56–61). ")], "https://doi.org/10.25080/Majora-92bf1922-00a"),
     ([("n", "Michalak, H., & Okarma, K. (2020). Robust combined binarization method of non-uniformly illuminated document images for alphanumerical character recognition. "), ("i", "Sensors, 20"), ("n", "(10), Article 2914. ")], "https://doi.org/10.3390/s20102914"),
     ([("n", "Navarro, G. (2001). A guided tour to approximate string matching. "), ("i", "ACM Computing Surveys, 33"), ("n", "(1), 31–88. ")], "https://doi.org/10.1145/375360.375365"),
-    ([("n", "Niblack, W. (1986). "), ("i", "An introduction to digital image processing"), ("n", ". Prentice-Hall.")], None),
+    ([("n", "Niblack, W. (1986). "), ("i", "An introduction to digital image processing"), ("n", ". Prentice-Hall. ISBN 978-0-13-480600-6.")], None),
     ([("n", "Otsu, N. (1979). A threshold selection method from gray-level histograms. "), ("i", "IEEE Transactions on Systems, Man, and Cybernetics, 9"), ("n", "(1), 62–66. ")], "https://doi.org/10.1109/TSMC.1979.4310076"),
     ([("n", "Sauvola, J., & Pietikäinen, M. (2000). Adaptive document image binarization. "), ("i", "Pattern Recognition, 33"), ("n", "(2), 225–236. ")], "https://doi.org/10.1016/S0031-3203(99)00055-2"),
     ([("n", "Sezgin, M., & Sankur, B. (2004). Survey over image thresholding techniques and quantitative performance evaluation. "), ("i", "Journal of Electronic Imaging, 13"), ("n", "(1), 146–165. ")], "https://doi.org/10.1117/1.1631315"),
@@ -369,7 +369,11 @@ def build_docx():
             "Recent smartphone-document and OCR studies continue to highlight illumination degradation "
             "as a major obstacle (Burie et al., 2015). Bloechle et al. (2024) focus on proposing a "
             "new binarization method, and Chaves et al. (2025) on comparing methods by quality, "
-            "time, and memory. This study aims to complement those comparisons by measuring, in a "
+            "time, and memory. The older references are intentionally retained to document the "
+            "original definitions and statistical foundations of the classical methods rather than "
+            "to establish recency; contemporary assessments are supplied by Bloechle et al. (2024), "
+            "Chaves et al. (2025), and Michalak and Okarma (2020). This study aims to complement "
+            "those comparisons by measuring, in a "
             "reference-free setup with matched smartphone captures of the same printed pages, how "
             "classical division-based illumination correction affects OCR error relative to "
             "Tesseract's internal thresholding and uncorrected Otsu."

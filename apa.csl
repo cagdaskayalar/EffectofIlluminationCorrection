@@ -1779,6 +1779,12 @@
         <!-- give publisher for a broadcast `interview` handled as a serial type -->
         <text variable="publisher"/>
       </else-if>
+      <else-if type="book">
+        <group delimiter=". ">
+          <text variable="publisher"/>
+          <text prefix="ISBN " variable="ISBN"/>
+        </group>
+      </else-if>
       <!-- omit serial `paper-conference` -->
       <else-if type="paper-conference"/>
       <else>
