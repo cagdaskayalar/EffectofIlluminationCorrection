@@ -53,8 +53,8 @@ script also checks the standard
 `scripts/build_kisaversion_dergiword.py` rebuilds the Word manuscript. It needs
 the journal's Word template and its helper module, which are not distributed
 here; set `WORD_HELPERS_DIR` to the folder that contains `build_dergiword.py`.
-The manuscript text is stored in the script, so apply edits there as well as in
-`makale_kisa.qmd`.
+The manuscript body is stored in the script, so apply edits there as well as in
+`makale_kisa.qmd`; the English abstract and keywords are read from the `.qmd`.
 
 ## License
 

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import copy
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -75,6 +76,17 @@ REFERENCES_SHORT_APA7: list[tuple[list[tuple[str, str]], str | None]] = [
     ([("n", "Tesseract OCR Contributors. (n.d.). "), ("i", "Improving the quality of the output"), ("n", ". Tesseract User Manual. Retrieved December 23, 2026, from ")], "https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html"),
     ([("n", "Wilcoxon, F. (1945). Individual comparisons by ranking methods. "), ("i", "Biometrics Bulletin, 1"), ("n", "(6), 80–83. ")], "https://doi.org/10.2307/3001968"),
 ]
+
+
+def read_qmd_line(label: str, keep_label: bool = False) -> str:
+    """Return the English abstract/keyword line of makale_kisa.qmd as builder markup."""
+    prefix = f"*{label}:*"
+    qmd = (ROOT / "makale_kisa.qmd").read_text(encoding="utf-8")
+    line = next(s.strip() for s in qmd.splitlines() if s.strip().startswith(prefix))
+    if not keep_label:
+        return line[len(prefix):].strip()
+    line = re.sub(r"\*([A-Za-z]+):\*", r"**\1:**", line)  # Typst bold
+    return re.sub(r"_([^_]+)_", r"*\1*", line)  # Typst italic
 
 
 def fmt_signed(val: float, dec: int = 2) -> str:
@@ -245,17 +257,12 @@ def build_docx():
             find_p("Applied sciences", kw_hdr_idx + 1),
             find_p("Architecture", kw_hdr_idx + 1),
         ]
-        kw_list = [
-            "Document binarization",
-            "Shadow",
-            "Illumination correction",
-            "Otsu thresholding",
-            "Smartphone",
-            "OCR",
-            "Character error rate",
-        ]
+        kw_list = [kw[0].upper() + kw[1:] for kw in read_qmd_line("Keywords").rstrip(".").split(", ")]
+        assert 3 <= len(kw_list) <= 5, f"Journal allows 3–5 keywords, got {len(kw_list)}"
         for el, kw in zip(kw_els, kw_list[:4]):
             replace_p_text(el, kw, bd.HEAD_FONT, 8.0)
+        for el in kw_els[len(kw_list):]:
+            body.remove(el)
         prev = kw_els[3]
         for kw in kw_list[4:]:
             extra = copy.deepcopy(kw_els[3])
@@ -263,32 +270,21 @@ def build_docx():
             prev.addnext(extra)
             prev = extra
 
-        # --- Page 1 Section 1 Right Column: Single-paragraph Abstract (150–200 words) ---
-        abstract_text = (
-            "This study examines whether division-based illumination correction before global Otsu "
-            "thresholding reduces optical character recognition (OCR) Character Error Rate (CER) in "
-            "shadowed smartphone photographs of printed text. Ten A4 pages were captured with an "
-            "iPhone 11 in a fixed perpendicular setup under balanced light, soft shadow, and sharp "
-            "half-page shadow (30 images). Parameters were selected on two development pages, and "
-            "eight test pages were evaluated with a reference-free single-image pipeline using "
-            "dictionary-disabled Tesseract 5.4.0. The primary comparison, Gaussian correction + Otsu "
-            "versus direct grayscale, used exact Wilcoxon signed-rank tests (Bonferroni α = 0.025). "
-            "Under soft/sharp shadows, mean CER fell from 57.93%/44.92% (grayscale) to 1.96%/2.50% "
-            "(8/8 pages, unadjusted p = 0.0078). The secondary comparison with uncorrected Otsu "
-            "(64.29%/46.35%) pointed the same way, and morphological closing gave 2.98%/3.16%. In "
-            "the balanced-light control, without added shadow but with a not fully uniform "
-            "background, mean CER was 6.13% (grayscale), 6.01% (Otsu), and 1.74% (Gaussian), with "
-            "uncorrected Otsu lower on two pages; because page-level results depend on the "
-            "processing pipeline, no firm benefit can be inferred there. In this exploratory "
-            "single-device study, illumination correction substantially reduced "
-            "shadowed-document CER."
-        )
-        abs_wc = len(abstract_text.split())
-        assert 150 <= abs_wc <= 200, f"Abstract word count {abs_wc} outside 150–200 target!"
-        print(f"      Abstract word count: {abs_wc} (target: 150–200) OK")
+        # --- Page 1 Section 1 Right Column: Single-paragraph Abstract (150–300 words) ---
+        abstract_text = read_qmd_line("Purpose", keep_label=True)
+        abs_wc = len(abstract_text.replace("*", "").split())
+        assert 150 <= abs_wc <= 300, f"Abstract word count {abs_wc} outside the 150–300 limit!"
+        print(f"      Abstract word count: {abs_wc} (limit: 150–300) OK")
 
         abs_el = find_p("The abstract must clearly emphasize")
-        replace_p_text(abs_el, abstract_text, bd.BODY_FONT, 10.0, justify=True)
+        replace_p_text(abs_el, "", bd.BODY_FONT, 10.0, justify=True)
+        bd.add_rich_runs(docx.text.paragraph.Paragraph(abs_el, doc), abstract_text, bd.BODY_FONT, 10.0)
+        # Keep the whole abstract in the right column; Word would otherwise balance it across both.
+        col_run = bd.OxmlElement("w:r")
+        col_break = bd.OxmlElement("w:br")
+        col_break.set(qn("w:type"), "column")
+        col_run.append(col_break)
+        abs_el.find(qn("w:pPr")).addnext(col_run)
 
         abs_idx = list(body).index(abs_el)
         for el in list(body)[abs_idx + 2 : -1]:
