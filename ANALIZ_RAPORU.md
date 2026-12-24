@@ -114,8 +114,21 @@ Metindeki tüm değerler (ortancalar, en düşük–en yüksek, S05 hariç ortal
 
 ## 5. Metin ve Biçim İncelemesi
 
-| Konum (`makale_kisa.qmd`) | Sorun | Önerilen düzeltme |
-|:--------------------------|:------|:------------------|
+Aşağıdaki satır numaraları ilk incelemedeki `makale_kisa.qmd` sürümüne aittir. Tüm maddeler düzeltilmiştir.
+
+| Konum | Sorun | Uygulanan düzeltme | Durum |
+|:------|:------|:-------------------|:-----:|
+| Satır 257 | `@tbl-istatistik 'te` → PDF'te "Tablo 3 ’te" (fazladan boşluk) | `@tbl-istatistik’te` | ✅ |
+| Satır 137 | Yumuşak gölge koşulunu anlatan cümlenin yapısı bozuk | "Bu nedenle yumuşak gölge koşulunda, belirgin gölge koşulundaki gibi konumu sabit keskin bir gölge sınırı bulunmamaktadır." | ✅ |
+| Satır 295 | Paragrafın son cümlesi ilk cümleyi tekrar ediyor | Tekrar eden cümle silindi (İngilizce karşılığı da) | ✅ |
+| Satır 137, 291, 310, 316 | "Tablo 1", "Şekil 3", "Tablo 3", "bkz. 3.3" elle yazılmış | `@tbl-veri`, `@fig-nitel`, `@tbl-istatistik`, `@sec-degerlendirme` çapraz referansları | ✅ |
+| Çeşitli | Sayfa kimlikleri ve kırpma boyutu bazen kod biçiminde (`` `S03–S10` ``) | Düz metne çevrildi | ✅ |
+| Word betiği | "Recent ... (Burie et al., 2015)" | "Studies on smartphone document capture and OCR also highlight..." | ✅ |
+| `references_kisa.bib` | `tesseract2024` girdisinde erişim tarihi yok; anahtar adı yanıltıcı | `urldate` eklendi (kaynakçada "Geliş tarihi / Retrieved 24 Aralık 2026"); anahtar `tesseractmanual` olarak değiştirildi. Belgede yayın yılı bulunmadığından APA 7'ye göre "t.y./n.d." korunmuştur. | ✅ |
+| Özet uzunluğu | TR ≈ 391, EN ≈ 442 kelime | SRC kuralına göre tek paragraf: TR 259, EN 283 kelime | ✅ |
+| Ana metin | ≈ 4.250 kelime | SRC şablonu ana metin için kelime sınırı belirtmiyor; değişiklik gerekmedi | ✅ |
+
+--------------------------|:------|:------------------|
 | Satır 257 | `@tbl-istatistik 'te` → PDF'te "Tablo 3 ’te" (fazladan boşluk) | `@tbl-istatistik’te` |
 | Satır 137 | "Bu nedenle yumuşak koşul deney düzeneğinin belirgin koşul kadar yeri sabit bir sert gölge sınırı yoktur" — cümle yapısı bozuk | "Bu nedenle yumuşak gölge koşulunda, belirgin gölge koşulundaki gibi konumu sabit keskin bir gölge sınırı bulunmamaktadır." |
 | Satır 295 | Paragrafın son cümlesi ilk cümleyi tekrar ediyor ("Bu örneklemde yerel eşikleme yöntemleri de düşük ortalama CER değerleri üretmiştir.") | Son cümle silinebilir. |
