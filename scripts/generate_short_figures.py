@@ -210,13 +210,13 @@ def make_fig3(out_path: Path, lang: str):
     outer = fig.add_gridspec(2, 1, height_ratios=[2.55, 2.75], hspace=0.33,
                              left=0.085, right=0.985, top=0.955, bottom=0.025)
     gs_top = outer[0].subgridspec(
-        4, 1, height_ratios=[0.18, 1.0, 0.18, 1.0], hspace=0.22
+        2, 2, width_ratios=[4.3, 1.0], hspace=0.40, wspace=0.04
     )
     gs_bot = outer[1].subgridspec(3, 1, hspace=0.36)
 
     # (a) Original profile
-    leg1 = fig.add_subplot(gs_top[0])
-    ax1 = fig.add_subplot(gs_top[1])
+    ax1 = fig.add_subplot(gs_top[0, 0])
+    leg1 = fig.add_subplot(gs_top[0, 1])
     ax1.plot(xs, prof_orig, color="#2C3E50", lw=0.7,
              label="Özgün gri profil $I(x)$" if lang == "tr" else "Raw grayscale profile $I(x)$")
     ax1.plot(xs, prof_bg, color="#D55E00", lw=1.4,
@@ -232,14 +232,14 @@ def make_fig3(out_path: Path, lang: str):
                   fontsize=8.6, fontweight="bold", loc="left", pad=3)
     leg1.axis("off")
     h1, l1 = ax1.get_legend_handles_labels()
-    leg1.legend(h1, l1, loc="center", frameon=False, fontsize=6.5, ncol=3,
-                borderpad=0.0, columnspacing=0.8, handlelength=1.8)
+    leg1.legend(h1, l1, loc="center left", frameon=False, fontsize=6.1,
+                borderpad=0.0, labelspacing=0.4, handlelength=1.7)
     ax1.grid(ls=":", alpha=0.45)
     ax1.tick_params(labelsize=7.4)
 
     # (b) Corrected normalized profile
-    leg2 = fig.add_subplot(gs_top[2])
-    ax2 = fig.add_subplot(gs_top[3], sharex=ax1)
+    ax2 = fig.add_subplot(gs_top[1, 0], sharex=ax1)
+    leg2 = fig.add_subplot(gs_top[1, 1])
     ax2.plot(xs, prof_norm, color="#0072B2", lw=0.7,
              label=r"Düzeltilmiş profil $I_{\mathrm{düz},G}(x)$" if lang == "tr" else r"Corrected profile $I_{\mathrm{corr},G}(x)$")
     ax2.axhline(t_norm, color="#009E73", ls="--", lw=1.15,
@@ -253,8 +253,8 @@ def make_fig3(out_path: Path, lang: str):
                   fontsize=8.6, fontweight="bold", loc="left", pad=3)
     leg2.axis("off")
     h2, l2 = ax2.get_legend_handles_labels()
-    leg2.legend(h2, l2, loc="center", frameon=False, fontsize=6.5, ncol=2,
-                borderpad=0.0, columnspacing=0.9, handlelength=1.8)
+    leg2.legend(h2, l2, loc="center left", frameon=False, fontsize=6.1,
+                borderpad=0.0, labelspacing=0.4, handlelength=1.7)
     ax2.grid(ls=":", alpha=0.45)
     ax2.tick_params(labelsize=7.4)
 
