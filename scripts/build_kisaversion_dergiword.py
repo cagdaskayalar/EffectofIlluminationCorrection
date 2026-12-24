@@ -1001,8 +1001,9 @@ def build_docx():
             "**Declaration of Generative AI Use:** In preparing this work, the authors used "
             "generative AI tools (Google Antigravity/Gemini and GitHub Copilot) for drafting and "
             "language editing of the text, Turkish–English consistency, writing analysis and "
-            "document-generation scripts, and checking numerical consistency. The authors reviewed "
-            "and verified all content and take full responsibility for the publication.",
+            "document-generation scripts, and checking numerical consistency. Both authors read "
+            "and verified all content, approved the final version, and take full responsibility "
+            "for the publication.",
             space_after=4,
         )
 
