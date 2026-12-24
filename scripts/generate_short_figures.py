@@ -209,11 +209,14 @@ def make_fig3(out_path: Path, lang: str):
     fig = plt.figure(figsize=(6.9, 6.75), dpi=300)
     outer = fig.add_gridspec(2, 1, height_ratios=[2.55, 2.75], hspace=0.33,
                              left=0.085, right=0.985, top=0.955, bottom=0.025)
-    gs_top = outer[0].subgridspec(2, 1, hspace=0.44)
+    gs_top = outer[0].subgridspec(
+        4, 1, height_ratios=[0.18, 1.0, 0.18, 1.0], hspace=0.22
+    )
     gs_bot = outer[1].subgridspec(3, 1, hspace=0.36)
 
     # (a) Original profile
-    ax1 = fig.add_subplot(gs_top[0])
+    leg1 = fig.add_subplot(gs_top[0])
+    ax1 = fig.add_subplot(gs_top[1])
     ax1.plot(xs, prof_orig, color="#2C3E50", lw=0.7,
              label="Özgün gri profil $I(x)$" if lang == "tr" else "Raw grayscale profile $I(x)$")
     ax1.plot(xs, prof_bg, color="#D55E00", lw=1.4,
@@ -227,12 +230,16 @@ def make_fig3(out_path: Path, lang: str):
     ax1.set_title("(a) Aydınlatma Düzeltmesi Öncesi 1B Parlaklık Profili (Ham Ölçek)" if lang == "tr"
                   else "(a) 1D Luminance Profile Before Correction (Raw Scale)",
                   fontsize=8.6, fontweight="bold", loc="left", pad=3)
-    ax1.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, fontsize=6.9, ncol=3, borderpad=0.25)
+    leg1.axis("off")
+    h1, l1 = ax1.get_legend_handles_labels()
+    leg1.legend(h1, l1, loc="center", frameon=False, fontsize=6.5, ncol=3,
+                borderpad=0.0, columnspacing=0.8, handlelength=1.8)
     ax1.grid(ls=":", alpha=0.45)
     ax1.tick_params(labelsize=7.4)
 
     # (b) Corrected normalized profile
-    ax2 = fig.add_subplot(gs_top[1], sharex=ax1)
+    leg2 = fig.add_subplot(gs_top[2])
+    ax2 = fig.add_subplot(gs_top[3], sharex=ax1)
     ax2.plot(xs, prof_norm, color="#0072B2", lw=0.7,
              label=r"Düzeltilmiş profil $I_{\mathrm{düz},G}(x)$" if lang == "tr" else r"Corrected profile $I_{\mathrm{corr},G}(x)$")
     ax2.axhline(t_norm, color="#009E73", ls="--", lw=1.15,
@@ -244,7 +251,10 @@ def make_fig3(out_path: Path, lang: str):
     ax2.set_title("(b) Gauss Aydınlatma Düzeltmesi Sonrası 1B Profil (Normalize [0, 255] Ölçeği)" if lang == "tr"
                   else "(b) 1D Profile After Gaussian Correction (Normalized [0, 255] Scale)",
                   fontsize=8.6, fontweight="bold", loc="left", pad=3)
-    ax2.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, fontsize=6.9, ncol=2, borderpad=0.25)
+    leg2.axis("off")
+    h2, l2 = ax2.get_legend_handles_labels()
+    leg2.legend(h2, l2, loc="center", frameon=False, fontsize=6.5, ncol=2,
+                borderpad=0.0, columnspacing=0.9, handlelength=1.8)
     ax2.grid(ls=":", alpha=0.45)
     ax2.tick_params(labelsize=7.4)
 
