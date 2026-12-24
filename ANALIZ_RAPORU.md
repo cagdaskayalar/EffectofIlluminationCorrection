@@ -32,7 +32,7 @@
 | `scripts/build_kisaversion_dergiword.py` | İngilizce dergi Word çıktısı | Gövde metni betik içinde ayrıca tutuluyor (iki kaynak → senkron riski). |
 | `data/images/` | 30 ham fotoğraf (10 sayfa × 3 koşul) | Eksiksiz. |
 | `data/aligned/`, `data/masks/` | Hizalanmış görüntüler, geliştirme maskeleri, QC | Eksiksiz. |
-| `data/*.csv` | 17 CSV | 9'u kısa makalede kullanılıyor; 8'i eski/uzun sürümden kalma (Bölüm 6.2). |
+| `data/*.csv` | 9 CSV | Hepsi kısa makalede veya üretim hattında kullanılıyor ve her birinin üretici betiği var (Bölüm 6.2). |
 | `figures_kisa/`, `figures_kisa_en/` | TR ve EN şekiller | Güncel. |
 | `test_sayfalari/` | Typst kaynakları ve basılı sayfa PDF'leri | Eksiksiz. |
 
@@ -128,43 +128,20 @@ Aşağıdaki satır numaraları ilk incelemedeki `makale_kisa.qmd` sürümüne a
 | Özet uzunluğu | TR ≈ 391, EN ≈ 442 kelime | SRC kuralına göre tek paragraf: TR 259, EN 283 kelime | ✅ |
 | Ana metin | ≈ 4.250 kelime | SRC şablonu ana metin için kelime sınırı belirtmiyor; değişiklik gerekmedi | ✅ |
 
---------------------------|:------|:------------------|
-| Satır 257 | `@tbl-istatistik 'te` → PDF'te "Tablo 3 ’te" (fazladan boşluk) | `@tbl-istatistik’te` |
-| Satır 137 | "Bu nedenle yumuşak koşul deney düzeneğinin belirgin koşul kadar yeri sabit bir sert gölge sınırı yoktur" — cümle yapısı bozuk | "Bu nedenle yumuşak gölge koşulunda, belirgin gölge koşulundaki gibi konumu sabit keskin bir gölge sınırı bulunmamaktadır." |
-| Satır 295 | Paragrafın son cümlesi ilk cümleyi tekrar ediyor ("Bu örneklemde yerel eşikleme yöntemleri de düşük ortalama CER değerleri üretmiştir.") | Son cümle silinebilir. |
-| Satır 137, 291, 310, 316 | "Tablo 1", "Şekil 3", "Tablo 3", "bkz. 3.3" elle yazılmış | Doğru; ancak tutarlılık için `@tbl-veri`, `@fig-nitel`, `@tbl-istatistik`, `@sec-...` kullanılabilir. |
-| Çeşitli | Sayfa kimlikleri bazen kod biçiminde (`` `S03–S10` ``), bazen düz metin | Tek biçime getirilmesi önerilir (düz metin). |
-| Word betiği | İngilizce literatür paragrafı "Recent smartphone-document and OCR studies ... (Burie et al., 2015)" — 2015 için "recent" uygun değil; Türkçe metinde bu ifade yok | "Smartphone-document and OCR studies also highlight..." |
-| `references_kisa.bib` | `tesseract2024` girdisinde yıl/erişim tarihi yok → kaynakçada "t.y./n.d." | `urldate` ve (varsa) `year` eklenmeli; anahtar adı da yanıltıcı. |
-| Özet uzunluğu | TR özet ≈ 391, EN özet ≈ 442 kelime | Çoğu dergi 150–300 kelime sınırı koyar; dergi kuralına göre kısaltılmalı. |
-| Ana metin | ≈ 4.250 kelime (özet, tablo ve kaynakça hariç) | Kısa makale sınırına göre kontrol edilmeli. |
-
 ---
 
 ## 6. Yeniden Üretilebilirlik ve Depo Bulguları
 
-### 6.1 README'de Eksik Adım (Önemli)
+Bu bölümdeki tüm maddeler düzeltilmiştir.
 
-README'deki yeniden üretim sırası `run_ocr_eval.py` betiğini içermiyor. Ancak:
-- `data/ocr_gt.csv` (kaynak metinler) yalnızca bu betik tarafından üretiliyor ve `run_single_image_ocr.py` ile `run_short_stats.py` buna bağımlı.
-- Sınırlılıklarda atıf yapılan `data/ocr_results.csv` de bu betikle üretiliyor.
-
-**Öneri:** `py scripts/run_ocr_eval.py` adımı `run_dev_parameter_grid.py` sonrasına eklenmeli.
-
-### 6.2 Kısa Makalede Kullanılmayan / Üreticisi Olmayan CSV'ler
-
-Aşağıdaki dosyaları depodaki hiçbir betik üretmiyor ve kısa makale kullanmıyor (uzun sürümden kalma):
-
-`alignment_sensitivity.csv`, `alignment_stats.csv`, `pixel_metrics.csv`, `pixel_metrics_4b.csv`, `roi_otsu_diagnostics.csv`, `runtime_stats.csv`, `sigma_sensitivity.csv`, `statistical_tests.csv`
-
-Hakem depoyu incelediğinde "bu dosyalar nasıl üretildi?" sorusu doğabilir. **Öneri:** Ya kaldırılmalı ya da README'de "önceki genişletilmiş analizden ek çıktılar; kısa makalede kullanılmamıştır" notuyla belgelenmeli.
-
-### 6.3 Küçük Notlar
-
-- Sistemde varsayılan `py` Python 3.14'tür ve `pytesseract` içermiyor; README'deki komutlar `py -3.12 ...` olarak yazılırsa belirsizlik ortadan kalkar.
-- `run_ocr_eval.py` içindeki "identical to makale.qmd" yorumu eski dosya adına işaret ediyor.
-- Çalışma kopyasındaki tek değişiklik (EN özet girintisi) zararsızdır; commit edilebilir.
-- Kalıcı arşiv için GitHub deposunun Zenodo ile DOI alınması, veri erişilebilirliği beyanını güçlendirir (birçok dergi kalıcı tanımlayıcı istemektedir).
+| # | Bulgu | Uygulanan düzeltme | Durum |
+|:-:|:------|:-------------------|:-----:|
+| 6.1 | README'deki yeniden üretim sırasında `run_ocr_eval.py` yoktu; oysa `data/ocr_gt.csv` (kaynak metinler) ve Sınırlılıklarda atıf yapılan `data/ocr_results.csv` yalnızca bu betikle üretiliyor | Adım `run_dev_parameter_grid.py` sonrasına eklendi ve ürettiği dosyalar README'de açıklandı | ✅ |
+| 6.2 | Önceki uzun sürümden kalan, kısa makalede kullanılmayan ve depoda üreticisi olmayan 8 CSV (`alignment_sensitivity`, `alignment_stats`, `pixel_metrics`, `pixel_metrics_4b`, `roi_otsu_diagnostics`, `runtime_stats`, `sigma_sensitivity`, `statistical_tests`) | Depodan kaldırıldı. README'ye her CSV'yi üreten betiği gösteren tablo eklendi; `data/` içindeki tüm CSV'lerin artık bir üreticisi var | ✅ |
+| 6.3 | Varsayılan `py` Python 3.14 ve `pytesseract` içermiyor | README komutları `py -3.12 ...` olarak yazıldı | ✅ |
+| 6.3 | `run_ocr_eval.py` yorumu eski `makale.qmd` adına işaret ediyordu | `makale_kisa.qmd` olarak düzeltildi | ✅ |
+| 6.3 | Çalışma kopyasındaki commit edilmemiş EN özet girintisi | Commit edildi | ✅ |
+| 6.3 | Kalıcı arşiv için Zenodo DOI önerisi | Yazarlar tarafından şimdilik uygulanmaması kararlaştırıldı; veri erişilebilirliği GitHub deposu üzerinden sağlanıyor | — |
 
 ---
 
@@ -173,19 +150,19 @@ Hakem depoyu incelediğinde "bu dosyalar nasıl üretildi?" sorusu doğabilir. *
 | Öğe | Durum |
 |:----|:-----:|
 | Başlık (TR/EN) | ✅ |
-| Yapılandırılmış özet (Amaç/Yöntem/Bulgular/Sonuç) TR + EN | ✅ (uzunluk dergiye göre kontrol edilmeli) |
+| Özet TR + EN (SRC: tek paragraf, 150–300 kelime) | ✅ (TR 259, EN 283 kelime) |
 | Anahtar kelimeler (5) | ✅ |
 | Yazar bilgileri ve kurum | ✅ |
-| ORCID numaraları | ❌ Word çıktısında yok |
+| ORCID numaraları | ⏳ Yazarlar ORCID aldıktan sonra eklenecek |
 | Etik, finansman, çıkar çatışması beyanları | ✅ |
 | Yazar katkıları | ✅ (dergi CRediT istiyorsa uyarlanmalı) |
-| Veri ve kod erişilebilirliği | ✅ (Zenodo DOI önerilir) |
+| Veri ve kod erişilebilirliği | ✅ (GitHub deposu) |
 | Yapay zekâ kullanım beyanı | ✅ |
-| Kaynakça (APA 7) | ✅ (`tesseract2024` erişim tarihi eksik) |
+| Kaynakça (APA 7) | ✅ |
 | Şekiller 300 dpi | ✅ |
 | Received/Accepted/Published alanları | Dergi tarafından doldurulacak |
-| Hedef dergi yazım kuralları (kelime sınırı, dil, şablon) | ❓ Bilgi gerekli |
-| Kapak mektubu (cover letter) | ❌ Henüz yok |
+| Hedef dergi yazım kuralları | ✅ Scientific Research Communications (SRC) şablonu uygulandı |
+| Kapak mektubu (cover letter) | — Yazarların kararıyla hazırlanmayacak |
 | Benzerlik (iThenticate) kontrolü | ❓ Teslim öncesi önerilir |
 
 ---
@@ -205,7 +182,8 @@ Hedef dergi: **Scientific Research Communications (SRC)** — şablon `SRC Manus
 | 7 | Arka bölüm başlıkları şablon sırasına göre: Authorship Contribution Statement, Conflict of Interest, Ethical Statement, Acknowledgments, Data Availability, Declaration of Generative AI Use | ✅ |
 | 8 | ORCID: betikte yapılandırılabilir; boşken simge gösterilmiyor (yazarlar ORCID aldıktan sonra eklenecek) | ✅ |
 | 9 | Şekil 3'te kesik görünen lejant metinleri düzeltildi (TR ve EN) | ✅ |
-| 10 | README: `run_ocr_eval.py` adımı, `py -3.12`, şablon yolu ve kullanılmayan CSV'lerin açıklaması | ✅ |
+| 10 | README: `run_ocr_eval.py` adımı, `py -3.12`, şablon yolu ve CSV–betik eşleşme tablosu | ✅ |
+| 11 | Kısa makalede kullanılmayan ve üreticisi olmayan 8 CSV depodan kaldırıldı | ✅ |
 
 ### Teslimden Önce Kalan İşler
 

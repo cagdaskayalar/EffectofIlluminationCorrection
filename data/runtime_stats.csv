@@ -1,7 +1,0 @@
-method,mean_ms,std_ms,median_ms,min_ms,max_ms
-otsu,4.1,0.1,4.1,4.0,4.4
-yerel,7.6,0.2,7.6,7.4,8.0
-sauvola,114.4,0.7,114.3,112.7,116.0
-gauss_otsu,544.3,7.3,542.8,534.7,565.3
-gauss_otsu_ds4,58.4,1.6,58.2,56.5,64.3
-morph_otsu,60.9,3.2,61.5,48.3,65.0

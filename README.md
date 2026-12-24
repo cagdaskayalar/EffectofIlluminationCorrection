@@ -69,14 +69,19 @@ are set at the top of the script. The manuscript body is stored in the script,
 so apply edits there as well as in `makale_kisa.qmd`; the English abstract and
 keywords are read from the `.qmd`.
 
-## Supplementary CSV files
+## Data files
 
-The following files in `data/` come from an earlier extended analysis
-(pixel-level metrics, alignment and parameter sensitivity, runtime) and are
-not used in the short manuscript; no script in this repository regenerates
-them: `alignment_sensitivity.csv`, `alignment_stats.csv`, `pixel_metrics.csv`,
-`pixel_metrics_4b.csv`, `roi_otsu_diagnostics.csv`, `runtime_stats.csv`,
-`sigma_sensitivity.csv`, `statistical_tests.csv`.
+Every CSV in `data/` is produced by a script in `scripts/`:
+
+| File | Script |
+|:-----|:-------|
+| `dataset_manifest.csv` | `run_dataset_manifest.py` |
+| `roi_boxes.csv`, `aligned/` | `run_alignment.py` |
+| `mask_stats.csv`, `masks/` | `run_reference_masks.py` |
+| `dev_parameter_grid.csv` | `run_dev_parameter_grid.py` |
+| `ocr_gt.csv`, `ocr_results.csv` | `run_ocr_eval.py` |
+| `ocr_single_image.csv` | `run_single_image_ocr.py` |
+| `ocr_single_image_balanced.csv`, `short_statistical_tests.csv` | `run_short_stats.py` |
 
 ## License
 
