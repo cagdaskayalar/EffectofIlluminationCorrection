@@ -820,9 +820,14 @@ def build_docx():
             "intermediate masks were not exported."
         )
         b.body_p(
-            "Local mean and Sauvola also produced similarly low CER values under shadow. Therefore, "
-            "the observed gain may not be unique to illumination correction; it may represent a "
-            "shared success pattern among approaches that adapt to uneven illumination."
+            "Local mean and Sauvola also produced low mean CER under shadow (Table 2). Under soft "
+            "shadow, mean CER was 1.96% for Gaussian IC + Otsu, 2.85% for local mean, and 3.69% for "
+            "Sauvola. From the unrounded means, Gaussian IC + Otsu was lower by 0.89 and 1.72 "
+            "percentage points, respectively. Under sharp shadow, the corresponding means were "
+            "2.50%, 2.57%, and 2.98%, with the Gaussian pipeline lower by 0.07 and 0.48 percentage "
+            "points. These comparisons are descriptive; no superiority or equivalence claim is "
+            "made. The findings therefore show that low CER is not unique to Gaussian illumination "
+            "correction and can also be obtained with local thresholding."
         )
         b.body_p(
             "In the balanced-light control, mean CER of Gaussian IC + Otsu (1.74%) was lower than "
@@ -948,21 +953,27 @@ def build_docx():
         b.body_p(
             "In this single-device (iPhone 11), fixed-setup, eight-test-page exploratory experiment, "
             "the pipeline combining Gaussian illumination correction and Otsu thresholding "
-            "substantially reduced dictionary-disabled Tesseract 5.4.0 CER in shadowed smartphone "
-            "photographs relative to direct grayscale input. Under the "
-            "reference-free single-image pipeline, mean CER fell from 57.93% (soft) and 44.92% (sharp) "
-            "with direct grayscale input to 1.96% and 2.50% with Gaussian IC + Otsu (8/8 pages, "
-            "primary comparison, unadjusted *p* = 0.0078). The reduction relative to uncorrected "
-            "Otsu was in the same direction but secondary and exploratory; division and min–max "
-            "normalization were not isolated. The morphological IC + Otsu pipeline also produced "
-            "lower CER on all eight pages than both direct grayscale and uncorrected Otsu inputs "
-            "in secondary, exploratory comparisons under both shadow conditions (means 2.98% and "
-            "3.16%, respectively). "
-            "Under balanced light, mean CER of Gaussian IC + Otsu (1.74%) was "
-            "lower than that of uncorrected Otsu (6.01%), but because page-level results are "
-            "sensitive to the image-processing pipeline, no firm conclusion about the benefit of "
-            "correction can be drawn for this condition. Findings remain bounded by the tested "
-            "device, *Lorem ipsum* text, fixed perpendicular rig, and single OCR engine."
+            "produced a lower CER than the direct-grayscale input pipeline in shadowed smartphone "
+            "photographs. Under the reference-free single-image evaluation, mean CER was 57.93% "
+            "and 44.92% for direct grayscale and 1.96% and 2.50% for Gaussian IC + Otsu under soft "
+            "and sharp shadow, respectively. The difference was in the same direction on all eight "
+            "test pages. This finding reflects the overall performance difference between two "
+            "complete pipelines; the separate contributions of operation order and preprocessing "
+            "steps were not isolated."
+        )
+        b.body_p(
+            "The reduction relative to uncorrected Otsu was secondary and exploratory. The low CER "
+            "values from local mean and Sauvola under shadow were also descriptive, with no "
+            "superiority or equivalence test against the Gaussian pipeline. Because balanced-light "
+            "page-level results are sensitive to the image-processing pipeline, no firm conclusion "
+            "about the benefit of correction can be drawn under that condition."
+        )
+        b.body_p(
+            "The results should be interpreted within the limits of one device, a fixed capture "
+            "setup, synthetic-text pages, one OCR engine, and a small test sample. Future studies "
+            "should isolate the contributions of individual processing steps in controlled "
+            "comparisons and evaluate different cameras, handheld images, real documents, and "
+            "additional OCR engines."
         )
 
         # =====================================================================
