@@ -1,8 +1,8 @@
-# Comparison of Gaussian Illumination-Corrected Otsu and Direct Grayscale OCR Pipelines
+# Effect of Illumination Correction on OCR Character Error Rate
 
 Reproducible short manuscript, data, figures, and analysis scripts for:
 
-**Gölgeli Telefon Fotoğraflarında Gauss Aydınlatma Düzeltmeli Otsu ve Doğrudan Gri Düzey OCR Hatlarının Karşılaştırılması: Keşfedici Bir Deney**
+**Gölgeli Telefon Fotoğraflarında Aydınlatma Düzeltmesinin OCR Karakter Hata Oranına Etkisi: Keşfedici Bir Deney**
 
 The primary manuscript is `makale_kisa.qmd`. The rendered PDF is
 `makale_kisa.pdf`; `kısaversiondergiword.docx` is the generated journal-format

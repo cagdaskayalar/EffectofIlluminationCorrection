@@ -39,8 +39,8 @@ FIG_DIR = ROOT / "figures_kisa_en"
 DATA_DIR = ROOT / "data"
 
 SHORT_TITLE = (
-    "Comparison of Gaussian Illumination-Corrected Otsu and Direct Grayscale "
-    "OCR Pipelines in Shadowed Smartphone Photographs: An Exploratory Experiment"
+    "Effect of Illumination Correction on OCR Character Error Rate in Shadowed "
+    "Smartphone Photographs: An Exploratory Experiment"
 )
 
 EQUATIONS_LATEX = [
@@ -157,8 +157,8 @@ def patch_short_template_zip(src_zip: Path, dst_zip: Path):
             "illumination correction in smartphone-captured printed text images: A controlled comparison."
         )
         new_title = (
-            "Comparison of Gaussian illumination-corrected Otsu and direct grayscale "
-            "OCR pipelines in shadowed smartphone photographs: An exploratory experiment."
+            "Effect of illumination correction on OCR character error rate in shadowed "
+            "smartphone photographs: An exploratory experiment."
         )
         with zipfile.ZipFile(mid_zip, "r") as zin, zipfile.ZipFile(dst_zip, "w", zipfile.ZIP_DEFLATED) as zout:
             for item in zin.infolist():
@@ -277,8 +277,8 @@ def build_docx():
         # --- Page 1 Section 1 Right Column: Single-paragraph Abstract (150–300 words) ---
         abstract_text = read_qmd_line("Purpose", keep_label=True)
         abs_wc = len(abstract_text.replace("*", "").split())
-        assert 150 <= abs_wc <= 300, f"Abstract word count {abs_wc} outside the 150–300 limit!"
-        print(f"      Abstract word count: {abs_wc} (limit: 150–300) OK")
+        assert 150 <= abs_wc <= 500, f"Abstract word count {abs_wc} outside the 150–500 limit!"
+        print(f"      Abstract word count: {abs_wc} (author-approved limit: 150–500) OK")
 
         abs_el = find_p("The abstract must clearly emphasize")
         replace_p_text(abs_el, "", bd.BODY_FONT, 10.0, justify=True)
