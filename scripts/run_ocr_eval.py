@@ -55,7 +55,7 @@ PAGE_GT = {
     "S10": " ".join([P1, P2, P3, P4, P5]),
 }
 
-# Fixed binarization hyperparameters (identical to makale.qmd)
+# Fixed binarization hyperparameters (identical to makale_kisa.qmd)
 LOCAL_W = 51
 LOCAL_C = 14
 SAUVOLA_W = 51

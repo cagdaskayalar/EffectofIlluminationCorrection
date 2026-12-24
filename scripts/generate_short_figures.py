@@ -210,7 +210,7 @@ def make_fig3(out_path: Path, lang: str):
     outer = fig.add_gridspec(2, 1, height_ratios=[2.55, 2.75], hspace=0.33,
                              left=0.085, right=0.985, top=0.955, bottom=0.025)
     gs_top = outer[0].subgridspec(
-        2, 2, width_ratios=[4.3, 1.0], hspace=0.40, wspace=0.04
+        2, 2, width_ratios=[3.3, 1.7], hspace=0.40, wspace=0.04
     )
     gs_bot = outer[1].subgridspec(3, 1, hspace=0.36)
 
@@ -276,6 +276,11 @@ def make_fig3(out_path: Path, lang: str):
         for sp in ax.spines.values():
             sp.set_edgecolor("#555555")
             sp.set_linewidth(0.6)
+
+    fig.canvas.draw()
+    fig_w = fig.bbox.width
+    for leg_ax in (leg1, leg2):
+        assert leg_ax.get_legend().get_window_extent().x1 <= fig_w, "Figure 3 legend is clipped"
 
     fig.savefig(out_path, dpi=300, facecolor="white")
     plt.close(fig)

@@ -1,11 +1,11 @@
 """
 Builds kısaversiondergiword.docx from the official Scientific Research Communications (SRC)
-Word template with the concise, single-claim English short-version manuscript matching
-makale_kisa.qmd / kısaversion.pdf / kısaversion.md 1:1.
+Word template (SRC Manuscript_Template_2025-OTH.docx) with the English manuscript matching
+makale_kisa.qmd. Set SRC_TEMPLATE_DOCX to the template path if it differs from the helper's.
 
 Outputs:
-  - kısaversiondergiword.docx (uses 300-DPI English figures from scratch/kisa_figs_en/)
-Does NOT modify makale.qmd, makale_kisa.qmd, dergiword.docx, or any data/*.csv file.
+  - kısaversiondergiword.docx (uses 300-DPI English figures from figures_kisa_en/)
+Does NOT modify makale_kisa.qmd or any data/*.csv file.
 """
 
 from __future__ import annotations
@@ -37,6 +37,15 @@ import build_dergiword as bd
 OUT_DOCX = ROOT / "kısaversiondergiword.docx"
 FIG_DIR = ROOT / "figures_kisa_en"
 DATA_DIR = ROOT / "data"
+TEMPLATE_DOCX = Path(os.environ.get("SRC_TEMPLATE_DOCX", bd.TEMPLATE_DOCX))
+
+# ORCID iDs (e.g. "0000-0002-1825-0097"); an empty value omits the ORCID icon.
+ORCID_KAYALARLIOGULLARI = ""
+ORCID_AKBAS = ""
+
+# SRC template: captions Book Antiqua 11 (before 0, after 6); table text Book Antiqua 10.
+CAPTION_PT = 11
+TABLE_PT = 10
 
 SHORT_TITLE = (
     "Effect of Illumination Correction on OCR Character Error Rate in Shadowed "
@@ -77,7 +86,7 @@ REFERENCES_SHORT_APA7: list[tuple[list[tuple[str, str]], str | None]] = [
     ([("n", "Sezgin, M., & Sankur, B. (2004). Survey over image thresholding techniques and quantitative performance evaluation. "), ("i", "Journal of Electronic Imaging, 13"), ("n", "(1), 146–165. ")], "https://doi.org/10.1117/1.1631315"),
     ([("n", "Smith, R. (2007). An overview of the Tesseract OCR engine. In "), ("i", "Ninth International Conference on Document Analysis and Recognition (ICDAR 2007)"), ("n", " (pp. 629–633). IEEE. ")], "https://doi.org/10.1109/ICDAR.2007.4376991"),
     ([("n", "Souibgui, M. A., & Kessentini, Y. (2022). DE-GAN: A conditional generative adversarial network for document enhancement. "), ("i", "IEEE Transactions on Pattern Analysis and Machine Intelligence, 44"), ("n", "(3), 1180–1191. ")], "https://doi.org/10.1109/TPAMI.2020.3022406"),
-    ([("n", "Tesseract OCR Contributors. (n.d.). "), ("i", "Improving the quality of the output"), ("n", ". Tesseract User Manual. ")], "https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html"),
+    ([("n", "Tesseract OCR Contributors. (n.d.). "), ("i", "Improving the quality of the output"), ("n", ". Tesseract User Manual. Retrieved December 24, 2026, from ")], "https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html"),
     ([("n", "Wilcoxon, F. (1945). Individual comparisons by ranking methods. "), ("i", "Biometrics Bulletin, 1"), ("n", "(6), 80–83. ")], "https://doi.org/10.2307/3001968"),
 ]
 
@@ -91,6 +100,70 @@ def read_qmd_line(label: str, keep_label: bool = False) -> str:
         return line[len(prefix):].strip()
     line = re.sub(r"\*([A-Za-z]+):\*", r"**\1:**", line)  # Typst bold
     return re.sub(r"_([^_]+)_", r"*\1*", line)  # Typst italic
+
+
+def read_qmd_en_abstract() -> str:
+    """Return the single-paragraph English abstract of makale_kisa.qmd as builder markup."""
+    lines = (ROOT / "makale_kisa.qmd").read_text(encoding="utf-8").splitlines()
+    start = next(i for i, s in enumerate(lines) if "[Abstract]]" in s)
+    end = next(i for i in range(start, len(lines)) if lines[i].strip().startswith("*Keywords:*"))
+    paras = [s.strip() for s in lines[start + 1 : end] if s.strip() and not s.strip().startswith("#")]
+    if len(paras) != 1:
+        raise ValueError(f"Expected one English abstract paragraph, found {len(paras)}")
+    return re.sub(r"_([^_]+)_", r"*\1*", paras[0])  # Typst italic -> builder italic
+
+
+class SrcDocBuilder(bd.DocBuilder):
+    """DocBuilder with caption and reference spacing taken from the SRC template."""
+
+    def table_caption(self, label: str, text: str):
+        p = super().table_caption(label, "")
+        for r in list(p.runs)[1:]:
+            r._r.getparent().remove(r._r)
+        pf = p.paragraph_format
+        pf.space_before = bd.Pt(0)
+        pf.space_after = bd.Pt(6)
+        p.runs[0].font.size = bd.Pt(CAPTION_PT)
+        bd.add_rich_runs(p, text, bd.BODY_FONT, CAPTION_PT)
+        return p
+
+    def figure(self, img_path: Path, width_cm: float, label: str, caption: str):
+        super().figure(img_path, width_cm, label, "")
+        p_cap = docx.text.paragraph.Paragraph(self.anchor.getprevious(), self.doc)
+        p_cap.paragraph_format.space_after = bd.Pt(6)
+        p_cap.runs[0].font.size = bd.Pt(CAPTION_PT)
+        bd.add_rich_runs(p_cap, caption, bd.BODY_FONT, CAPTION_PT)
+
+    def equation(self):
+        super().equation()
+        tbl = self.anchor.getprevious().getprevious()
+        for r in tbl.findall(f".//{{{bd.W_NS}}}tc")[-1].iter(qn("w:r")):
+            sz = r.find(f"{qn('w:rPr')}/{qn('w:sz')}")
+            if sz is not None:
+                sz.set(qn("w:val"), str(CAPTION_PT * 2))
+
+    def add_src_table(self, *args, **kwargs):
+        kwargs["font_pt"] = TABLE_PT
+        return super().add_src_table(*args, **kwargs)
+
+    def reference_entry(self, parts, doi_url=None):
+        p = self._new_p()
+        p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        pf = p.paragraph_format
+        pf.left_indent = bd.Cm(1.3)
+        pf.first_line_indent = bd.Cm(-1.3)
+        pf.space_before = bd.Pt(0)
+        pf.space_after = bd.Pt(6)
+        pf.line_spacing = 1.0
+        for kind, txt in parts:
+            r = p.add_run(txt)
+            bd.set_run_font(r, bd.BODY_FONT, 11, italic=(kind == "i"))
+        if doi_url:
+            bd.add_hyperlink(p, doi_url, doi_url, bd.BODY_FONT, 11)
+
+    def declaration(self, title: str, text: str):
+        self.h1(title, numbered=False)
+        return self.body_p(text)
 
 
 def fmt_signed(val: float, dec: int = 2) -> str:
@@ -182,7 +255,7 @@ def build_docx():
     print("[2/3] Assembling kısaversiondergiword.docx from official SRC template...")
     with tempfile.TemporaryDirectory() as td:
         patched_tpl = Path(td) / "tpl_short.docx"
-        patch_short_template_zip(bd.TEMPLATE_DOCX, patched_tpl)
+        patch_short_template_zip(TEMPLATE_DOCX, patched_tpl)
         doc = docx.Document(str(patched_tpl))
         body = doc.element.body
 
@@ -194,28 +267,35 @@ def build_docx():
         bd.set_run_font(rt, bd.HEAD_FONT, 16, bold=False)
 
         orig_author_runs = body[3].findall(qn("w:r"))
-        orcid_draw_1 = copy.deepcopy(orig_author_runs[5])
-        orcid_draw_2 = copy.deepcopy(orig_author_runs[14])
+
+        def orcid_run(src_run, orcid: str):
+            if not orcid:
+                return None
+            run = copy.deepcopy(src_run)
+            link = run.find(".//{http://schemas.openxmlformats.org/drawingml/2006/main}hlinkClick")
+            rid = link.get(qn("r:id"))
+            doc.part.rels[rid]._target = f"https://orcid.org/{orcid}"
+            return run
+
+        orcid_draw_1 = orcid_run(orig_author_runs[5], ORCID_KAYALARLIOGULLARI)
+        orcid_draw_2 = orcid_run(orig_author_runs[14], ORCID_AKBAS)
         p_auth = docx.text.paragraph.Paragraph(body[3], doc)
         for r in list(p_auth._p.findall(qn("w:r"))):
             p_auth._p.remove(r)
-        for text, sup in [
-            ("Mehmet Çağdaş Kayalarlıoğulları", False),
-            ("1", True),
-            ("*", False),
-            (" ", False),
-        ]:
-            ra = p_auth.add_run(text)
-            bd.set_run_font(ra, bd.HEAD_FONT, 11)
-            if sup:
-                ra.font.superscript = True
-        p_auth._p.append(orcid_draw_1)
-        for text, sup in [(", Furkan Akbaş", False), ("1", True), (" ", False)]:
-            ra = p_auth.add_run(text)
-            bd.set_run_font(ra, bd.HEAD_FONT, 11)
-            if sup:
-                ra.font.superscript = True
-        p_auth._p.append(orcid_draw_2)
+        author_parts = [
+            ([("Mehmet Çağdaş Kayalarlıoğulları", False), ("1", True), ("*", False)], orcid_draw_1),
+            ([(", Furkan Akbaş", False), ("1", True)], orcid_draw_2),
+        ]
+        for parts, orcid_el in author_parts:
+            if orcid_el is not None:
+                parts = parts + [(" ", False)]
+            for text, sup in parts:
+                ra = p_auth.add_run(text)
+                bd.set_run_font(ra, bd.HEAD_FONT, 11)
+                if sup:
+                    ra.font.superscript = True
+            if orcid_el is not None:
+                p_auth._p.append(orcid_el)
 
         p_aff = docx.text.paragraph.Paragraph(body[5], doc)
         for r in list(p_aff._p.findall(qn("w:r"))):
@@ -275,27 +355,30 @@ def build_docx():
             prev = extra
 
         # --- Page 1 Section 1 Right Column: Single-paragraph Abstract (150–300 words) ---
-        abstract_text = read_qmd_line("Purpose", keep_label=True)
+        abstract_text = read_qmd_en_abstract()
         abs_wc = len(abstract_text.replace("*", "").split())
-        assert 150 <= abs_wc <= 500, f"Abstract word count {abs_wc} outside the 150–500 limit!"
-        print(f"      Abstract word count: {abs_wc} (author-approved limit: 150–500) OK")
+        assert 150 <= abs_wc <= 300, f"Abstract word count {abs_wc} outside the SRC 150–300 limit!"
+        print(f"      Abstract word count: {abs_wc} (SRC limit: 150–300) OK")
 
         abs_el = find_p("The abstract must clearly emphasize")
         replace_p_text(abs_el, "", bd.BODY_FONT, 10.0, justify=True)
         bd.add_rich_runs(docx.text.paragraph.Paragraph(abs_el, doc), abstract_text, bd.BODY_FONT, 10.0)
-        # Keep the whole abstract in the right column; Word would otherwise balance it across both.
+        # Keep the Abstract heading and text in the right column, as in the template; Word would
+        # otherwise balance a long abstract across both columns.
         col_run = bd.OxmlElement("w:r")
         col_break = bd.OxmlElement("w:br")
         col_break.set(qn("w:type"), "column")
         col_run.append(col_break)
-        abs_el.find(qn("w:pPr")).addnext(col_run)
+        abs_head_el = abs_el.getprevious()
+        assert "Abstract" in "".join(abs_head_el.itertext())
+        abs_head_el.find(qn("w:pPr")).addnext(col_run)
 
         abs_idx = list(body).index(abs_el)
         for el in list(body)[abs_idx + 2 : -1]:
             body.remove(el)
         final_sectPr = body[-1]
 
-        b = bd.DocBuilder(doc, final_sectPr, ommls)
+        b = SrcDocBuilder(doc, final_sectPr, ommls)
 
         # =====================================================================
         # 1. INTRODUCTION
@@ -321,8 +404,8 @@ def build_docx():
         )
         b.body_p(
             "The primary research question is whether a pipeline combining Gaussian illumination "
-            "correction with global Otsu reduces dictionary-disabled Tesseract 5.4.0 Character Error "
-            "Rate (CER) in shadowed smartphone photographs relative to a direct-grayscale pipeline. "
+            "correction (IC) with global Otsu reduces dictionary-disabled Tesseract 5.4.0 character error "
+            "rate (CER) in shadowed smartphone photographs relative to a direct-grayscale pipeline. "
             "Because deskewing and thresholding occur in different orders, the primary comparison "
             "evaluates the total performance difference between the complete pipelines, not the "
             "isolated effect of illumination correction. In the secondary, exploratory comparison, "
@@ -369,7 +452,7 @@ def build_docx():
             "because of training-data requirements and our focus on training-free classical baselines."
         )
         b.body_p(
-            "Recent smartphone-document and OCR studies continue to highlight illumination degradation "
+            "Studies on smartphone document capture and OCR also highlight illumination degradation "
             "as a major obstacle (Burie et al., 2015). Bloechle et al. (2024) focus on proposing a "
             "new binarization method, and Chaves et al. (2025) on comparing methods by quality, "
             "time, and memory. The older references are intentionally retained to document the "
@@ -487,7 +570,7 @@ def build_docx():
         )
         b.list_item(
             "A single global threshold *T*~Otsu~ maximizing between-class variance classifies pixels "
-            "as ink (1) or paper (0) (Otsu, 1979):",
+            "as ink (1) or paper (0) (Eq. 1; Otsu, 1979):",
             label="2. Uncorrected Global Otsu:",
         )
         b.equation()
@@ -496,7 +579,7 @@ def build_docx():
             "Gaussian low-pass filter (*σ* = 100; on 8-bit `uint8` images with `ksize = (0, 0)`, "
             "OpenCV generates a 601 × 601 px kernel; Gonzalez & Woods, 2018; Lu et al., 2010). The "
             "image is divided pixel-wise in `float32` by *L̂*~*G*~(*x*, *y*) + *ε* (*ε* = 1), "
-            "rescaled to [0, 255] via full min–max normalization, and binarized with global Otsu:",
+            "rescaled to [0, 255] via full min–max normalization, and binarized with global Otsu (Eq. 2):",
             label="3. Gaussian Illumination Correction + Otsu (Gaussian IC + Otsu):",
         )
         b.equation()
@@ -504,7 +587,7 @@ def build_docx():
             "To verify that gains do not depend on a single background estimator, background "
             "illumination is alternatively estimated via morphological closing (*I* • *S*~*r*~) "
             "using an elliptical structuring element (*r* = 20, 41 × 41 px), followed by identical "
-            "division, min–max normalization, and global Otsu (Gonzalez & Woods, 2018):",
+            "division, min–max normalization, and global Otsu (Eq. 3; Gonzalez & Woods, 2018):",
             label="4. Morphological Closing + Otsu (Morphological IC + Otsu):",
         )
         b.equation()
@@ -527,9 +610,9 @@ def build_docx():
         )
         b.body_p(
             "To allow pixel-level comparison during parameter selection, shadowed images were "
-            "aligned to the balanced-light frame of the same page using SIFT feature matching "
-            "(Lowe, 2004), RANSAC homography estimation (Fischler & Bolles, 1981), and enhanced "
-            "correlation coefficient (ECC) refinement (Evangelidis & Psarakis, 2008), and all "
+            "aligned to the balanced-light frame of the same page using scale-invariant feature "
+            "transform (SIFT) matching (Lowe, 2004), random sample consensus (RANSAC) homography "
+            "estimation (Fischler & Bolles, 1981), and enhanced correlation coefficient (ECC) refinement (Evangelidis & Psarakis, 2008), and all "
             "frames were cropped to the same text body (2820 × 2935 px). The vertical limits of "
             "the inspection region were found by automatic text-line detection and corrected by "
             "hand on pages where lines were clipped. "
@@ -565,7 +648,7 @@ def build_docx():
             "line breaks, tabs, and repeated spaces, was replaced by one ASCII space, and leading and "
             "trailing spaces were removed. Levenshtein edit distance (substitutions *S*~*c*~, "
             "deletions *D*~*c*~, insertions *I*~*c*~) between those normalized strings was then used "
-            "to compute CER (Navarro, 2001):"
+            "to compute CER (Eq. 4; Navarro, 2001):"
         )
         b.equation()
         b.body_p(
@@ -748,7 +831,7 @@ def build_docx():
         b.add_src_table(
             ["Type", "Comparison (CER Diff.)", "Impr.", "Mean (pp)", "Median", "HL", "95% CI (mean diff.)", "*p*"],
             t3_rows,
-            col_widths_pct=[11, 34, 7, 9, 10, 8, 15, 8],
+            col_widths_pct=[13, 30, 8, 9, 10, 9, 13, 8],
             font_pt=8.5,
         )
 
@@ -828,8 +911,7 @@ def build_docx():
             "percentage points, respectively. Under sharp shadow, the corresponding means were "
             "2.50%, 2.57%, and 2.98%, with the Gaussian pipeline lower by 0.07 and 0.48 percentage "
             "points. These comparisons are descriptive; no superiority or equivalence claim is "
-            "made. The findings therefore show that low CER is not unique to Gaussian illumination "
-            "correction and can also be obtained with local thresholding."
+            "made."
         )
         b.body_p(
             "In the balanced-light control, mean CER of Gaussian IC + Otsu (1.74%) was lower than "
@@ -979,47 +1061,42 @@ def build_docx():
         )
 
         # =====================================================================
-        # DECLARATIONS
+        # BACK MATTER (unnumbered sections in SRC template order)
         # =====================================================================
-        b.h1("Declarations", numbered=False)
-        b.body_p(
-            "**Ethics Statement:** This study involves no human or animal participants and relies "
-            "exclusively on original text sheets printed by the authors; ethical approval is not required.",
-            space_after=4,
+        b.declaration(
+            "Authorship Contribution Statement",
+            "Both authors (Mehmet Çağdaş Kayalarlıoğulları and Furkan Akbaş) contributed equally to "
+            "the conceptualization, dataset preparation, software implementation, experimental "
+            "evaluation, and manuscript preparation. Both authors have read and approved the final "
+            "manuscript.",
         )
-        b.body_p("**Funding:** This research received no external funding.", space_after=4)
-        b.body_p(
-            "**Conflict of Interest:** The authors declare no conflicts of interest.",
-            space_after=4,
+        b.declaration("Conflict of Interest", "The authors declare no conflict of interest.")
+        b.declaration(
+            "Ethical Statement",
+            "This study involves no human or animal participants and relies exclusively on original "
+            "text sheets printed by the authors; ethical approval is not required.",
         )
-        b.body_p(
-            "**Author Contributions:** Both authors (Mehmet Çağdaş Kayalarlıoğulları and Furkan Akbaş) "
-            "contributed equally to dataset preparation, software implementation, experimental "
-            "evaluation, and manuscript writing.",
-            space_after=4,
-        )
-        p_data = b.body_p(
-            "**Data and Code Availability:** The 30-image dataset, source texts, development "
-            "reference masks, alignment, mask-generation, OCR, and statistics scripts, and CSV "
-            "outputs are openly available at ",
-            space_after=4,
+        b.declaration("Acknowledgments", "This research received no external funding.")
+        p_data = b.declaration(
+            "Data Availability",
+            "The 30-image dataset, source texts, development reference masks, alignment, "
+            "mask-generation, OCR, and statistics scripts, and CSV outputs are openly available at ",
         )
         repo_url = "https://github.com/cagdaskayalar/EffectofIlluminationCorrection"
         bd.add_hyperlink(p_data, repo_url, repo_url, bd.BODY_FONT, 11)
         rd = p_data.add_run(".")
         bd.set_run_font(rd, bd.BODY_FONT, 11)
-        b.body_p(
-            "**Declaration of Generative AI Use:** In preparing this work, the authors used "
-            "generative AI tools (Google Antigravity/Gemini and GitHub Copilot) for drafting and "
-            "language editing of the text, Turkish–English consistency, writing analysis and "
-            "document-generation scripts, and checking numerical consistency. Both authors read "
-            "and verified all content, approved the final version, and take full responsibility "
-            "for the publication.",
-            space_after=4,
+        b.declaration(
+            "Declaration of Generative AI Use",
+            "In preparing this work, the authors used generative AI tools (Google Antigravity/Gemini "
+            "and GitHub Copilot) for drafting and language editing of the text, Turkish–English "
+            "consistency, writing analysis and document-generation scripts, and checking numerical "
+            "consistency. Both authors read and verified all content, approved the final version, "
+            "and take full responsibility for the publication.",
         )
 
         # =====================================================================
-        # REFERENCES (24 alphabetized APA 7 entries with clickable DOIs/URLs)
+        # REFERENCES (28 alphabetized APA 7 entries with clickable DOIs/URLs)
         # =====================================================================
         b.h1("References", numbered=False)
         for parts, doi_url in REFERENCES_SHORT_APA7:
