@@ -47,339 +47,927 @@ format:
         #set math.equation(numbering: "(1)")
 ---
 
+
+
+
 ```{=typst}
+
 #align(center)[
+
   #text(size: 10pt)[
+
     Mehmet Çağdaş Kayalarlıoğulları#super[1\* #link("https://orcid.org/0009-0000-2793-7328")[#text(fill: rgb("#A6CE39"))[ORCID]]],
+
     Furkan Akbaş#super[1 #link("https://orcid.org/0009-0003-3225-1947")[#text(fill: rgb("#A6CE39"))[ORCID]]]
+
   ]
+
   #v(0.2em)
+
   #text(size: 8.8pt)[#super[1]İzmir Kâtip Çelebi Üniversitesi, Fen Bilimleri Enstitüsü, Yazılım Mühendisliği Anabilim Dalı, 35620, İzmir, Türkiye]
+
   #v(0.15em)
+
   #text(size: 8.5pt)[#super[\*]Sorumlu yazar (E-posta: cagdaskaya\@hotmail.com)]
+
   #v(0.6em)
+
 ]
+
+
+
+// NOT: scripts/run_extended_experiments.py çalıştırıldıktan sonra konsolda yazdırılan
+
+// SUMMARY FOR ABSTRACT / OZET SYNC değerleri ile Özet ve Abstract içindeki sayıları güncelleyin.
 
 #block(fill: rgb("#F6F7F9"), inset: 9pt, radius: 3pt, stroke: 0.5pt + rgb("#D0D5DD"))[
+
   #set text(size: 8.0pt, lang: "tr")
+
   #set par(leading: 0.48em, justify: true)
+
   #align(center)[#text(size: 10pt, weight: "bold")[Özet]]
-  #v(0.25em)
-  Akıllı telefonla fotoğraflanan basılı sayfalara düşen gölgeler optik karakter tanıma (OCR) doğruluğunu düşürebilmektedir. Bu keşfedici çalışmada, Gauss aydınlatma düzeltmesi (AD) ile küresel Otsu eşiklemesini birleştiren işlem hattı, doğrudan gri düzey girdi hattıyla karakter hata oranı (CER) açısından karşılaştırılmıştır. Farklı yazı tipi, punto ve düzenlere sahip on basılı A4 sayfası, tek bir iPhone 11 ile sabit ve sayfaya dik bir düzenekte dengeli ışık, yumuşak gölge ve belirgin yarı sayfa gölgesi koşullarında fotoğraflanmıştır (30 görüntü). İki sayfa parametre seçimine ayrılmış, sekiz test sayfası sözlük desteği kapatılmış Tesseract 5.4.0 ile referanssız tek görüntü hattında değerlendirilmiştir. Birincil karşılaştırmalarda sayfa bazında eşleştirilmiş CER değerleri iki yönlü kesin Wilcoxon işaretli sıra testiyle ve Bonferroni düzeltmeli α = 0,025 eşiğine göre sınanmıştır; düzeltmesiz Otsu, morfolojik AD + Otsu ve dengeli ışık karşılaştırmaları ikincil ve keşfedicidir. Yumuşak ve belirgin gölgede ortalama CER, doğrudan gri düzey hattında sırasıyla %57,93 ve %44,92, Gauss AD + Otsu hattında ise %1,96 ve %2,50 olmuştur. Ortalama farklar −55,97 ve −42,42 yüzde puanıdır (%95 bootstrap güven aralıkları [−71,84; −38,50] ve [−44,85; −39,39]); Gauss AD + Otsu her iki koşulda sekiz test sayfasının tamamında daha düşük CER üretmiştir (her iki testte kesin _p_ = 0,0078). Morfolojik AD + Otsu hattının ortalama CER’i %2,98 ve %3,16’dır. Dengeli ışıkta ortalama CER doğrudan gri düzeyde %6,13, Gauss AD + Otsu’da %1,74 olmuş; ancak düzeltmesiz Otsu iki sayfada Gauss AD + Otsu’dan daha düşük hata vermiştir. Bu fark iki tamamlanmış işlem hattının toplam farkını yansıtmaktadır; tek tek adımların katkıları ayrıştırılmamış ve gölgesiz görüntüler için kesin bir sonuca ulaşılamamıştır. Bulgular tek cihaz, sabit çekim düzeni ve sekiz test sayfasıyla sınırlıdır.
 
   #v(0.25em)
+
+  Akıllı telefonla çekilen basılı sayfalardaki gölgeler optik karakter tanıma (OCR) başarımını düşürebilir. Bu keşfedici çalışmada Gauss aydınlatma düzeltmesi (AD) + küresel Otsu, doğrudan gri düzey girişiyle karşılaştırılmıştır. On A4 sayfası tek iPhone 11 ile dengeli ışık, yumuşak gölge (düşük ışık gradyanı) ve belirgin yarı sayfa gölgesi altında çekilmiştir (30 görüntü). İki sayfa parametre seçimine ayrılmış; sekiz test sayfası, tüm girdiler için ortak ikilileştirme öncesi eğim düzeltmesiyle sözlüksüz Tesseract 5.4.0 hattında değerlendirilmiştir. Birincil testlerde kesin Wilcoxon ve Bonferroni α = 0,025 kullanılmış; diğer yöntem ve koşullar keşfedici nitelikte tutulmuştur. Yumuşak ve belirgin gölgede gri düzey CER’i sırasıyla %57,93 ve %44,92, Gauss AD + Otsu CER’i %1,48 ve %1,69 olmuştur. Ortalama farklar −56,46 yp (%95 GA [−72,28; −39,15]) ve −43,23 yp ([−44,85; −41,57]) olup her iki durumda 8/8 sayfada iyileşme görülmüştür (kesin p = 0,007812). Tesseract uyarlamalı Otsu CER’i %220,81 ve %170,98, yerleşik Sauvola %5,57 ve %21,53, morfolojik AD + Otsu %3,32 ve %3,44, harici yerel eşikleme %2,60 ve %2,99, harici Sauvola %4,07 ve %2,50 olmuştur. Uyarlamalı Otsu’da CER’in %100’ü aşması, ağırlıklı ekleme hatalarından kaynaklanmaktadır. Dengeli ışıkta gri düzey %6,13, Gauss AD + Otsu %2,40 ve yerleşik Sauvola %1,87 CER üretmiştir; gölgesiz görüntüler için kesin bir iyileşme iddiası kurulamaz. Bulgular tek cihaz, sabit düzenek ve sekiz test sayfasıyla sınırlıdır.
+
+
+
+  #v(0.25em)
+
   *Anahtar Kelimeler:* belge binarizasyonu, aydınlatma düzeltmesi, gölgeli belge görüntüleri, Otsu eşikleme, optik karakter tanıma.
+
 ]
+
+
 
 #v(0.55em)
 
+
+
 #block(fill: rgb("#F6F7F9"), inset: 9pt, radius: 3pt, stroke: 0.5pt + rgb("#D0D5DD"))[
+
   #set text(size: 8.0pt, lang: "en")
+
   #set par(leading: 0.48em, justify: true)
+
   #align(center)[#text(size: 9.8pt, weight: "bold")[Effect of Illumination Correction on OCR Character Error Rate in Shadowed Smartphone Photographs: An Exploratory Experiment]]
+
   #v(0.2em)
+
   #align(center)[#text(size: 10pt, weight: "bold")[Abstract]]
+
   #v(0.2em)
-  Shadows cast on printed pages photographed with smartphones can degrade optical character recognition (OCR). This exploratory study compared a pipeline combining Gaussian illumination correction (IC) with global Otsu thresholding against a direct grayscale input pipeline in terms of character error rate (CER). Ten printed A4 pages with different typefaces, font sizes, and layouts were photographed with a single iPhone 11 in a fixed perpendicular setup under balanced light, soft shadow, and sharp half-page shadow (30 images). Two pages were reserved for parameter selection, and eight test pages were evaluated with dictionary-disabled Tesseract 5.4.0 in a reference-free single-image pipeline. The primary comparisons used two-sided exact Wilcoxon signed-rank tests on page-level paired CER values with a Bonferroni-adjusted threshold of α = 0.025; comparisons involving uncorrected Otsu, morphological IC + Otsu, and balanced light were secondary and exploratory. Under soft and sharp shadow, mean CER was 57.93% and 44.92% for direct grayscale and 1.96% and 2.50% for Gaussian IC + Otsu, respectively. The mean differences were −55.97 and −42.42 percentage points (95% bootstrap confidence intervals [−71.84, −38.50] and [−44.85, −39.39]); Gaussian IC + Otsu produced lower CER on all eight test pages in both conditions (exact _p_ = 0.0078 for each test). Morphological IC + Otsu gave mean CER of 2.98% and 3.16%. Under balanced light, mean CER was 6.13% for direct grayscale and 1.74% for Gaussian IC + Otsu, but uncorrected Otsu produced lower error than Gaussian IC + Otsu on two pages. This difference reflects the total difference between two complete pipelines; the contributions of individual steps were not isolated, and no firm conclusion was reached for shadow-free images. The findings are limited to one device, a fixed capture setup, and eight test pages.
+
+  Shadows on smartphone-photographed pages can impair optical character recognition (OCR). This exploratory study compared Gaussian illumination correction (IC) plus global Otsu with direct grayscale input. Ten A4 pages were captured with one iPhone 11 under balanced light, soft shadow (low-light gradient), and sharp half-page shadow (30 images). Two pages were used for parameter selection; eight test pages were evaluated with dictionary-disabled Tesseract 5.4.0 and shared pre-binarization deskewing. Primary tests used exact Wilcoxon signed-rank tests (Bonferroni α = 0.025); all other methods and conditions were exploratory. Under soft and sharp shadow, mean CER was 57.93% and 44.92% for grayscale and 1.48% and 1.69% for Gaussian IC + Otsu. Mean differences were −56.46 percentage points (95% bootstrap CI [−72.28, −39.15]) and −43.23 points ([−44.85, −41.57]); CER decreased on all 8/8 pages (exact p = 0.007812). Tesseract adaptive Otsu produced 220.81% and 170.98% CER, built-in Sauvola 5.57% and 21.53%, morphological IC + Otsu 3.32% and 3.44%, external local mean 2.60% and 2.99%, and external Sauvola 4.07% and 2.50%. CER above 100% for adaptive Otsu reflects predominantly insertion errors. Under balanced light, grayscale, Gaussian IC + Otsu, and built-in Sauvola produced 6.13%, 2.40%, and 1.87% CER; no firm shadow-free improvement claim is supported. Findings are limited to one device, a fixed rig, and eight test pages.
+
+
 
   #v(0.25em)
+
   *Keywords:* document binarization, illumination correction, shadowed document images, Otsu thresholding, optical character recognition.
+
 ]
 
+
+
 #pagebreak()
+
 ```
+
+
 
 # Giriş
 
+
+
 Akıllı telefon kameralarının yaygınlaşmasıyla birlikte basılı belgeler masaüstü tarayıcıların yanı sıra mobil cihazlarla da sayısallaştırılabilmektedir [@burie2015]. Bu görüntülerden aranabilir ve düzenlenebilir metin elde etmek için optik karakter tanıma (*Optical Character Recognition*, OCR) sistemlerinden yararlanılır [@smith2007]. OCR öncesinde harf piksellerini kâğıt yüzeyinden ayıran ikilileştirme (*binarizasyon*) adımı, özellikle görüntünün parlaklık dağılımı bozulduğunda okuma doğruluğunu doğrudan etkileyen temel bir ön işlemdir [@gonzalez2018; @sezgin2004].
 
-Tekdüze aydınlatılmış, yüksek kontrastlı sayfalarda küresel eşikleme yöntemleri çoğu zaman yeterli sonuç verebilmektedir [@otsu1979; @sezgin2004]. Buna karşılık telefonla çekilen fotoğraflarda ışık yönü veya çekim sırasında elin ya da telefonun ışığı perdelemesi nedeniyle sayfa üzerinde yumuşak veya keskin sınırlı gölgeler oluşabilmektedir [@bako2017; @jung2019]. Gölge düştüğünde koyulaşan beyaz kâğıt piksellerinin gri düzeyleri, aydınlık bölgedeki siyah harflerin gri düzeyine yaklaşmakta, hatta altına inebilmektedir [@gonzalez2018] (bkz. @fig-nitel). Bu durumda tek bir küresel eşik ya gölgeli kâğıdın büyük bölümünü mürekkep olarak işaretler ya da eşik düşürüldüğünde aydınlık yarıdaki harfleri inceltip kaybetmeye başlar [@gonzalez2018].
 
-Bu çalışmanın birincil araştırma sorusu, Gauss aydınlatma düzeltmesi ile küresel Otsu eşiklemesini birleştiren işlem hattının, gölgeli telefon fotoğraflarında sözlük desteği kapatılmış Tesseract 5.4.0’ın karakter hata oranını (CER) doğrudan gri düzey girdi hattına göre düşürüp düşürmediğidir. İki hat arasında eğim düzeltmesi ve ikilileştirme sırası da farklı olduğundan bu karşılaştırma, aydınlatma düzeltmesinin tek başına etkisini değil, tamamlanmış işlem hatlarının toplam performans farkını değerlendirmektedir.
 
-İkincil ve keşfedici amaç, Gauss düzeltmeli Otsu hattını aynı harici ikilileştirme sırasını kullanan düzeltmesiz Otsu hattıyla karşılaştırmak ve farklı aydınlatma koşullarına duyarlılığı betimlemektir.
+Tekdüze aydınlatılmış, yüksek kontrastlı sayfalarda küresel eşikleme yöntemleri çoğu zaman yeterli sonuç verebilmektedir [@otsu1979; @sezgin2004]. Buna karşılık telefonla çekilen fotoğraflarda ışık yönü veya çekim sırasında elin ya da telefonun ışığı perdelemesi nedeniyle sayfa üzerinde yumuşak veya keskin sınırlı gölgeler oluşabilmektedir [@bako2017; @jung2019]. Gölge düştüğünde koyulaşan beyaz kâğıt piksellerinin gri düzeyleri, aydınlık bölgedeki siyah harflerin gri düzeyine yaklaşmakta, hatta altına inebilmektedir [@gonzalez2018]. Bu durumda tek bir küresel eşik ya gölgeli kâğıdın büyük bölümünü mürekkep olarak işaretler ya da eşik düşürüldüğünde aydınlık yarıdaki harfleri inceltip kaybetmeye başlar [@gonzalez2018].
 
-Bu amaçlara yanıt vermek için test aşamasında piksel düzeyinde referans maske veya görüntü hizalama gerektirmeyen, ham gölgeli fotoğraflar üzerinde çalışan bir tek görüntü değerlendirme hattı kullanılmıştır. CER, özgün basılı kaynak metinler temel alınarak hesaplanmış; referans maskeler yalnızca geliştirme sayfalarında parametre seçimi için kullanılmıştır. Çalışma yeni bir algoritma önerme iddiası taşımamaktadır. Temel katkısı, aynı basılı sayfaların farklı aydınlatma koşullarındaki eşleştirilmiş telefon çekimleri üzerinde iki işlem hattının OCR performansını nicel olarak karşılaştırmasıdır. Tüm deney verileri ve betikler açık depoda paylaşılmıştır.
+
+
+Bu çalışmanın birincil araştırma sorusu, Gauss aydınlatma düzeltmesi ile küresel Otsu eşiklemesini birleştiren işlem hattının, gölgeli telefon fotoğraflarında sözlük desteği kapatılmış Tesseract 5.4.0’ın karakter hata oranını (CER) doğrudan gri düzey girdi hattına göre düşürüp düşürmediğidir. İşlem sırası karıştırıcısını ortadan kaldırmak amacıyla eğim düzeltmesi tüm girdiler için ikilileştirme öncesinde gri düzey görüntü üzerinde ortak olarak uygulanmıştır.
+
+
+
+İkincil ve keşfedici amaç; Gauss düzeltmeli Otsu hattını düzeltmesiz küresel Otsu, Tesseract 5.4.0’ın yerleşik uyarlamalı Otsu ve Sauvola modları, morfolojik kapanma tabanlı aydınlatma düzeltmesi ile yerel eşikleme yöntemleriyle karşılaştırmak, ön işleme çalışma sürelerini ölçmek ve farklı aydınlatma koşullarına duyarlılığı betimlemektir.
+
+
+
+Bu amaçlara yanıt vermek için test aşamasında piksel düzeyinde referans maske veya görüntü hizalama gerektirmeyen, ham gölgeli fotoğraflar üzerinde çalışan bir tek görüntü değerlendirme hattı kullanılmıştır. CER, özgün basılı kaynak metinler temel alınarak hesaplanmış; referans maskeler yalnızca geliştirme sayfalarında parametre seçimi için kullanılmıştır. Çalışma yeni bir algoritma önerme iddiası taşımamaktadır. Temel katkısı, aynı basılı sayfaların farklı aydınlatma koşullarındaki eşleştirilmiş telefon çekimleri üzerinde klasik aydınlatma düzeltmesinin OCR performansına etkisini nicel olarak karşılaştırmasıdır. Tüm deney verileri ve betikler açık depoda paylaşılmıştır.
+
+
 
 # Literatür Taraması
 
+
+
 Belge ikilileştirme literatüründe yöntemler genel olarak küresel eşikleme, yerel uyarlamalı eşikleme ve ön işlem tabanlı aydınlatma düzeltmesi başlıkları altında gruplandırılır [@gonzalez2018]. Küresel yaklaşımların en yaygın örneği olan Otsu eşikleme, sınıflar arası varyansı maksimize eden tek bir eşik değeri seçer [@otsu1979]; ancak düzensiz aydınlatma ve ciddi sınıf dengesizliği altında eşik seçimi kırılgan hâle gelebilir [@kittler1985; @sezgin2004].
+
+
 
 Yerel uyarlamalı eşikleme yöntemleri ise her piksel için komşuluk istatistiklerini kullanarak yerel bir eşik hesaplar. Klasik örnekler arasında yerel ortalama ve standart sapmaya dayanan @niblack1986 ile bu yaklaşımın arka plan gürültüsünü azaltan @sauvola2000 yöntemleri yer alır. Bu yöntemler gölge altında küresel eşikten daha esnek davranabilse de pencere boyutu ve duyarlılık katsayısı gibi parametrelere bağlıdır [@sezgin2004].
 
+
+
 Düzensiz aydınlatmayı doğrudan eşikleme aşamasına bırakmak yerine ön işlem olarak modelleyen yaklaşımlar da yaygın biçimde incelenmiştir. @lu2010 yinelemeli polinom yüzey kestirimiyle arka plan parlaklığını dengelemiş, @bako2017 ise yerel ve küresel arka plan oranlarından bir gölge haritası üreterek kamera çekimi belgelerdeki gölgeleri bastırmıştır. @jung2019 difüzyon temelli su doldurma (*water-filling*) yaklaşımıyla hızlı gölge giderme önermiştir. Son yıllarda derin öğrenme tabanlı yöntemler (örneğin seçici oto-kodlayıcılar [@calvo2019], koşullu üretken çekişmeli ağlar [@souibgui2022] ve belge gölgesi giderme ağı BEDSR-Net [@lin2020]) güçlü sonuçlar üretmekle birlikte eğitim verisi gereksinimleri nedeniyle bu çalışmanın eğitimsiz klasik yaklaşım odağı dışında bırakılmıştır.
 
-Akıllı telefonla belge çekimi ve OCR odaklı çalışmalarda da aydınlatma bozulmalarının önemli bir zorluk olduğu görülmektedir [@burie2015]. @bloechle2024 yeni bir ikilileştirme yöntemi sunmaya, @chaves2025 ise yöntemleri kalite, süre ve bellek ölçütleriyle karşılaştırmaya odaklanmaktadır. Güncel değerlendirmeler @bloechle2024, @chaves2025 ve @michalak2020 tarafından sunulmaktadır. Bu çalışma ise klasik bölme tabanlı aydınlatma düzeltmesinin, aynı basılı sayfaların eşleştirilmiş telefon çekimlerinde, Tesseract’ın dahili eşiklemesine ve düzeltmesiz Otsu’ya göre OCR hata oranına etkisini referanssız bir düzenekte ölçerek bu karşılaştırmaları tamamlamayı amaçlamaktadır.
+
+
+Akıllı telefonla belge çekimi ve OCR odaklı çalışmalarda da aydınlatma bozulmalarının önemli bir zorluk olduğu görülmektedir [@burie2015]. Güncel değerlendirmeler, ZigZag gibi uyarlamalı ikilileştirme yöntemlerini [@bloechle2024], düzensiz aydınlatmalı sayfalarda birleşik eşiklemeyi [@michalak2020] ve çoklu mobil cihazlarda kalite, süre ve bellek kıyaslamalarını [@chaves2025] kapsamaktadır. Bu çalışma ise klasik bölme tabanlı aydınlatma düzeltmesinin, aynı basılı sayfaların eşleştirilmiş telefon çekimlerinde, Tesseract’ın varsayılan ve yerleşik uyarlamalı eşikleme modlarına ile düzeltmesiz Otsu’ya göre OCR hata oranına etkisini referanssız bir düzenekte ölçerek bu karşılaştırmaları tamamlamayı amaçlamaktadır.
+
+
 
 # Materyal ve Yöntem
 
+
+
 ```{python}
+
 import os
+
 import numpy as np
+
 import pandas as pd
 
+
+
 manifest_df = pd.read_csv("data/dataset_manifest.csv")
+
 grid_df = pd.read_csv("data/dev_parameter_grid.csv")
+
 best = (grid_df.groupby(["param", "value"])["roi_pixel_f1"].mean()
+
         .groupby("param").idxmax())
+
 assert best["sigma"][1] == 100 and best["r"][1] == 20
-si_shadow_df = pd.read_csv("data/ocr_single_image.csv")
-si_bal_df = pd.read_csv("data/ocr_single_image_balanced.csv")
-stats_df = pd.read_csv("data/short_statistical_tests.csv")
+
+
+
+# Genişletilmiş (ortak ikilileştirme öncesi eğim düzeltmeli) sonuçları yükle
+
+ext_df = pd.read_csv("data/ocr_single_image_extended.csv")
+
+ext_stats_df = pd.read_csv("data/extended_statistical_tests.csv")
+
+runtime_df = pd.read_csv("data/runtime_summary.csv")
+
+aligned_df = pd.read_csv("data/ocr_results.csv")
+
+aligned_test = aligned_df[aligned_df["split"] == "test"]
+
+
 
 def tr_num(val, dec=2):
+
     return f"{val:.{dec}f}".replace(".", ",")
 
+
+
 def fmt_signed(val, dec=2):
+
     sgn = "+" if val >= 0 else "−"
+
     return f"{sgn}{tr_num(abs(val), dec)}"
+
+
+
+def stat_row(cond, ma, mb):
+
+    r = ext_stats_df[
+
+        (ext_stats_df["condition"] == cond)
+
+        & (ext_stats_df["method_a"] == ma)
+
+        & (ext_stats_df["method_b"] == mb)
+
+    ].iloc[0]
+
+    return r
+
+
+
+def cell_stats(df, cond, method):
+
+    vals = df[(df["condition"] == cond) & (df["method"] == method)]["cer_pct"]
+
+    q1, q3 = np.percentile(vals, [25, 75])
+
+    return {
+
+        "mean": vals.mean(),
+
+        "sd": vals.std(ddof=1),
+
+        "med": vals.median(),
+
+        "iqr": q3 - q1,
+
+        "min": vals.min(),
+
+        "max": vals.max(),
+
+    }
+
 ```
+
+
 
 ## Veri Seti ve Çekim Protokolü
 
+
+
 Çalışmada farklı tipografik özellikleri temsil eden 10 özgün A4 basılı metin sayfası (S01–S10) hazırlanmıştır. Metin içeriğini sayfalar arasında standartlaştırmak amacıyla *Lorem ipsum* metni kullanılmış ve OCR sırasında sözlük düzeltme modülleri kapatılmıştır. Sayfalar yazı tipi (serifli / serifsiz), punto büyüklüğü (9–15 pt) ve satır/harf aralığı (sıkışık, orta-sıkışık, normal, geniş) bakımından çeşitlendirilmiştir. Baskılar Epson L3550 yazıcıda düz beyaz A4 kâğıda gri ölçekte ve %100 gerçek ölçekle alınmış; arka yansımayı önlemek için sayfaların altına boş beyaz kâğıt konmuştur.
+
+
 
 Fotoğraflar **iPhone 11** akıllı telefon kamerasıyla (3024 × 4032 piksel, *f*/1,8, flaş kapalı) sayfaya dik ve sabit bir düzenekte çekilmiştir. Gerçekçi mobil çekimi yansıtmak üzere otomatik pozlama ve otomatik beyaz dengesi açık bırakılmıştır (Değiştirilebilir Görüntü Dosyası Biçimi [EXIF] `ExposureMode = 0`, `WhiteBalance = 0`).
 
-Her sayfa üç aydınlatma koşulunda çekilerek toplam $10 \times 3 = 30$ görüntü elde edilmiştir: **(1) Dengeli Işık** (ISO 50–64, 1/100 s), **(2) Yumuşak / Gradyan Gölge** (ISO 800–1000, 1/17–1/20 s) ve **(3) Belirgin Yarı Sayfa Gölgesi** (ISO 80–125, 1/50 s). Sayfanın yaklaşık 50 cm üstündeki tek masa lambasının konumu üç koşulda sabit tutulmuştur. Belirgin yarı sayfa gölgesi, lambanın önüne ışık geçirgenliği düşük bir karton yerleştirilerek oluşturulmuştur. Yumuşak gölge koşulunda ayrı bir gölgeleme nesnesi kullanılmamış; sayfa çevresindeki ortam ışığı kısılmış ve lamba aydınlatması altında doğal parlaklık gradyanı korunmuştur. Bu nedenle yumuşak gölge koşulunda, belirgin gölge koşulundaki gibi konumu sabit keskin bir gölge sınırı bulunmamaktadır; @tbl-veri’de bildirilen arka plan parlaklık aralığı bu gradyanı nicel olarak tanımlar.
+
+
+Her sayfa üç aydınlatma koşulunda çekilerek toplam $10 \times 3 = 30$ görüntü elde edilmiştir: **(1) Dengeli Işık** (ISO 50–64, 1/100 s), **(2) Yumuşak Gölge (Düşük Işık Gradyanı)** (ISO 800–1000, 1/17–1/20 s) ve **(3) Belirgin Yarı Sayfa Gölgesi** (ISO 80–125, 1/50 s). Sayfanın yaklaşık 50 cm üstündeki tek masa lambasının konumu üç koşulda sabit tutulmuştur. Belirgin yarı sayfa gölgesi, lambanın önüne ışık geçirgenliği düşük bir karton yerleştirilerek oluşturulmuştur. Yumuşak gölge (düşük ışık gradyanı) koşulunda ayrı bir gölgeleme nesnesi kullanılmamış; sayfa çevresindeki ortam ışığı kısılmış ve lamba aydınlatması altında doğal parlaklık gradyanı korunmuştur. Bu nedenle yumuşak gölge koşulunda, belirgin gölge koşulundaki gibi konumu sabit keskin bir gölge sınırı bulunmamaktadır; @tbl-veri’de bildirilen arka plan parlaklık aralığı bu gradyanı nicel olarak tanımlar.
+
+
 
 Ortam ışığının kısılması kameranın ISO değerini 12,5–20 kat artırıp pozlama süresini 5–6 kat uzattığından, *bu koşulda gölge gradyanına ek olarak düşük ışık ve yüksek ISO ile ilişkili görüntü gürültüsü de sonuçları etkilemiş olabilir; bu etkiler ayrı ayrı ölçülmemiştir*. Görüntüler özgün HEIC dosyalarından Q95 JPEG biçimine dönüştürülmüştür; bu dönüşüm ek sıkıştırma kaybına yol açabilir [@gonzalez2018].
 
+
+
 S01 ve S02 sayfaları yalnızca geliştirme (hiperparametre seçimi), S03–S10 sayfaları ise değerlendirme (test) seti olarak ayrılmıştır.
+
+
 
 @tbl-veri, üç aydınlatma koşulu için EXIF ayarlarını ve her ham karenin orta bölümünde (genişliğin %10–90’ı, yüksekliğin %14–84’ü; 2419 × 2822 piksel) dörtte bir ölçekte hesaplanan ortalama gri düzeylerini ve $\sigma = 31$ Gauss süzgeciyle kestirilen arka plan parlaklık aralıklarını özetlemektedir.
 
-@fig-veri-akis’deki iş akışı deneyde kullanılan işlem sırasını özetlemektedir. Şekilde S03’ün üç koşuldaki ham fotoğrafları (a–c) hattın girdileridir. Kırpma, eğim düzeltme ve OCR her girdiye uygulanır; aydınlatma düzeltmesi (AD) yalnızca Gauss ve morfolojik AD + Otsu girdilerinde yer alır, küresel Otsu adımı ise doğrudan gri düzey girdisinde atlanır. İkilileştirilen girdilerde eğim döndürmesi ikilileştirmeden sonra yapılır. Gölgeli koşullarda kullanılan yerel ortalama ve Sauvola girdileri diyagramda gösterilmemiştir.
+
+
+@fig-veri-akis’deki iş akışı deneyde kullanılan işlem sırasını özetlemektedir. Şekilde S03’ün üç koşuldaki ham fotoğrafları (a–c) hattın girdileridir. Sabit kırpma ve ortak gri düzey eğim düzeltmesi tüm girdilere ikilileştirme öncesinde uygulanır; ardından aydınlatma düzeltmesi ve/veya eşikleme adımları ile OCR gerçekleştirilir.
+
+
 
 ```{python}
+
 #| label: tbl-veri
+
 #| tbl-cap: "Veri setinin (10 A4 sayfa × 3 aydınlatma koşulu = 30 görüntü; iPhone 11, 3024 × 4032 px) çekim ayarları ve orta bölge parlaklık istatistikleri (AP: Arka Plan; AP Oranı: en yüksek AP / en düşük AP; SS: standart sapma; ortalama ± SS)."
-#| tbl-colwidths: [20, 17, 17, 16, 15, 15]
+
+#| tbl-colwidths: [24, 15, 16, 15, 15, 15]
+
 #| output: asis
 
+
+
 cond_info = [
+
     ("dengeli", "Dengeli Işık", "ISO 50–64", "1/100 s"),
-    ("hafif", "Yumuşak Gölge", "ISO 800–1000", "1/17–1/20 s"),
+
+    ("hafif", "Yumuşak Gölge (Düşük Işık Gradyanı)", "ISO 800–1000", "1/17–1/20 s"),
+
     ("belirgin", "Belirgin Gölge", "ISO 80–125", "1/50 s"),
+
 ]
+
 print("| Aydınlatma Koşulu | ISO Aralığı | Pozlama | Ort. Gri (± SS) | AP Aralığı | AP Oranı (± SS) |")
+
 print("|:------------------|:-----------:|:-------:|:---------------:|:----------:|:---------------:|")
+
 for ck, cname, iso_s, exp_s in cond_info:
+
     sub = manifest_df[manifest_df["condition"] == ck]
+
     rat = sub["bg_max"] / sub["bg_min"]
+
     mg = f"{tr_num(sub['mean_gray'].mean(), 1)} ± {tr_num(sub['mean_gray'].std(ddof=1), 1)}"
+
     rng = f"{int(sub['bg_min'].min())}–{int(sub['bg_max'].max())}"
+
     rs = f"{tr_num(rat.mean(), 2)} ± {tr_num(rat.std(ddof=1), 2)}"
+
     print(f"| {cname} | {iso_s} | {exp_s} | {mg} | {rng} | {rs} |")
+
 ```
+
+
 
 *Not:* Geliştirme seti: S01 (12 pt Times New Roman, normal), S02 (9 pt Times New Roman, normal). Test seti: S03 (15 pt, normal), S04 (11 pt, sıkışık), S05 (12 pt, geniş; düşük harf yoğunluğu), S06 (11 pt Arial, normal), S07 (9,5 pt Arial, sıkışık), S08 (11 pt Georgia, dönüşümlü italik paragraflar, normal), S09 (11 pt Cambria başlıklı, orta-sıkışık) ve S10 (karma 9/11/14 pt).
 
-![Örnek deney sayfası S03’ün üç aydınlatma koşulundaki ham görüntüleri (üst sıra) ve bu çalışmada kullanılan dört adımlı referanssız tek görüntü OCR değerlendirme hattı (alt sıra; AD: Aydınlatma Düzeltmesi).](figures_kisa/fig1_veri_akis_tr.png){#fig-veri-akis width=100%}
+
+
+![Örnek deney sayfası S03’ün üç aydınlatma koşulundaki ham görüntüleri (üst sıra) ve bu çalışmada kullanılan referanssız tek görüntü OCR değerlendirme hattı (alt sıra; AD: Aydınlatma Düzeltmesi).](figures_kisa/fig1_veri_akis_tr.png){#fig-veri-akis width=100%}
+
+
 
 ## Karşılaştırılan Girdiler ve Aydınlatma Düzeltmesi
 
-Her kırpılmış test görüntüsü $I(x, y)$ için dört temel OCR girdisi üretilmiş, gölgeli koşullarda ayrıca iki yerel eşikleme yöntemi betimleyici karşılaştırma olarak eklenmiştir:
 
-1. **Doğrudan Gri Düzey (Temel Koşul):** Herhangi bir harici ikilileştirme uygulanmaksızın gri düzey görüntü doğrudan Tesseract 5.4.0’a verilmiştir. Tesseract kılavuzu, varsayılan dahili ikilileştirmenin Otsu olduğunu ve sürüm 5.0.0’dan itibaren uyarlamalı Otsu ile Sauvola seçeneklerinin bulunduğunu belirtmektedir [@tesseractmanual]. Bu çalışmada doğrudan gri düzey koşulu varsayılan dahili ikilileştirme ayarını temsil eder.
-2. **Düzeltmesiz Küresel Otsu:** Görüntü histogramının sınıflar arası varyansını maksimize eden tek bir eşik $T_{\text{Otsu}}$ belirlenip pikseller metin (1) veya arka plan (0) olarak sınıflandırılmıştır [@otsu1979]. Bu işlem @eq-otsu’de tanımlanmıştır:
+
+Eğim düzeltmesi tamamlanmış her gri düzey test görüntüsü $I(x, y)$ için üç aydınlatma koşulunun tamamında sekiz OCR girdisi değerlendirilmiştir:
+
+
+
+1. **Doğrudan Gri Düzey (Temel Koşul):** Herhangi bir harici ikilileştirme uygulanmaksızın gri düzey görüntü doğrudan Tesseract 5.4.0’a verilmiştir (`thresholding_method=0`, varsayılan dahili küresel Otsu) [@tesseractmanual].
+
+2. **Tesseract Yerleşik Uyarlamalı Otsu ve Sauvola:** Tesseract 5.0.0 ve sonrasında sunulan yerleşik uyarlamalı ikilileştirme seçeneklerini [@tesseractmanual] karşılaştırmak amacıyla gri düzey görüntü ayrıca `-c thresholding_method=1` (Leptonica uyarlamalı Otsu) ve `-c thresholding_method=2` (yerleşik Sauvola) ayarlarıyla çalıştırılmıştır.
+
+3. **Düzeltmesiz Küresel Otsu:** Görüntü histogramının sınıflar arası varyansını maksimize eden tek bir eşik $T_{\text{Otsu}}$ belirlenip pikseller metin (1) veya arka plan (0) olarak sınıflandırılmıştır [@otsu1979]. Harici olarak ikilileştirilen tüm maskeler Tesseract’a verilmeden önce 8-bit `uint8` biçiminde siyah mürekkep (`0`) / beyaz kâğıt (`255`) polaritesine dönüştürülmüştür. İşlem @eq-otsu’da tanımlanmıştır:
+
+
 
 $$B_{\text{Otsu}}(x, y) = \begin{cases} 1, & I(x, y) \le T_{\text{Otsu}} \\ 0, & \text{diğer} \end{cases}$$ {#eq-otsu}
 
-3. **Gauss Aydınlatma Düzeltmesi + Otsu (Gauss AD + Otsu):** Yavaş değişen arka plan aydınlatması $\hat{L}_G(x, y)$, büyük ölçekli bir Gauss alçak geçiren süzgeciyle ($\sigma = 100$; 8-bit `uint8` görüntülerde `ksize = (0, 0)` ile OpenCV’nin ürettiği $601 \times 601$ piksellik çekirdek) kestirilmiştir [@gonzalez2018]. Bu arka plan kestirimiyle bölme tabanlı dengeleme fikri, belge görüntülerinde benzer bir arka plan modelleme yaklaşımı kullanan @lu2010 ve gölge haritası oluşturan @bako2017 çalışmalarıyla kavramsal olarak ilişkilidir. Görüntü `float32` duyarlılığında arka plan kestirimine bölünmüş ($\varepsilon = 1$), tam min–maks normalizasyonu ile $[0, 255]$ aralığına ölçeklenmiş ve ardından küresel Otsu uygulanmıştır. Bu işlem @eq-gauss’da verilmiştir:
+
+
+4. **Gauss Aydınlatma Düzeltmesi + Otsu (Gauss AD + Otsu):** Yavaş değişen arka plan aydınlatması $\hat{L}_G(x, y)$, büyük ölçekli bir Gauss alçak geçiren süzgeciyle ($\sigma = 100$; 8-bit `uint8` görüntülerde `ksize = (0, 0)` ile OpenCV’nin [@bradski2000] ürettiği $601 \times 601$ piksellik çekirdek) kestirilmiştir [@gonzalez2018]. Bu arka plan kestirimiyle bölme tabanlı dengeleme fikri, belge görüntülerinde benzer bir arka plan modelleme yaklaşımı kullanan @lu2010 ve gölge haritası oluşturan @bako2017 çalışmalarıyla kavramsal olarak ilişkilidir. Görüntü `float32` duyarlılığında arka plan kestirimine bölünmüş ($\varepsilon = 1$), tam min–maks normalizasyonu ile $[0, 255]$ aralığına ölçeklenmiş (yalın ve parametresiz olmakla birlikte uç piksel değerlerine duyarlı olabilir), `uint8` türüne dönüştürülmüş ve ardından küresel Otsu ile siyah-üzerine-beyaz (`0`/`255`) ikilileştirilmiştir (@eq-gauss):
+
+
 
 $$R_G(x, y) = \frac{I(x, y)}{\hat{L}_G(x, y) + \varepsilon}, \qquad I_{\text{düz},G}(x, y) = 255 \cdot \frac{R_G(x, y) - \min(R_G)}{\max(R_G) - \min(R_G)}$$ {#eq-gauss}
 
-4. **Morfolojik Kapanma + Otsu (Morfolojik AD + Otsu):** Aydınlatma düzeltmesi kazanımının tek bir arka plan kestirimine bağlı olmadığını göstermek için arka plan yüzeyi bu kez eliptik yapılandırma elemanı $S_r$ ($r = 20$, $41 \times 41$ piksel) kullanılarak morfolojik kapanma ($I \bullet S_r$) ile kestirilmiş, aynı bölme ve min–maks ölçekleme sonrasında küresel Otsu uygulanmıştır [@gonzalez2018]. Bu işlem @eq-morph’ta verilmiştir:
+
+
+5. **Morfolojik Kapanma + Otsu (Morfolojik AD + Otsu):** Aydınlatma düzeltmesi kazanımının tek bir arka plan kestirimine bağlı olmadığını göstermek için arka plan yüzeyi bu kez eliptik yapılandırma elemanı $S_r$ ($r = 20$, $41 \times 41$ piksel) kullanılarak morfolojik kapanma ($I \bullet S_r$) ile kestirilmiş, aynı bölme, min–maks ölçekleme, `uint8` dönüşümü ve küresel Otsu uygulanmıştır [@gonzalez2018] (@eq-morph):
+
+
 
 $$R_M(x, y) = \frac{I(x, y)}{(I \bullet S_r)(x, y) + \varepsilon}, \qquad I_{\text{düz},M}(x, y) = 255 \cdot \frac{R_M(x, y) - \min(R_M)}{\max(R_M) - \min(R_M)}$$ {#eq-morph}
 
-5. **Yerel Ortalama Eşikleme:** Her piksel için $51 \times 51$ piksellik penceredeki ortalama $\mu(x, y)$ hesaplanmış ve $I(x, y) \le \mu(x, y) - C$ ($C = 14$) koşulunu sağlayan pikseller metin kabul edilmiştir (OpenCV `adaptiveThreshold`, `ADAPTIVE_THRESH_MEAN_C`) [@gonzalez2018].
-6. **Sauvola Eşikleme:** Aynı pencere boyutunda yerel ortalama $\mu$ ve standart sapma $s$ kullanılarak eşik $T(x, y) = \mu(x, y)\,[1 + k\,(s(x, y)/R - 1)]$ ($k = 0{,}20$, $R = 128$) biçiminde hesaplanmış ve $I(x, y) \le T(x, y)$ pikselleri metin kabul edilmiştir [@sauvola2000].
+
+
+6. **Yerel Ortalama Eşikleme:** Her piksel için $51 \times 51$ piksellik penceredeki ortalama $\mu(x, y)$ hesaplanmış ve $I(x, y) \le \mu(x, y) - C$ ($C = 14$) koşulunu sağlayan pikseller metin kabul edilmiştir (OpenCV `adaptiveThreshold`, `ADAPTIVE_THRESH_MEAN_C`) [@gonzalez2018].
+
+7. **Sauvola Eşikleme:** Aynı pencere boyutunda yerel ortalama $\mu$ ve standart sapma $s$ kullanılarak eşik $T(x, y) = \mu(x, y)\,[1 + k\,(s(x, y)/R - 1)]$ ($k = 0{,}20$, $R = 128$) biçiminde hesaplanmış ve $I(x, y) \le T(x, y)$ pikselleri metin kabul edilmiştir [@sauvola2000].
+
+
 
 Parametre seçimi yalnızca Gauss ve morfolojik arka plan kestirimlerini kapsamaktadır. Yerel ortalama ve Sauvola parametreleri sabit tutulmuş, geliştirme sayfalarında seçilmemiştir; bu nedenle yöntemler arasındaki karşılaştırma parametre ayarı bakımından eşit koşullu değildir.
 
+
+
 ## Parametre Seçimi
+
+
 
 Parametre seçiminde piksel düzeyinde karşılaştırma yapabilmek için gölgeli görüntüler, aynı sayfanın dengeli ışık karesine ölçekten bağımsız öznitelik dönüşümü (SIFT) eşleştirmesi [@lowe2004], rastgele örneklem uzlaşısı (RANSAC) ile homografi kestirimi [@fischler1981] ve geliştirilmiş korelasyon katsayısı (ECC) iyileştirmesi [@evangelidis2008] kullanılarak hizalanmış; tüm kareler aynı metin gövdesine (2820 × 2935 piksel) kırpılmıştır. Geliştirme sayfalarında (S01–S02) parametre seçimi için gölge geçiş sınırını ortalayan, üç–dört tam metin satırını kapsayan ve 1880 piksel genişliğinde sabit bir inceleme bölgesi (ROI) belirlenmiştir; ROI’nin dikey sınırları otomatik satır tespitiyle bulunmuş, satırların kesildiği sayfalarda elle düzeltilmiştir. Seçim ölçütü olarak, harf piksellerinin pozitif sınıf kabul edildiği piksel F1 puanı kullanılmıştır. Aday ızgaralar $\sigma \in \{25, 35, 45, 60, 80, 100, 130\}$ ve $r \in \{15, 20, 25, 30, 40, 50\}$ olarak tanımlanmıştır. Dengeli ışık görüntüsünden polinom arka plan düzleştirme ve Otsu ile otomatik üretilmiş referans maskeye göre üç aydınlatma koşulunun ortalama ROI piksel F1’ini en yüksek yapan $\sigma = 100$ ve $r = 20$ değerleri seçilmiştir. ROI F1 ortalaması, $\sigma \ge 60$ değerlerinde ve tüm $r$ adaylarında 0,001’den az değiştiğinden seçilen iki değer bu ızgaralarda kritik bir eşik oluşturmamaktadır. Parametreler doğrudan OCR CER üzerinden eniyilenmemiş ve değerlendirme setinde (S03–S10) değiştirilmeden uygulanmıştır. Her aday değer için geliştirme sayfalarındaki ROI piksel F1 sonuçları açık depoda `data/dev_parameter_grid.csv` dosyasında verilmiştir.
 
+
+
 ## Değerlendirme Hattı ve İstatistiksel Analiz {#sec-degerlendirme}
 
-**Referanssız tek görüntü hattı.** Tüm test görüntüleri (S03–S10) dengeli ışık çekimine veya görüntüler arası hizalamaya başvurulmadan işlenmiştir. Üstteki sayfa kimlik şeridini ve dış kenar boşluklarını çıkarmak için tüm ham karelere aynı sabit kırpma (2820 × 2935 piksel) uygulanmıştır. Küçük çekim eğimini düzeltmek amacıyla eğim açısı doğrudan ilgili fotoğrafın kendisinden, aynı görüntünün dörtte bir ölçekte Gauss düzeltmeli ve Otsu ile ikilileştirilmiş bir kopyası üzerinde ($\pm 3^{\circ}$ aralığında $0{,}1^{\circ}$ adımlarla), belge eğimi algılama literatüründe kullanılan yatay projeksiyon profili varyansıyla kestirilmiştir [@hull1998] ve o görüntünün tüm OCR girdileri için aynı açı kullanılmıştır. Gauss AD + Otsu hattında görüntü harici ikilileştirmeden sonra, doğrudan gri düzey hattında ise Tesseract’ın dahili ikilileştirmesinden önce döndürülmüştür.
 
-**OCR ve CER ölçütü.** Karakter tanıma işlemi **Tesseract OCR 5.4.0** ile İngilizce Latin karakter modeli (`lang="eng"`) ve sözlük düzeltmesi kapalı (`--oem 1 --psm 6 -c load_system_dawg=0 -c load_freq_dawg=0`) ayarlarıyla çalıştırılmıştır. Hem Tesseract’ın ham OCR çıktısına hem de özgün kaynak metne aynı normalizasyon uygulanmıştır: düzenli ifade `\s+` ile tüm boşluk dizileri (satır sonları, sekmeler ve ardışık boşluklar dâhil) tek bir ASCII boşluğa dönüştürülmüş, ardından baştaki ve sondaki boşluklar kırpılmıştır. Normalize edilmiş iki dizi arasındaki Levenshtein düzenleme mesafesi (yerine koyma $S_c$, silme $D_c$, ekleme $I_c$) kullanılarak CER, OCR değerlendirme literatüründeki yaygın düzenleme tabanlı ölçütlere uygun biçimde hesaplanmıştır [@navarro2001; @neudecker2021]. Ölçüt @eq-cer’de tanımlanmıştır:
+
+**Referanssız tek görüntü hattı ve hizalanmış duyarlılık kontrolü.** Tüm test görüntüleri (S03–S10) öncelikli olarak dengeli ışık çekimine veya görüntüler arası hizalamaya başvurulmadan tek görüntü hattında işlenmiştir. Üstteki sayfa kimlik şeridini ve dış kenar boşluklarını çıkarmak için tüm ham karelere aynı sabit kırpma uygulanmıştır (2820 × 2935 piksel; yatay $X = 102\text{–}2922$, dikey $Y = 280\text{–}3215$). Küçük çekim eğimini düzeltmek amacıyla eğim açısı, ilgili fotoğrafın dörtte bir ölçekte Gauss düzeltmeli ve Otsu ile ikilileştirilmiş bir kopyası üzerinde ($\pm 3^{\circ}$ aralığında $0{,}1^{\circ}$ adımlarla) yatay projeksiyon profili varyansıyla kestirilmiştir [@hull1998]. İşlem sırası karıştırıcısını ortadan kaldırmak için kırpılmış gri düzey görüntü tüm eşikleme ve OCR yöntemlerinden **önce** bu açıyla bir kez döndürülmüş (bikübik enterpolasyon, kenar yineleme) ve aynı döndürülmüş gri düzey görüntü sekiz yöntemin tamamına ortak girdi olarak verilmiştir. Bununla birlikte eğim açısının kendisi Gauss düzeltmeli kopyadan kestirildiğinden doğrudan gri düzey hattı eğim kestirimi açısından dolaylı olarak bu adıma bağlıdır. Kırpma ve kayıt tercihlerine duyarlılığı görmek amacıyla, Bölüm 3.3’teki SIFT + RANSAC + ECC hizalamasını ve sayfa başına ortak eğimi kullanan ikincil bir **hizalanmış görüntü duyarlılık kontrolü** de S03–S10 üzerinde değerlendirilmiştir (`data/ocr_results.csv`).
+
+
+
+**OCR, CER ölçütü ve çalışma süresi.** Karakter tanıma işlemi **Tesseract OCR 5.4.0** ile İngilizce Latin karakter modeli (`lang="eng"`), tek düzgün metin bloğu varsayımı (`--psm 6`) ve sözlük düzeltmesi kapalı (`--oem 1 --psm 6 -c load_system_dawg=0 -c load_freq_dawg=0`) ayarlarıyla çalıştırılmıştır. Sözlük modüllerinin kapatılması açık sözlük düzeltmesini engellese de Tesseract 5’in LSTM ağı sözde Latince *Lorem ipsum* metnini çözerken dahili İngilizce karakter dizisi öncüllerini koruyabilmektedir. Her harici ön işleme yönteminin sayfa başına çalışma süresi (`prep_ms`), döndürülmüş gri düzey görüntü üzerinde `time.perf_counter()` ile ölçülmüştür (`data/runtime_summary.csv`). Hem Tesseract’ın ham OCR çıktısına hem de özgün kaynak metne aynı normalizasyon uygulanmıştır: düzenli ifade `\s+` ile tüm boşluk dizileri tek bir ASCII boşluğa dönüştürülmüş, ardından baştaki ve sondaki boşluklar kırpılmıştır. Normalize edilmiş iki dizi arasındaki Levenshtein düzenleme mesafesi (yerine koyma $S_c$, silme $D_c$, ekleme $I_c$) kullanılarak CER hesaplanmıştır [@navarro2001; @neudecker2021] (@eq-cer):
+
+
 
 $$\text{CER (\%)} = \frac{S_c + D_c + I_c}{N_c} \times 100$$ {#eq-cer}
 
+
+
 Burada $N_c$, normalizasyon sonrası kaynak metindeki toplam karakter sayısıdır; paydaki düzenleme işlemleri de aynı normalize edilmiş diziler üzerinde hesaplanmıştır (ekleme hataları baskın olduğunda değer %100’ü aşabilir).
 
-**Birincil ve ikincil istatistiksel testler.** Çalışmanın tek birincil hipotezi, *Gauss AD + Otsu’nun doğrudan gri düzey girdisine göre CER’i düşürdüğü* iddiasıdır. Bu hipotez yumuşak gölge ve belirgin gölge koşullarında $n = 8$ eşleştirilmiş test sayfası üzerinde **iki yönlü kesin Wilcoxon işaretli sıra testi** [@wilcoxon1945] ile sınanmıştır. İki birincil test için Bonferroni düzeltmeli anlamlılık eşiği $\alpha = 0{,}05 / 2 = 0{,}025$ olarak belirlenmiştir [@dunn1961] (sıfır fark bulunmayan $n = 8$ çiftte ulaşılabilecek en küçük iki yönlü kesin $p$ değeri $2/2^8 = 0{,}0078$’dir). Etki büyüklüğü olarak ortalama fark, ham ortanca farkı, 36 Walsh çift ortalamasının ortancası olan **Hodges–Lehmann (HL) tahmini** [@hodges1963] ve ortalama fark için 10.000 yeniden örneklemeli (`seed = 42`) **%95 yüzdelik bootstrap güven aralığı (GA)** raporlanmıştır [@efron1979]. Küçük örneklemde ($n = 8$) yüzdelik bootstrap aralıklarının kapsama olasılığı hedef düzeyden sapabileceğinden bu aralıklar ihtiyatla yorumlanmalıdır [@hesterberg2015].
 
-**İkincil analizler ve uygulama ortamı.** Gauss AD + Otsu’nun düzeltmesiz Otsu’ya karşı farkları, morfolojik AD + Otsu’nun gri düzey ve Otsu’ya karşı farkları ile dengeli ışık kontrolü **ikincil (keşfedici)** analizler olarak sunulmuş; yerel ortalama ve Sauvola sonuçları yalnızca betimleyici olarak verilmiştir. Bu çalışmada Gauss ile morfolojik kestirim arasında “hangisinin daha iyi olduğu” yönünde bir üstünlük sınaması yapılmamıştır. Deneyler Python 3.12, OpenCV 5.0.0, NumPy 2.5.4 [@harris2020], Pandas 3.1.0 [@mckinney2010], Matplotlib 3.11.2 [@hunter2007], Pillow 13.0.0 ve `pytesseract` 0.3.13 ortamında yürütülmüştür.
+
+**Birincil ve ikincil istatistiksel testler.** Çalışmanın tek birincil hipotezi, *Gauss AD + Otsu’nun doğrudan gri düzey girdisine göre CER’i düşürdüğü* iddiasıdır. Bu hipotez yumuşak gölge (düşük ışık gradyanı) ve belirgin gölge koşullarında $n = 8$ eşleştirilmiş test sayfası üzerinde **iki yönlü kesin Wilcoxon işaretli sıra testi** [@wilcoxon1945] ile sınanmıştır. İki birincil test için Bonferroni düzeltmeli anlamlılık eşiği $\alpha = 0{,}05 / 2 = 0{,}025$ olarak belirlenmiştir [@dunn1961] (sıfır fark bulunmayan $n = 8$ çiftte ulaşılabilecek en küçük iki yönlü kesin $p$ değeri $2/2^8 = 0{,}0078$’dir). Etki büyüklüğü olarak ortalama fark, ham ortanca farkı, 36 Walsh çift ortalamasının ortancası olan **Hodges–Lehmann (HL) tahmini** [@hodges1963] ve ortalama fark için 10.000 yeniden örneklemeli (`seed = 42`) **%95 yüzdelik bootstrap güven aralığı (GA)** raporlanmıştır [@efron1979]. Küçük örneklemde ($n = 8$) yüzdelik bootstrap aralıklarının kapsama olasılığı hedef düzeyden sapabileceğinden bu aralıklar ihtiyatla yorumlanmalıdır [@hesterberg2015].
+
+
+
+**İkincil analizler ve uygulama ortamı.** Gauss AD + Otsu’nun düzeltmesiz Otsu, Tesseract yerleşik uyarlamalı Otsu ve yerleşik Sauvola’ya karşı farkları, morfolojik AD + Otsu’nun gri düzey ve Otsu’ya karşı farkları, dengeli ışık kontrolü ve hizalanmış görüntü duyarlılık kontrolü **ikincil (keşfedici)** analizler olarak sunulmuştur. Deneyler Python 3.12, OpenCV 5.0.0 [@bradski2000], NumPy 2.5.4 [@harris2020], Pandas 3.1.0 [@mckinney2010], Matplotlib 3.11.2 [@hunter2007], Pillow 13.0.0 ve `pytesseract` 0.3.13 ortamında yürütülmüştür.
+
+
 
 # Bulgular
 
+
+
 ## Birincil Sonuç: Gölgeli Koşullarda Aydınlatma Düzeltmesi ve OCR Hatası
 
-Sekiz test sayfasının (S03–S10) üç aydınlatma koşulundaki referanssız tek görüntü CER sonuçları @tbl-ocr-ozet’de, sayfa bazlı gölge sonuçları @fig-cer-sayfalar’de ve eşleştirilmiş istatistiksel testler @tbl-istatistik’te sunulmuştur. Yöntemler arası farklar yüzde puanı (yp) cinsinden verilmiştir.
+
+
+Sekiz test sayfasının (S03–S10) üç aydınlatma koşulundaki ortak eğim düzeltmeli referanssız tek görüntü CER sonuçları (ortalama ± SS, ortanca, çeyrekler arası açıklık [IQR] ve en düşük–en yüksek aralık) @tbl-ocr-ozet’de, sayfa bazlı gölge sonuçları @fig-cer-sayfalar’de ve eşleştirilmiş istatistiksel testler @tbl-istatistik’te sunulmuştur. Yöntemler arası farklar yüzde puanı (yp) cinsinden verilmiştir.
+
+
 
 ```{python}
+
 #| label: tbl-ocr-ozet
-#| tbl-cap: "Değerlendirme setinde (S03–S10, n = 8) referanssız tek görüntü hattında seçili OCR girdileri için sözlüksüz Tesseract 5.4.0 CER (%) özet sonuçları (düşük değer daha iyidir; yerel ortalama ve Sauvola sonuçları ikincil ve keşfedici kapsamda yalnızca betimleyici olarak sunulmuş, Gauss hattına karşı üstünlük sınaması yapılmamıştır; dengeli ışık ikincil kontrol koşuludur)."
-#| tbl-colwidths: [20, 26, 18, 16, 20]
+
+#| tbl-cap: "Değerlendirme setinde (S03–S10, n = 8) ortak ikilileştirme öncesi eğim düzeltmeli referanssız tek görüntü hattında tüm OCR girdileri için sözlüksüz Tesseract 5.4.0 CER (%) özet sonuçları (düşük değer daha iyidir; IQR = çeyrekler arası açıklık, Q3 − Q1; dengeli ışık ikincil kontrol koşuludur)."
+
+#| tbl-colwidths: [20, 28, 17, 17, 18]
+
 #| output: asis
+
+
 
 m_labels = {
-    "grayscale": "Doğrudan Gri Düzey",
-    "otsu": "Küresel Otsu",
+
+    "grayscale": "Doğrudan Gri Düzey (Otsu)",
+
+    "tess_leptonica_otsu": "Tesseract Uyarlamalı Otsu",
+
+    "tess_sauvola": "Tesseract Sauvola",
+
+    "otsu": "Harici Küresel Otsu",
+
     "yerel": "Yerel Ortalama",
-    "sauvola": "Sauvola",
+
+    "sauvola": "Harici Sauvola",
+
     "gauss_otsu": "Gauss AD + Otsu",
+
     "morph_otsu": "Morfolojik AD + Otsu",
+
 }
 
-all_si = pd.concat([si_shadow_df, si_bal_df], ignore_index=True)
-print("| Aydınlatma Koşulu | OCR Girdisi | Ort. ± SS (%) | Ortanca (%) | En Düşük–En Yüksek (%) |")
-print("|:------------------|:------------|:-------------:|:-----------:|:----------------------:|")
-for ck, cname in [("hafif", "Yumuşak Gölge"), ("belirgin", "Belirgin Gölge"), ("dengeli", "Dengeli Işık (Kontrol)")]:
-    sub_c = all_si[all_si["condition"] == ck]
+
+
+print("| Aydınlatma Koşulu | OCR Girdisi | Ort. ± SS (%) | Ortanca (IQR) (%) | En Düşük–En Yüksek (%) |")
+
+print("|:------------------|:------------|:-------------:|:-----------------:|:----------------------:|")
+
+for ck, cname in [
+
+    ("hafif", "Yumuşak Gölge (Düşük Işık)"),
+
+    ("belirgin", "Belirgin Gölge"),
+
+    ("dengeli", "Dengeli Işık (Kontrol)"),
+
+]:
+
+    sub_c = ext_df[ext_df["condition"] == ck]
+
     min_m = sub_c.groupby("method")["cer_pct"].mean().min()
-    methods = (
-        ("grayscale", "otsu", "yerel", "sauvola", "gauss_otsu", "morph_otsu")
-        if ck != "dengeli"
-        else ("grayscale", "otsu", "gauss_otsu", "morph_otsu")
-    )
-    for mk in methods:
-        vals = sub_c[sub_c["method"] == mk]["cer_pct"]
-        ms = f"{tr_num(vals.mean(), 2)} ± {tr_num(vals.std(ddof=1), 2)}"
-        if abs(vals.mean() - min_m) < 1e-9:
+
+    for mk in ("grayscale", "tess_leptonica_otsu", "tess_sauvola", "otsu", "yerel", "sauvola", "gauss_otsu", "morph_otsu"):
+
+        st = cell_stats(ext_df, ck, mk)
+
+        ms = f"{tr_num(st['mean'], 2)} ± {tr_num(st['sd'], 2)}"
+
+        if abs(st["mean"] - min_m) < 1e-9:
+
             ms = f"**{ms}**"
-        med_s = tr_num(vals.median(), 2)
-        rng_s = f"{tr_num(vals.min(), 2)}–{tr_num(vals.max(), 2)}"
-        print(f"| {cname} | {m_labels[mk]} | {ms} | {med_s} | {rng_s} |")
+
+        med_iqr = f"{tr_num(st['med'], 2)} ({tr_num(st['iqr'], 2)})"
+
+        rng_s = f"{tr_num(st['min'], 2)}–{tr_num(st['max'], 2)}"
+
+        print(f"| {cname} | {m_labels[mk]} | {ms} | {med_iqr} | {rng_s} |")
+
 ```
 
-**Birincil test sonuçları.** Yumuşak gölge koşulunda doğrudan gri düzey girdisi yüksek ve değişken hata üretmiştir (ortalama **%57,93 ± 25,07**; ortanca %71,50). Gauss AD + Otsu uygulandığında ortalama CER **%1,96 ± 2,63**’e (ortanca %0,73) düşmüştür; azalma sekiz test sayfasının tamamında (8/8) aynı yöndedir (ortalama fark **−55,97 yp**, HL = −54,96 yp, %95 GA [−71,84; −38,50], düzeltilmemiş kesin Wilcoxon _p_ = **0,0078** < 0,025). Bu fark Bonferroni düzeltmeli eşikte istatistiksel olarak anlamlıdır.
 
-Belirgin yarı sayfa gölgesinde doğrudan gri düzey hattının ortalama tam sayfa CER’i **%44,92 ± 1,47** olmuştur. **Gauss AD + Otsu hattı, doğrudan gri düzey hattına göre sekiz test sayfasının tamamında daha düşük tam sayfa CER vermiştir.** Ortalama CER Gauss AD + Otsu hattında **%2,50 ± 3,28** (ortanca %0,77) olmuştur (ortalama fark **−42,42 yp**, HL = −43,13 yp, %95 GA [−44,85; −39,39], düzeltilmemiş _p_ = **0,0078** < 0,025). Bu fark Bonferroni düzeltmeli eşikte istatistiksel olarak anlamlıdır. Her iki birincil testte de fark sekiz sayfanın tamamında aynı yöndedir ve ortalama farklar (−55,97 ve −42,42 yp) gri düzey hattının ortalama CER’inin %94–97’sine karşılık gelmektedir.
-
-Bu koşulda doğrudan gri düzey hattının OCR çıktısı, sekiz sayfada kaynak metnin yalnızca %54,5–59,5’i uzunluğundadır ve düzenleme işlemlerinin en az %96’sı silmedir; yani hatanın büyük bölümü okunamayan metinden kaynaklanmaktadır. Bu toplam CER, hataların sayfa içindeki konumunu tek başına belirlemez; S03’teki nitel örnek yalnızca gölgeli bölgedeki bir eşikleme sorunuyla tutarlıdır.
-
-Yerel eşikleme yöntemlerinin sonuçları ikincil ve keşfedici kapsamda yalnızca betimleyici olarak sunulmuştur. @tbl-ocr-ozet’de yerel ortalama yumuşak/belirgin gölgede **%2,85/%2,57**, Sauvola ise **%3,69/%2,98** ortalama CER üretmiştir; bu yöntemler ile Gauss AD + Otsu arasında üstünlük sınaması yapılmamıştır.
-
-![Değerlendirme setindeki sekiz test sayfası (S03–S10) için yumuşak ve belirgin gölge koşullarında dört OCR girdisinin referanssız tek görüntü CER (%) değerleri. Düşey açık mavi çizgiler her sayfadaki doğrudan gri düzeyden Gauss AD + Otsu’ya düşüşü gösterir; 0 değerini görünür kılmak için dikey eksende simetrik logaritmik (`symlog`) ölçek kullanılmıştır.](figures_kisa/fig2_cer_sayfalar_tr.png){#fig-cer-sayfalar width=100%}
-
-## İkincil Analizler: Düzeltmesiz Otsu ve Morfolojik Kapanma
-
-@tbl-istatistik’te Gauss AD + Otsu hattı hem doğrudan gri düzey hem de düzeltmesiz harici Otsu hattından daha düşük CER üretmiştir; Otsu karşılaştırması ikincil ve keşfedicidir. Yumuşak gölgede Gauss AD + Otsu, harici Otsu’ya (%64,29 ± 26,70) kıyasla ortalama −62,33 yp (8/8 sayfa, _p_ = 0,0078); belirgin gölgede (%46,35 ± 1,60) ise ortalama −43,85 yp (8/8 sayfa, _p_ = 0,0078) daha düşük CER üretmiştir.
-
-Arka plan kestirimini Gauss yerine **morfolojik kapanma** ile gerçekleştirmek de aynı örüntüyü tekrarlamıştır: morfolojik AD + Otsu ortalama CER’i yumuşak gölgede **%2,98 ± 3,20**’ye, belirgin gölgede **%3,16 ± 4,28**’e indirerek her iki koşulda hem gri düzey hem düzeltmesiz Otsu girdilerini **8/8** sayfada geride bırakmıştır (tüm ikincil çiftlerde _p_ = 0,0078). Dolayısıyla belirgin CER düşüşü, incelenen iki arka plan kestiricisinin her ikisinde de benzer büyüklükte gözlenmiştir; yalnızca iki kestirici denendiğinden bu gözlem diğer arka plan kestirim yöntemlerine genellenemez.
 
 ```{python}
-#| label: tbl-istatistik
-#| tbl-cap: "Gölgeli koşullarda referanssız tek görüntü eşleştirilmiş CER (%) farkları (S03–S10, n = 8; İyileşme = CER’i düşen sayfa sayısı; negatif değer ilk yöntemin daha düşük hata verdiğini gösterir; iki birincil test için Bonferroni eşiği α = 0,025). HL Hodges–Lehmann tahminidir; %95 GA, mevcut fotoğraflardan hesaplanan sayfa bazlı CER farklarının 10.000 yeniden örneklenmesiyle elde edilen ortalama fark bootstrap güven aralığıdır. Aynı sayfa–koşul için yalnızca bir fotoğraf bulunduğundan yeniden çekim değişkenliği bu aralıklarda ayrı olarak ölçülmemiştir. Tüm p değerleri düzeltilmemiş kesin Wilcoxon p değerleridir; Bonferroni eşiği yalnızca iki birincil teste uygulanmıştır, ikincil karşılaştırmalar keşfedicidir ve çoklu karşılaştırma düzeltmesi yapılmamıştır."
-#| tbl-colwidths: [9, 39, 7, 8, 8, 8, 14, 7]
+
 #| output: asis
 
-role_tr = {"birincil": "Birincil", "ikincil": "İkincil"}
-print("| Tür | Karşılaştırma (CER Farkı) | İyileşme | Ort. (yp) | Ortanca | HL | %95 GA (ortalama fark) | _p_ |")
-print("|:---:|:--------------------------|:--------:|:---------:|:------:|:--:|:------:|:---:|")
-for _, r in stats_df.iterrows():
-    ci_s = f"[{fmt_signed(r['boot_ci_low'], 2)}; {fmt_signed(r['boot_ci_high'], 2)}]"
-    imp_s = f"{int(r['n_improved'])}/8"
-    print(
-        f"| {role_tr[r['role']]} | {r['comparison']} | {imp_s} | {fmt_signed(r['mean_diff'], 2)} "
-        f"| {fmt_signed(r['median_diff'], 2)} | {fmt_signed(r['hl_estimate'], 2)} | {ci_s} | {tr_num(r['exact_wilcoxon_p'], 4)} |"
-    )
+
+
+s_soft_g = cell_stats(ext_df, "hafif", "grayscale")
+
+s_soft_ic = cell_stats(ext_df, "hafif", "gauss_otsu")
+
+r_soft = stat_row("hafif", "gauss_otsu", "grayscale")
+
+
+
+s_sharp_g = cell_stats(ext_df, "belirgin", "grayscale")
+
+s_sharp_ic = cell_stats(ext_df, "belirgin", "gauss_otsu")
+
+r_sharp = stat_row("belirgin", "gauss_otsu", "grayscale")
+
+
+
+print(
+
+    f"**Birincil test sonuçları.** Yumuşak gölge (düşük ışık gradyanı) koşulunda doğrudan gri düzey girdisi yüksek "
+
+    f"ve değişken hata üretmiştir (ortalama **%{tr_num(s_soft_g['mean'])} ± {tr_num(s_soft_g['sd'])}**; ortanca %{tr_num(s_soft_g['med'])}, "
+
+    f"IQR %{tr_num(s_soft_g['iqr'])}). Gauss AD + Otsu uygulandığında ortalama CER **%{tr_num(s_soft_ic['mean'])} ± {tr_num(s_soft_ic['sd'])}**’e "
+
+    f"(ortanca %{tr_num(s_soft_ic['med'])}, IQR %{tr_num(s_soft_ic['iqr'])}) düşmüştür; azalma {int(r_soft['n_improved'])}/8 test sayfasında "
+
+    f"aynı yöndedir (ortalama fark **{fmt_signed(r_soft['mean_diff'])} yp**, HL = {fmt_signed(r_soft['hl_estimate'])} yp, "
+
+    f"%95 GA [{fmt_signed(r_soft['boot_ci_low'])}; {fmt_signed(r_soft['boot_ci_high'])}], düzeltilmemiş kesin Wilcoxon _p_ = "
+
+    f"**{tr_num(r_soft['exact_wilcoxon_p'], 4)}**).\n"
+
+)
+
+
+
+print(
+
+    f"Belirgin yarı sayfa gölgesinde doğrudan gri düzey hattının ortalama tam sayfa CER’i **%{tr_num(s_sharp_g['mean'])} ± {tr_num(s_sharp_g['sd'])}** "
+
+    f"(ortanca %{tr_num(s_sharp_g['med'])}, IQR %{tr_num(s_sharp_g['iqr'])}) olmuştur. Gauss AD + Otsu hattı, doğrudan gri düzey hattına göre "
+
+    f"{int(r_sharp['n_improved'])}/8 test sayfasında daha düşük tam sayfa CER vermiş ve ortalama CER **%{tr_num(s_sharp_ic['mean'])} ± {tr_num(s_sharp_ic['sd'])}** "
+
+    f"(ortanca %{tr_num(s_sharp_ic['med'])}, IQR %{tr_num(s_sharp_ic['iqr'])}) düzeyine inmiştir (ortalama fark **{fmt_signed(r_sharp['mean_diff'])} yp**, "
+
+    f"HL = {fmt_signed(r_sharp['hl_estimate'])} yp, %95 GA [{fmt_signed(r_sharp['boot_ci_low'])}; {fmt_signed(r_sharp['boot_ci_high'])}], "
+
+    f"düzeltilmemiş _p_ = **{tr_num(r_sharp['exact_wilcoxon_p'], 4)}**).\n"
+
+)
+
 ```
 
-## Dengeli Işık Kontrolü
 
-Eklenmiş gölge bulunmayan **dengeli ışık kontrolünde** (tekil çekim, S03–S10) dört girdinin ortalama CER değerleri doğrudan gri düzeyde **%6,13 ± 6,00** (ortanca %3,91), küresel Otsu’da **%6,01 ± 8,56** (ortanca %1,41), Gauss AD + Otsu’da **%1,74 ± 3,27** (ortanca %0,51) ve morfolojik kapanmada **%1,94 ± 2,58** (ortanca %0,76) olmuştur. Küresel Otsu’nun yüksek standart sapması ağırlıklı olarak **S05** (%22,77 CER) ve **S04** (%15,68 CER) sayfalarından kaynaklanmıştır; buna karşın Gauss AD + Otsu aynı sayfalarda %0,00 ve %0,68 CER vermiştir. S05 dışındaki yedi sayfada farklar küçülmekte (gri %4,39; Otsu %3,61; Gauss %1,99; morfolojik %2,21). S04 ve S05 birlikte dışarıda bırakıldığında ise sıralama tersine dönmekte, düzeltmesiz Otsu’nun ortalama CER’i %1,60’a, Gauss AD + Otsu’nun ortalaması ise %2,21’e düşmektedir. S09 (Otsu %0,53; Gauss %1,14) ve S10 (Otsu %5,64; Gauss %9,69) sayfalarında düzeltmesiz Otsu daha düşük hata üretmektedir. Harf yoğunluğu, aralık ve arka plan değişiminin bu farklara katkısı ayrı ayrı sınanmamıştır. Bu koşulda arka plan da tam tekdüze değildir (arka plan oranı sayfa bazında 1,49–1,61) ve sayfa düzeyindeki değerler görüntü işleme hattına duyarlıdır (bkz. Sınırlılıklar).
+
+![Değerlendirme setindeki sekiz test sayfası (S03–S10) için yumuşak (düşük ışık gradyanı) ve belirgin gölge koşullarında seçili OCR girdilerinin ortak eğim düzeltmeli CER (%) değerleri.](figures_kisa/fig2_cer_sayfalar_tr.png){#fig-cer-sayfalar width=100%}
+
+
+
+## İkincil Analizler: Yerleşik Tesseract Modları, Düzeltmesiz Otsu, Morfolojik Kapanma ve Çalışma Süresi
+
+
+
+```{python}
+
+#| output: asis
+
+
+
+r_to_s = stat_row("hafif", "gauss_otsu", "tess_leptonica_otsu")
+
+r_to_b = stat_row("belirgin", "gauss_otsu", "tess_leptonica_otsu")
+
+r_ts_s = stat_row("hafif", "gauss_otsu", "tess_sauvola")
+
+r_ts_b = stat_row("belirgin", "gauss_otsu", "tess_sauvola")
+
+s_m_s = cell_stats(ext_df, "hafif", "morph_otsu")
+
+s_m_b = cell_stats(ext_df, "belirgin", "morph_otsu")
+
+
+
+rt_g = runtime_df[runtime_df["method"] == "gauss_otsu"].iloc[0]
+
+rt_m = runtime_df[runtime_df["method"] == "morph_otsu"].iloc[0]
+
+rt_o = runtime_df[runtime_df["method"] == "otsu"].iloc[0]
+
+rt_y = runtime_df[runtime_df["method"] == "yerel"].iloc[0]
+
+rt_sv = runtime_df[runtime_df["method"] == "sauvola"].iloc[0]
+
+
+
+print(
+
+    f"@tbl-istatistik’te Gauss AD + Otsu hattı hem harici düzeltmesiz Otsu’ya hem de Tesseract 5.4.0’ın yerleşik "
+
+    f"uyarlamalı modlarına göre karşılaştırılmıştır. Yerleşik uyarlamalı Otsu’ya kıyasla ortalama CER farkı "
+
+    f"yumuşak gölgede {fmt_signed(r_to_s['mean_diff'])} yp ({int(r_to_s['n_improved'])}/8 sayfa, _p_ = {tr_num(r_to_s['exact_wilcoxon_p'], 4)}), "
+
+    f"belirgin gölgede {fmt_signed(r_to_b['mean_diff'])} yp ({int(r_to_b['n_improved'])}/8 sayfa, _p_ = {tr_num(r_to_b['exact_wilcoxon_p'], 4)}) "
+
+    f"olmuştur. Yerleşik Sauvola moduna kıyasla ortalama fark yumuşak gölgede {fmt_signed(r_ts_s['mean_diff'])} yp "
+
+    f"({int(r_ts_s['n_improved'])}/8 sayfa, _p_ = {tr_num(r_ts_s['exact_wilcoxon_p'], 4)}), belirgin gölgede "
+
+    f"{fmt_signed(r_ts_b['mean_diff'])} yp ({int(r_ts_b['n_improved'])}/8 sayfa, _p_ = {tr_num(r_ts_b['exact_wilcoxon_p'], 4)}) olarak ölçülmüştür.\n"
+
+)
+
+
+
+print(
+
+    f"Arka plan kestirimini Gauss yerine **morfolojik kapanma** ile gerçekleştirmek benzer örüntüyü tekrarlamıştır: "
+
+    f"morfolojik AD + Otsu ortalama CER’i yumuşak gölgede **%{tr_num(s_m_s['mean'])} ± {tr_num(s_m_s['sd'])}**’ye, "
+
+    f"belirgin gölgede **%{tr_num(s_m_b['mean'])} ± {tr_num(s_m_b['sd'])}**’e indirmiştir.\n"
+
+)
+
+
+
+print(
+
+    f"**Ön işleme çalışma süresi ($n = 24$ test görüntüsü).** Sayfa başına ortalama ön işleme süresi harici küresel Otsu için "
+
+    f"{tr_num(rt_o['prep_mean_ms'], 1)} ± {tr_num(rt_o['prep_sd_ms'], 1)} ms (ortanca {tr_num(rt_o['prep_median_ms'], 1)} ms), "
+
+    f"yerel ortalama için {tr_num(rt_y['prep_mean_ms'], 1)} ± {tr_num(rt_y['prep_sd_ms'], 1)} ms, "
+
+    f"harici Sauvola için {tr_num(rt_sv['prep_mean_ms'], 1)} ± {tr_num(rt_sv['prep_sd_ms'], 1)} ms, "
+
+    f"morfolojik AD + Otsu için {tr_num(rt_m['prep_mean_ms'], 1)} ± {tr_num(rt_m['prep_sd_ms'], 1)} ms ve "
+
+    f"Gauss AD + Otsu için {tr_num(rt_g['prep_mean_ms'], 1)} ± {tr_num(rt_g['prep_sd_ms'], 1)} ms (ortanca {tr_num(rt_g['prep_median_ms'], 1)} ms, "
+
+    f"IQR {tr_num(rt_g['prep_iqr_ms'], 1)} ms) olarak ölçülmüştür.\n"
+
+)
+
+```
+
+
+
+```{python}
+
+#| label: tbl-istatistik
+
+#| tbl-cap: "Ortak ikilileştirme öncesi eğim düzeltmeli referanssız tek görüntü hattında eşleştirilmiş CER (%) farkları (S03–S10, n = 8; İyileşme = CER’i düşen sayfa sayısı; negatif değer ilk yöntemin daha düşük hata verdiğini gösterir; iki birincil test için Bonferroni eşiği α = 0,025). HL Hodges–Lehmann tahminidir; %95 GA, 10.000 yeniden örneklemeli bootstrap güven aralığıdır. Tüm p değerleri düzeltilmemiş kesin Wilcoxon p değerleridir."
+
+#| tbl-colwidths: [9, 39, 7, 8, 8, 8, 14, 7]
+
+#| output: asis
+
+
+
+role_tr = {"birincil": "Birincil", "ikincil": "İkincil"}
+
+print("| Tür | Karşılaştırma (CER Farkı) | İyileşme | Ort. (yp) | Ortanca | HL | %95 GA (ortalama fark) | _p_ |")
+
+print("|:---:|:--------------------------|:--------:|:---------:|:------:|:--:|:------:|:---:|")
+
+for _, r in ext_stats_df.iterrows():
+
+    ci_s = f"[{fmt_signed(r['boot_ci_low'], 2)}; {fmt_signed(r['boot_ci_high'], 2)}]"
+
+    imp_s = f"{int(r['n_improved'])}/8"
+
+    print(
+
+        f"| {role_tr[r['role']]} | {r['comparison']} | {imp_s} | {fmt_signed(r['mean_diff'], 2)} "
+
+        f"| {fmt_signed(r['median_diff'], 2)} | {fmt_signed(r['hl_estimate'], 2)} | {ci_s} | {tr_num(r['exact_wilcoxon_p'], 4)} |"
+
+    )
+
+```
+
+
+
+## Dengeli Işık Kontrolü ve Hizalanmış Duyarlılık Kontrolü
+
+
+
+```{python}
+
+#| output: asis
+
+
+
+b_g = cell_stats(ext_df, "dengeli", "grayscale")
+
+b_o = cell_stats(ext_df, "dengeli", "otsu")
+
+b_ic = cell_stats(ext_df, "dengeli", "gauss_otsu")
+
+b_m = cell_stats(ext_df, "dengeli", "morph_otsu")
+
+b_y = cell_stats(ext_df, "dengeli", "yerel")
+
+b_sv = cell_stats(ext_df, "dengeli", "sauvola")
+
+
+
+al_b_o = aligned_test[(aligned_test["condition"] == "dengeli") & (aligned_test["method"] == "otsu")]["cer_pct"].mean()
+
+al_b_ic = aligned_test[(aligned_test["condition"] == "dengeli") & (aligned_test["method"] == "gauss_otsu")]["cer_pct"].mean()
+
+al_s_g = aligned_test[(aligned_test["condition"] == "hafif") & (aligned_test["method"] == "grayscale")]["cer_pct"].mean()
+
+al_s_ic = aligned_test[(aligned_test["condition"] == "hafif") & (aligned_test["method"] == "gauss_otsu")]["cer_pct"].mean()
+
+al_k_g = aligned_test[(aligned_test["condition"] == "belirgin") & (aligned_test["method"] == "grayscale")]["cer_pct"].mean()
+
+al_k_ic = aligned_test[(aligned_test["condition"] == "belirgin") & (aligned_test["method"] == "gauss_otsu")]["cer_pct"].mean()
+
+
+
+print(
+
+    f"Eklenmiş gölge bulunmayan **dengeli ışık kontrolünde** (S03–S10) ortalama CER doğrudan gri düzeyde "
+
+    f"**%{tr_num(b_g['mean'])} ± {tr_num(b_g['sd'])}** (ortanca %{tr_num(b_g['med'])}, IQR %{tr_num(b_g['iqr'])}), "
+
+    f"küresel Otsu’da **%{tr_num(b_o['mean'])} ± {tr_num(b_o['sd'])}** (ortanca %{tr_num(b_o['med'])}, IQR %{tr_num(b_o['iqr'])}), "
+
+    f"Gauss AD + Otsu’da **%{tr_num(b_ic['mean'])} ± {tr_num(b_ic['sd'])}** (ortanca %{tr_num(b_ic['med'])}, IQR %{tr_num(b_ic['iqr'])}), "
+
+    f"morfolojik AD + Otsu’da **%{tr_num(b_m['mean'])} ± {tr_num(b_m['sd'])}**, yerel ortalamada **%{tr_num(b_y['mean'])} ± {tr_num(b_y['sd'])}** "
+
+    f"ve harici Sauvola’da **%{tr_num(b_sv['mean'])} ± {tr_num(b_sv['sd'])}** olarak ölçülmüştür. "
+
+    f"İkincil **hizalanmış görüntü duyarlılık kontrolünde** (`data/ocr_results.csv`) dengeli ışıkta ortalama CER küresel Otsu için "
+
+    f"%{tr_num(al_b_o)}, Gauss AD + Otsu için %{tr_num(al_b_ic)} düzeyine kayarken, gölgeli koşullarda Gauss AD + Otsu’nun doğrudan "
+
+    f"gri düzeye göre büyük ortalama avantajı korunmuştur (yumuşak gölgede %{tr_num(al_s_ic)}’e karşı %{tr_num(al_s_g)}; "
+
+    f"belirgin gölgede %{tr_num(al_k_ic)}’a karşı %{tr_num(al_k_g)}).\n"
+
+)
+
+```
+
+
 
 ## Belirgin Gölge İçin Nitel Örnek
 
+
+
 @fig-nitel, belirgin yarı sayfa gölgesi altındaki S03 sayfasında gözlenen sonuçla uyumlu bir düzeltme örneği sunmaktadır. Ham gri düzey profilde (panel a) küresel Otsu eşiği ($T = 143$) koyu sağ yarıdaki kâğıt parlaklığının üzerinde kaldığından, düzeltmesiz Otsu çıktısında (panel d) sayfanın gölgeli yarısı siyaha dönmüş ve tam sayfa CER %46,54 olmuştur. Gauss aydınlatma düzeltmesi sonrasında (panel b) arka plan incelenen yatay kesitte düzleşmiş ve normalize $[0, 255]$ ölçeğindeki yeni Otsu eşiği ($T = 109$; ham ölçekle doğrudan karşılaştırılamaz) bu kesitte harf–kâğıt ayrımını sağlamış; S03’ün tam sayfa CER’i %0,38’e inmiştir. Bu tek kesit, tüm sayfalardaki mekanizmayı kanıtlamaz.
 
-![Belirgin yarı sayfa gölgesi altındaki S03 test sayfası için nitel örnek: (a) ham gri ölçekte 1B parlaklık profili ve küresel Otsu eşiği ($T = 143$), (b) Gauss aydınlatma düzeltmesi sonrası normalize $[0, 255]$ ölçekteki profil ve yeni Otsu eşiği ($T = 109$; iki ölçek doğrudan karşılaştırılamaz), (c–e) aynı kesitte ham gri düzey, düzeltmesiz Otsu ve Gauss AD + Otsu çıktıları ile tam sayfa tekil çekim CER değerleri. (a–b) profiller, kırpılmış görüntüde 910. satır çevresindeki 5 satırın ortalamasıdır (908–912. satırlar; x = 480–2360 piksel).](figures_kisa/fig3_nitel_s03_tr.png){#fig-nitel width=96%}
+
+
+![Belirgin yarı sayfa gölgesi altındaki S03 test sayfası için nitel örnek: (a) ham gri ölçekte 1B parlaklık profili ve küresel Otsu eşiği ($T = 143$), (b) Gauss aydınlatma düzeltmesi sonrası normalize $[0, 255]$ ölçekteki profil ve yeni Otsu eşiği ($T = 109$; iki ölçek doğrudan karşılaştırılamaz), (c–e) aynı kesitte ham gri düzey, düzeltmesiz Otsu ve Gauss AD + Otsu çıktıları ile tam sayfa tekil çekim CER değerleri.](figures_kisa/fig3_nitel_s03_tr.png){#fig-nitel width=96%}
+
+
 
 # Tartışma
 
+
+
 ## Bulguların Yorumu ve Çalışma Mekanizması
 
-Birincil karşılaştırmada Gauss AD + Otsu hattı, doğrudan gri düzey hattına göre CER’i yumuşak gölgede yaklaşık 56, belirgin gölgede yaklaşık 42 yüzde puanı düşürmüştür. Bu, iki tamamlanmış hattın toplam performans farkıdır; hangi ön işleme adımının bu farkı oluşturduğunu tek başına göstermez.
 
-@fig-nitel’te sunulan S03 örneğinin parlaklık profilleri, düzeltme öncesinde gölgeli bölgedeki kâğıt gri düzeyleri ile aydınlık bölgedeki harf gri düzeylerinin örtüştüğünü göstermektedir. Gauss düzeltmesi sonrasında incelenen kesitte harf–arka plan ayrımı iyileşmiş olsa da bu yerel değişimin tam sayfa CER düşüşüne katkısı ayrıca ölçülmemiştir. Morfolojik AD + Otsu hattı da gölgeli koşullarda düşük CER üretmiştir; ancak bu sonuç iki hattın aynı mekanizmayla çalıştığını göstermez.
 
-Tesseract kılavuzuna göre motorun varsayılan dahili ikilileştirmesi küresel Otsu’dur [@tesseractmanual]. Tesseract 4 ve sonraki sürümlerde bu ikili görüntü karakter tanımada değil, satır ve blok bölütlemesinde kullanılır; tanıma ise gri düzey görüntü üzerinde yapılır [@sachunsky2020]. Belirgin gölgede doğrudan gri düzey çıktısının kaynak metnin yalnızca %54,5–59,5’i uzunluğunda kalması, gölgeli bölgedeki satırların bölütleme aşamasında bulunamamış olabileceğiyle uyumludur; ancak motor içi ara maske dışa aktarılmadığından bu mekanizma doğrudan doğrulanmamıştır.
+Birincil karşılaştırmada, eğim düzeltmesi tüm yöntemler için ikilileştirme öncesinde ortak uygulandığında da Gauss AD + Otsu hattı doğrudan gri düzey hattına göre her iki gölge koşulunda CER’i belirgin biçimde düşürmüştür. @fig-nitel’te sunulan S03 örneğinin parlaklık profilleri, düzeltme öncesinde gölgeli bölgedeki kâğıt gri düzeyleri ile aydınlık bölgedeki harf gri düzeylerinin örtüştüğünü, Gauss düzeltmesi sonrasında ise incelenen kesitte harf–arka plan ayrımının belirgin biçimde iyileştiğini göstermektedir.
 
-Bununla birlikte, sayısal farkın nedensel yorumunu sınırlayan ikinci bir unsur işlem sırasıdır. Birincil karşılaştırmada eğim döndürmesi Gauss AD + Otsu hattında harici ikilileştirmeden sonra, doğrudan gri düzey hattında ise Tesseract’ın dahili ikilileştirmesinden önce yapılmıştır. Bu nedenle gözlenen CER farkı iki işlem hattının tamamına aittir; işlem sırasının katkısı bu karşılaştırmada ayrıştırılmamıştır. Gauss hattında ve düzeltmesiz harici Otsu hattında aynı harici ikilileştirme sırasının kullanıldığı ikincil Gauss–Otsu karşılaştırması, aydınlatma düzeltmesi adımlarının birlikte katkısını destekleyen ancak keşfedici bir bulgudur; bölme ve min–maks ölçeklemenin ayrı katkıları ölçülmemiştir.
 
-Yerel ortalama ve Sauvola yöntemleri de gölgeli koşullarda düşük ortalama CER üretmiştir (@tbl-ocr-ozet). Bu nedenle sonuçlar, Gauss aydınlatma düzeltmesinin incelenen koşullarda tek uygulanabilir ön işlem seçeneği olduğu anlamına gelmez; ham ortalamalardaki küçük farklılıklar yöntemler arasında üstünlük veya eşdeğerlik kanıtlamaz.
 
-Dengeli ışık kontrolündeki fark birkaç sayfaya ve görüntü işleme hattına duyarlıdır. Bu nedenle betimleyici kontrol, eklenmiş gölge bulunmadığında aydınlatma düzeltmesinin yarar sağladığını veya her zaman zararsız olduğunu göstermek için yeterli değildir.
+Tesseract kılavuzuna göre motorun varsayılan dahili ikilileştirmesi küresel Otsu’dur [@tesseractmanual]. Tesseract 4 ve sonraki sürümlerde bu ikili görüntü karakter tanımada değil, satır ve blok bölütlemesinde kullanılır; tanıma ise gri düzey görüntü üzerinde yapılır [@sachunsky2020]. Yerleşik uyarlamalı Otsu ve Sauvola modlarının (`thresholding_method=1` ve `2`) eklenmesi, harici aydınlatma düzeltmesinin yalnızca Tesseract’ın varsayılan küresel eşiğine değil, motorun kendi uyarlamalı ikilileştirme seçeneklerine karşı davranışını da görünür kılmıştır.
+
+
+
+```{python}
+
+#| output: asis
+
+
+
+# Sayfa bazlı artık hata (residual error) gözlemi — dinamik olarak ext_df'den hesaplanır
+
+ic_sub = ext_df[ext_df["method"] == "gauss_otsu"]
+
+def pval(pid, cond):
+
+    return ic_sub[(ic_sub["page_id"] == pid) & (ic_sub["condition"] == cond)]["cer_pct"].iloc[0]
+
+
+
+print(
+
+    f"Gauss AD + Otsu sonrasında kalan artık hatalar sayfa bazında incelendiğinde, görece yüksek hataların tipografik "
+
+    f"olarak sıkışık veya yapısal açıdan heterojen sayfalarda yoğunlaştığı görülmektedir: sıkışık aralıklı S04 "
+
+    f"(yumuşak %{tr_num(pval('S04','hafif'))}, belirgin %{tr_num(pval('S04','belirgin'))}) ve S07 "
+
+    f"(yumuşak %{tr_num(pval('S07','hafif'))}, belirgin %{tr_num(pval('S07','belirgin'))}), başlıklı orta-sıkışık S09 "
+
+    f"(belirgin %{tr_num(pval('S09','belirgin'))}) ve karma puntolu S10 (dengeli %{tr_num(pval('S10','dengeli'))}). "
+
+    f"`--psm 6` ayarı tek düzgün metin bloğu varsaydığından başlıklar ve karma punto büyüklükleri (S09–S10) ile sıkışık "
+
+    f"satır aralıkları (S04, S07) bölütleme ve eşikleme aşamalarıyla etkileşime girebilmektedir; ancak düzen etkenleri "
+
+    f"ayrı ayrı deneysel olarak yalıtılmamıştır.\n"
+
+)
+
+```
+
+
+
+Yerel ortalama ve Sauvola yöntemleri de gölgeli koşullarda düşük ortalama CER üretmiştir (@tbl-ocr-ozet). Bu nedenle sonuçlar, Gauss aydınlatma düzeltmesinin incelenen koşullarda tek uygulanabilir ön işlem seçeneği olduğu anlamına gelmez; ham ortalamalardaki küçük farklılıklar yöntemler arasında üstünlük veya eşdeğerlik kanıtlamaz. Dengeli ışık kontrolündeki küçük farkların birkaç sayfaya ve görüntü işleme hattına duyarlı olması nedeniyle, eklenmiş gölge bulunmadığında aydınlatma düzeltmesinin her koşulda yararlı veya zararsız olduğu iddia edilemez.
+
+
 
 ## Literatürle Karşılaştırma
 
+
+
 Düzensiz aydınlatılmış belge fotoğraflarında düzeltmesiz küresel Otsu’nun yüksek OCR hatası vermesi, literatürde bildirilen eğilimle uyumludur. @michalak2020, *Lorem ipsum* metinli 176 düzensiz aydınlatılmış belge fotoğrafında Tesseract 4 ile küresel Otsu için 0,68, Sauvola için 0,94 OCR F-ölçütü bildirmiştir.
 
-@bloechle2024 aynı WEZUT veri kümesinde Google Vision OCR ile karakter F-skorunu küresel Otsu için %73,48, Sauvola için %99,86 ve kendi uyarlamalı yöntemleri ZigZag için %99,93 olarak raporlamıştır. Bu çalışmada Gauss aydınlatma düzeltmesinden sonra aynı küresel eşikleme yöntemiyle iki gölge koşulunda da düşük CER elde edilmiştir; düzeltmesiz küresel Otsu’nun CER’i (%64,29 ve %46,35) diğer girdilerinkinden (%1,96–3,69) yüksektir. Ancak ölçütler, OCR motorları, kameralar ve veri kümeleri farklı olduğundan sayısal değerler doğrudan karşılaştırılamaz; karşılaştırma yalnızca eğilimin yönü için geçerlidir.
 
-Gölgeli görüntülerde doğrudan gri düzey girdinin ve düzeltmesiz Otsu’nun benzer biçimde yüksek CER üretmesi, Tesseract’a doğrudan ham görüntü vermek yerine bir ön işlem kullanılmasının incelenmeye değer olduğunu göstermektedir. Bu uygulama yorumu, yalnızca incelenen görüntü ve motor düzeniyle sınırlıdır.
 
-Bu çalışmanın katkısı belirli bir yöntemin üstünlüğü değil, test aşamasında referans görüntü gerektirmeden tek bir fotoğrafı işleyen aydınlatma düzeltme hattının OCR etkisini eşleştirilmiş telefon çekimlerinde ölçmesidir. Literatürdeki uyarlamalı yöntemlerin güçlü sonuçları ve burada yerel yöntemlerin benzer CER üretmesi, Gauss hattının “en iyi” yöntem olduğu biçimindeki yorumları desteklememektedir.
+@bloechle2024 aynı WEZUT veri kümesinde Google Vision OCR ile karakter F-skorunu küresel Otsu için %73,48, Sauvola için %99,86 ve kendi uyarlamalı yöntemleri ZigZag için %99,93 olarak raporlamıştır. Bu çalışmada da düzeltmesiz küresel eşiklemenin yüksek CER üretmesine karşılık aydınlatma düzeltmesi ve uyarlamalı yöntemlerle hata belirgin biçimde azalmıştır; ancak ölçütler, OCR motorları, kameralar ve veri kümeleri farklı olduğundan karşılaştırma yalnızca eğilimin yönü için geçerlidir.
+
+
 
 Fotoğraflanmış belgelerde ikilileştirme yöntemlerini birden çok mobil cihazla kalite, süre ve bellek ölçütlerine göre değerlendiren kapsamlı çalışmalarla [@chaves2025] karşılaştırıldığında, buradaki sonuçlar tek cihaz, sabit bir düzenek ve sekiz test sayfasıyla sınırlıdır.
 
+
+
 ## Sınırlılıklar
 
-Sonuçlar yorumlanırken aşağıdaki on temel sınırlılık dikkate alınmalıdır:
+
+
+Sonuçlar yorumlanırken aşağıdaki yedi temel sınırlılık dikkate alınmalıdır:
+
+
 
 - **Tek cihaz ve sabit düzenek:** Tüm çekimler iPhone 11 kamerası, tek yazıcı, düz beyaz A4 kâğıt ve sayfaya dik sabit bir düzenekle alınmıştır; elde serbest açıyla çekilmiş perspektif bozulmalı fotoğraflar ve bombeli kitap sayfaları kapsam dışındadır.
-- **Küçük örneklem, tek çekim ve keşfedici tasarım:** Değerlendirme seti $n = 8$ test sayfasından oluşmakta ve her sayfa–aydınlatma koşulu için yalnızca bir fotoğraf çekilmiştir. Bu nedenle tüm _p_ değerleri ve güven aralıkları keşfedici nitelikte yorumlanmalıdır. @tbl-istatistik’teki bootstrap güven aralıkları mevcut fotoğraflardan hesaplanan sayfa bazlı CER farklarına dayanır; aynı sayfanın aynı koşulda yeniden çekilmesinden kaynaklanan değişkenlik bu tasarımda ayrı olarak tahmin edilememiştir.
-- **Yapay metin içeriği:** Sayfalar arası karşılaştırılabilirlik için *Lorem ipsum* metni ve yalnızca Latin karakterler kullanılmıştır; Türkçe diakritikli gerçek belgeler ayrıca test edilmelidir.
-- **Tek OCR motoru:** Değerlendirme yalnızca sözlüksüz Tesseract 5.4.0 ile yapılmıştır; farklı motorlar veya sözlük destekli ardışık işlemler farklı sonuçlar üretebilir.
-- **Yumuşak gölgede ISO karışıklığı:** Düşük ortam ışığında ISO 800–1000 ve uzun pozlama (1/17–1/20 s) kullanıldığından gölge gradyanı ile algılayıcı gürültüsünün etkileri birbirinden ayrılmamıştır.
-- **Çekim sırasının rastgeleleştirilmemesi:** Üç koşul rastgele sırada değil, dengeli → belirgin → yumuşak gölge sırasıyla yaklaşık 20 dakika içinde çekilmiştir. Bu nedenle koşul etkisi ile zaman içinde gerçekleşebilecek kamera, kâğıt veya lamba değişimlerinin etkileri ayrıştırılmamıştır.
-- **Hiperparametre ayarı:** $\sigma = 100$ ve $r = 20$, iki geliştirme sayfasında otomatik referans maskeye göre hesaplanan vekil ROI piksel F1 ölçütüyle seçilmiştir; seçim, gerçek OCR hata sınırlarını veya daha geniş bir parametre evrenini temsil etmez.
-- **Kapsam dışı bırakılan yöntemler:** Yerel ortalama ve Sauvola yalnızca gölgeli koşullarda betimleyici, ikincil karşılaştırmalar olarak raporlanmış; bu yöntemler arasında üstünlük sınaması yapılmamıştır. Çalışma süresi kıyaslamaları ve derin öğrenme yaklaşımları bu çalışmanın kapsamı dışındadır.
-- **Görüntü işleme hattına duyarlılık:** Dengeli ışıkta sekiz sayfalık ortalama CER, hizalanmış ve tek görüntü hatlarında Otsu için sırasıyla %10,16 ve %6,01; Gauss AD + Otsu için %2,26 ve %1,74’tür. S05 dışarıda bırakıldığında yöntem sıralaması hatlara göre değişmektedir; bu nedenle dengeli ışık sonuçları ön işleme seçimine duyarlıdır.
-- **Ablasyon yapılmaması:** Hizalanmış hat referansla kayıt ve ortak eğim, tek görüntü hattı ise sabit kırpma ve görüntüye özgü eğim kullanmaktadır (bkz. @sec-degerlendirme). Bu farklardan sorumlu tek bir işlem adımı adım adım ayrıştırılmamıştır. Buna karşılık Gauss AD + Otsu’nun gölgeli koşullardaki doğrudan gri düzeye karşı ortalama üstünlüğü her iki hatta da korunmuştur.
+
+- **Küçük örneklem, tek çekim ve keşfedici tasarım:** Değerlendirme seti $n = 8$ test sayfasından oluşmakta ve her sayfa–aydınlatma koşulu için yalnızca bir fotoğraf çekilmiştir. Tüm _p_ değerleri ve bootstrap güven aralıkları keşfedici nitelikte yorumlanmalıdır; aynı sayfanın yeniden çekim değişkenliği ayrı olarak tahmin edilmemiştir.
+
+- **Yapay metin içeriği ve dil öncülleri:** Sayfalar arası karşılaştırılabilirlik için *Lorem ipsum* metni kullanılmıştır; Türkçe diakritikli gerçek belgeler ayrıca test edilmelidir. Ayrıca sözlük modülleri kapatılmış olsa da Tesseract 5’in İngilizce LSTM modeli (`lang="eng"`) dahili İngilizce karakter dizisi öncüllerini koruyabilmektedir.
+
+- **Tek OCR motoru ve sabit bölütleme modu:** Değerlendirme yalnızca sözlüksüz Tesseract 5.4.0 ve `--psm 6` ayarıyla yapılmıştır; farklı OCR motorları, farklı sayfa bölütleme modları veya sözlük destekli ardışık işlemler farklı sonuçlar üretebilir.
+
+- **Yumuşak gölgede düşük ışık ve ISO karışıklığı:** Yumuşak gölge (düşük ışık gradyanı) koşulunda ortam ışığının kısılması ISO’yu 800–1000’e, pozlamayı 1/17–1/20 s’ye çıkardığından gölge gradyanı ile algılayıcı gürültüsünün etkileri birbirinden ayrılmamıştır.
+
+- **Çekim sırasının rastgeleleştirilmemesi ve parametre ayarı asimetrisi:** Üç koşul rastgele sırada değil, dengeli → belirgin → yumuşak gölge sırasıyla yaklaşık 20 dakika içinde çekilmiştir. Parametre seçimi ($\sigma = 100$, $r = 20$) yalnızca iki geliştirme sayfasında vekil ROI piksel F1 ile yapılmış, yerel ortalama ve Sauvola parametreleri sabit tutulmuştur; derin öğrenme modelleri kapsam dışındadır.
+
+- **Eğim kestirimi bağlılığı ve işlem hattı duyarlılığı:** Eğim düzeltmesi tüm yöntemlerden önce ortak olarak uygulanmış olsa da eğim açısının kendisi Gauss düzeltmeli kopyadan kestirilmiştir. Ayrıca referanssız tek görüntü hattı ile hizalanmış görüntü duyarlılık kontrolü (`data/ocr_results.csv`) arasında dengeli ışık sıralamaları değişmekte, bölme ve min–maks ölçekleme adımlarının ayrı ablasyonu yapılmamaktadır.
+
+
 
 # Sonuç
 
-Bu tek cihazlı (iPhone 11), sabit çekim düzenekli ve sekiz test sayfalı keşfedici deneyde, Gauss aydınlatma düzeltmesi ve Otsu eşiklemesini birleştiren işlem hattı, gölgeli telefon fotoğraflarında doğrudan gri düzey girdi hattına göre daha düşük karakter hata oranı üretmiştir. Referanssız tek görüntü değerlendirmesinde fark, hem yumuşak hem belirgin gölgede sekiz test sayfasının tamamında aynı yöndedir. Bu bulgu, iki tamamlanmış hattın toplam performans farkını göstermektedir; işlem sırası ve ön işlem adımlarının ayrı katkıları belirlenmemiştir.
 
-İkincil yöntem sonuçları keşfedici niteliktedir. Dengeli ışık koşulunda görüntü işleme hattına göre değişen sıralama nedeniyle gölgesiz görüntüler için kesin bir iyileşme iddiası kurulamaz.
 
-Sonuçlar tek cihaz, sabit çekim düzeni, yapay metin içeren sayfalar, tek OCR motoru ve sınırlı test örneklemiyle değerlendirilmelidir. Gelecek çalışmalarda işlem adımlarının ayrı katkılarının kontrollü karşılaştırmalarla incelenmesi; farklı cihazlar, elde çekilmiş görüntüler, gerçek belgeler ve OCR motorları üzerinde değerlendirme yapılması önerilmektedir.
+Bu tek cihazlı (iPhone 11), sabit çekim düzenekli ve sekiz test sayfalı keşfedici deneyde, ortak ikilileştirme öncesi eğim düzeltmesi uygulandığında dahi Gauss aydınlatma düzeltmesi ve Otsu eşiklemesini birleştiren işlem hattı, gölgeli telefon fotoğraflarında doğrudan gri düzey girdi hattına göre belirgin biçimde daha düşük karakter hata oranı üretmiştir.
+
+
+
+İkincil yöntem ve yerleşik Tesseract uyarlamalı mod sonuçları keşfedici niteliktedir. Dengeli ışık koşulunda görüntü işleme hattına göre değişen sıralama nedeniyle gölgesiz görüntüler için kesin bir iyileşme iddiası kurulamaz.
+
+
+
+Gelecek çalışmalarda farklı akıllı telefon kameraları, elde çekilmiş perspektif bozulmalı görüntüler, Türkçe diakritikli gerçek belgeler, farklı sayfa bölütleme modları ve ek OCR motorları üzerinde doğrulama yapılması önerilmektedir.
+
+
 
 # Beyanlar {.unnumbered}
 
+
+
 **Yazar Katkısı:** Her iki yazar (Mehmet Çağdaş Kayalarlıoğulları ve Furkan Akbaş) veri setinin hazırlanması, görüntü işleme ve istatistiksel analiz kodlarının geliştirilmesi, deneylerin yürütülmesi ve makale metninin yazımına eşit katkı sağlamıştır.
+
+
 
 **Çıkar Çatışması:** Yazarlar herhangi bir çıkar çatışması bulunmadığını beyan eder.
 
+
+
 **Etik Beyan:** Bu çalışma insan veya hayvan katılımcı içermemekte olup yalnızca yazarlar tarafından basılmış özgün deney sayfaları üzerinde yürütülmüştür; etik kurul izni gerektirmemektedir.
+
+
 
 **Finansman:** Bu çalışma için herhangi bir kurum veya kuruluştan finansman alınmamıştır.
 
-**Veri ve Kod Erişilebilirliği:** Veri seti, kaynak metinler, geliştirme referans maskeleri, hizalama ve maske üretimi ile OCR ve istatistik betikleri ve CSV çıktıları şu depoda sunulmaktadır: [https://github.com/cagdaskayalar/EffectofIlluminationCorrection](https://github.com/cagdaskayalar/EffectofIlluminationCorrection).
+
+
+**Veri ve Kod Erişilebilirliği:** Veri seti, kaynak metinler, geliştirme referans maskeleri, hizalama ve maske üretimi ile OCR, çalışma süresi ve istatistik betikleri ve CSV çıktıları şu depoda sunulmaktadır: [https://github.com/cagdaskayalar/EffectofIlluminationCorrection](https://github.com/cagdaskayalar/EffectofIlluminationCorrection).
+
+
 
 **Yapay Zekâ Kullanım Beyanı:** Yazarlar bu çalışmanın hazırlanmasında üretken yapay zekâ destekli araçlardan (Google Antigravity/Gemini ve GitHub Copilot); metnin taslak oluşturma, dil düzenleme ve Türkçe–İngilizce uyumu, analiz ve belge üretim betiklerinin yazımı ile sayısal tutarlılık denetimi için yararlanmıştır. İki yazar da tüm içeriği okuyup doğrulamış, son sürümü onaylamış ve yayının sorumluluğunu tümüyle üstlenmiştir.
 
+
+
 ```{=typst}
+
 #v(0.4em)
+
 #set par(leading: 0.43em, spacing: 0.43em)
+
 #set text(size: 8.4pt)
+
 ```
+
+
 
 # Kaynakça {.unnumbered}
 
+
+
 ```{=typst}
+
 #set smartquote(enabled: false)
+
 #set par(hanging-indent: 1.5em)
+
 ```
 
+
+
 ::: {#refs}
+
 :::

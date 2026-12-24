@@ -1,0 +1,15 @@
+role,condition,method_a,method_b,comparison,n_pages,n_improved,mean_diff,median_diff,hl_estimate,boot_ci_low,boot_ci_high,exact_wilcoxon_p
+birincil,hafif,gauss_otsu,grayscale,Yumuşak: Gauss AD + Otsu − Gri Düzey,8,8,-56.4557,-69.6644,-54.8245,-72.2814,-39.147,0.007812
+birincil,belirgin,gauss_otsu,grayscale,Belirgin: Gauss AD + Otsu − Gri Düzey,8,8,-43.2307,-43.9664,-43.0279,-44.8526,-41.5683,0.007812
+ikincil,hafif,gauss_otsu,otsu,Yumuşak: Gauss AD + Otsu − Otsu,8,8,-58.7155,-70.1866,-59.5897,-72.8151,-42.5349,0.007812
+ikincil,belirgin,gauss_otsu,otsu,Belirgin: Gauss AD + Otsu − Otsu,8,8,-44.179,-44.5598,-44.0952,-45.4406,-42.8636,0.007812
+ikincil,hafif,gauss_otsu,tess_leptonica_otsu,Yumuşak: Gauss AD + Otsu − Tesseract Uyarlamalı Otsu,8,8,-219.3326,-202.9427,-200.1607,-317.0987,-142.6398,0.007812
+ikincil,belirgin,gauss_otsu,tess_leptonica_otsu,Belirgin: Gauss AD + Otsu − Tesseract Uyarlamalı Otsu,8,8,-169.293,-167.0376,-169.057,-220.4925,-121.8014,0.007812
+ikincil,hafif,gauss_otsu,tess_sauvola,Yumuşak: Gauss AD + Otsu − Tesseract Sauvola,8,7,-4.0926,-3.9918,-3.3742,-6.7822,-1.6814,0.015625
+ikincil,belirgin,gauss_otsu,tess_sauvola,Belirgin: Gauss AD + Otsu − Tesseract Sauvola,8,8,-19.8354,-19.2484,-19.6638,-23.5043,-16.3968,0.007812
+ikincil,hafif,morph_otsu,grayscale,Yumuşak: Morfolojik AD + Otsu − Gri Düzey,8,8,-54.6127,-64.2305,-55.0488,-70.5142,-37.4591,0.007812
+ikincil,belirgin,morph_otsu,grayscale,Belirgin: Morfolojik AD + Otsu − Gri Düzey,8,8,-41.4776,-42.5569,-41.8767,-43.7694,-38.991,0.007812
+ikincil,hafif,morph_otsu,otsu,Yumuşak: Morfolojik AD + Otsu − Otsu,8,8,-56.8726,-65.3308,-57.2759,-70.8427,-41.105,0.007812
+ikincil,belirgin,morph_otsu,otsu,Belirgin: Morfolojik AD + Otsu − Otsu,8,8,-42.4259,-43.1504,-42.5253,-44.3952,-40.281,0.007812
+ikincil,dengeli,gauss_otsu,grayscale,Dengeli: Gauss AD + Otsu − Gri Düzey,8,6,-3.7342,-2.0276,-2.5234,-8.6577,0.0601,0.109375
+ikincil,dengeli,gauss_otsu,otsu,Dengeli: Gauss AD + Otsu − Otsu,8,6,-3.8438,-0.1263,-1.308,-11.8237,1.282,0.367188
