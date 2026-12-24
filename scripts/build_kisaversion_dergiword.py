@@ -665,10 +665,12 @@ def build_docx():
             "HL = −54.96 pp, 95% CI [−71.84, −38.50], unadjusted exact Wilcoxon *p* = **0.0078** < 0.025)."
         )
         b.body_p(
-            "Under sharp half-page shadow, direct grayscale produced a mean CER of **44.92 ± 1.47%**. "
-            "This high whole-page CER does not locate the errors within the page; the S03 visual "
-            "example is consistent with a thresholding problem in the shadowed region. "
-            "The Gaussian IC + Otsu pipeline reduced CER on **8/8** pages to **2.50 ± 3.28%** "
+            "Under sharp half-page shadow, mean whole-page CER for direct grayscale was "
+            "**44.92 ± 1.47%**. This aggregate CER does not locate errors within the page; the "
+            "S03 qualitative example is merely consistent with a thresholding problem in the "
+            "shadowed region. **Under sharp shadow, the Gaussian IC + Otsu pipeline produced "
+            "lower whole-page CER than the direct-grayscale pipeline on all eight test pages.** "
+            "Mean CER was 44.92% for direct grayscale and **2.50 ± 3.28%** for Gaussian IC + Otsu "
             "(median 0.77%; mean diff. **−42.42 pp**, HL = −43.13 pp, 95% CI [−44.85, −39.39], "
             "unadjusted *p* = **0.0078** < 0.025). Both primary comparisons show uniform directionality "
             "and large effect sizes across all eight pages."
