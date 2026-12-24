@@ -242,6 +242,7 @@ S01 ve S02 sayfaları yalnızca geliştirme (hiperparametre seçimi), S03–S10 
 
 @fig-veri-akis’deki iş akışı deneyde kullanılan işlem sırasını özetlemektedir. Şekilde S03’ün üç koşuldaki ham fotoğrafları (a–c) hattın girdileridir. Sabit kırpma ve ortak gri düzey eğim düzeltmesi tüm girdilere ikilileştirme öncesinde uygulanır; ardından aydınlatma düzeltmesi ve/veya eşikleme adımları ile OCR gerçekleştirilir.
 
+
 ```{python}
 #| label: tbl-veri
 #| tbl-cap: "Veri setinin (10 A4 sayfa × 3 aydınlatma koşulu = 30 görüntü; iPhone 11, 3024 × 4032 px) çekim ayarları ve orta bölge parlaklık istatistikleri (AP: Arka Plan; AP Oranı: en yüksek AP / en düşük AP; SS: standart sapma; ortalama ± SS)."
@@ -280,7 +281,7 @@ for ck, cname, iso_s, exp_s in cond_info:
 
 *Not:* Geliştirme seti: S01 (12 pt Times New Roman, normal), S02 (9 pt Times New Roman, normal). Test seti: S03 (15 pt, normal), S04 (11 pt, sıkışık), S05 (12 pt, geniş; düşük harf yoğunluğu), S06 (11 pt Arial, normal), S07 (9,5 pt Arial, sıkışık), S08 (11 pt Georgia, dönüşümlü italik paragraflar, normal), S09 (11 pt Cambria başlıklı, orta-sıkışık) ve S10 (karma 9/11/14 pt).
 
-![](figures_kisa/fig1_veri_akis_tr.png){#fig-veri-akis width=100%}
+![Örnek deney sayfası S03’ün üç aydınlatma koşulundaki görüntüleri ve referanssız OCR değerlendirme hattı.](figures_kisa/fig1_veri_akis_tr.png){#fig-veri-akis width=100%}
 
 ## Karşılaştırılan Girdiler ve Aydınlatma Düzeltmesi
 
@@ -318,7 +319,7 @@ Parametre seçiminde piksel düzeyinde karşılaştırma yapabilmek için gölge
 
 
 
-**OCR, CER ölçütü ve çalışma süresi.** Karakter tanıma işlemi **Tesseract OCR 5.4.0** ile İngilizce Latin karakter modeli (`lang="eng"`), tek düzgün metin bloğu varsayımı (`--psm 6`) ve sözlük düzeltmesi kapalı (`--oem 1 --psm 6 -c load_system_dawg=0 -c load_freq_dawg=0`) ayarlarıyla çalıştırılmıştır. Sözlük modüllerinin kapatılması açık sözlük düzeltmesini engellese de Tesseract 5’in LSTM ağı sözde Latince *Lorem ipsum* metnini çözerken dahili İngilizce karakter dizisi öncüllerini koruyabilmektedir. Her harici ön işleme yönteminin sayfa başına çalışma süresi (`prep_ms`), döndürülmüş gri düzey görüntü üzerinde `time.perf_counter()` ile ölçülmüştür (`data/runtime_summary.csv`). Hem Tesseract’ın ham OCR çıktısına hem de özgün kaynak metne aynı normalizasyon uygulanmıştır: düzenli ifade `\s+` ile tüm boşluk dizileri tek bir ASCII boşluğa dönüştürülmüş, ardından baştaki ve sondaki boşluklar kırpılmıştır. Normalize edilmiş iki dizi arasındaki Levenshtein düzenleme mesafesi (yerine koyma $S_c$, silme $D_c$, ekleme $I_c$) kullanılarak CER hesaplanmıştır [@navarro2001; @neudecker2021] (@eq-cer):
+**OCR, CER ölçütü ve çalışma süresi.** Karakter tanıma işlemi **Tesseract OCR 5.4.0** ile İngilizce Latin karakter modeli (`lang="eng"`), tek düzgün metin bloğu varsayımı (`--psm 6`) ve sözlük düzeltmesi kapalı (`--oem 1 --psm 6 -c load_system_dawg=0 -c load_freq_dawg=0`) ayarlarıyla çalıştırılmıştır. Sözlük modüllerinin kapatılması açık sözlük düzeltmesini engellese de Tesseract 5’in LSTM ağı sözde Latince *Lorem ipsum* metnini çözerken dahili İngilizce karakter dizisi öncüllerini koruyabilmektedir. Her harici ön işleme yönteminin sayfa başına çalışma süresi (ms), döndürülmüş gri düzey görüntü üzerinde yüksek çözünürlüklü sistem sayacıyla ölçülmüştür. Hem Tesseract’ın ham OCR çıktısına hem de özgün kaynak metne aynı normalizasyon uygulanmıştır: düzenli ifade `\s+` ile tüm boşluk dizileri tek bir ASCII boşluğa dönüştürülmüş, ardından baştaki ve sondaki boşluklar kırpılmıştır. Normalize edilmiş iki dizi arasındaki Levenshtein düzenleme mesafesi (yerine koyma $S_c$, silme $D_c$, ekleme $I_c$) kullanılarak CER hesaplanmıştır [@navarro2001; @neudecker2021] (@eq-cer):
 
 
 
@@ -847,9 +848,9 @@ print(
 
 ## Belirgin Gölge İçin Nitel Örnek
 
-@fig-nitel, belirgin yarı sayfa gölgesi altındaki S03 sayfasında gözlenen sonuçla uyumlu bir düzeltme örneği sunmaktadır. Ham gri düzey profilde (panel a) küresel Otsu eşiği ($T = 143$) koyu sağ yarıdaki kâğıt parlaklığının üzerinde kaldığından, düzeltmesiz Otsu çıktısında (panel d) sayfanın gölgeli yarısı siyaha dönmüş ve tam sayfa CER %46,54 olmuştur. Gauss aydınlatma düzeltmesi sonrasında (panel b) arka plan incelenen yatay kesitte düzleşmiş ve normalize $[0, 255]$ ölçeğindeki yeni Otsu eşiği ($T = 109$; ham ölçekle doğrudan karşılaştırılamaz) bu kesitte harf–kâğıt ayrımını sağlamış; S03’ün tam sayfa CER’i %0,38’e inmiştir. Bu tek kesit, tüm sayfalardaki mekanizmayı kanıtlamaz.
+@fig-nitel, belirgin yarı sayfa gölgesi altındaki S03 sayfasında gözlenen sonuçla uyumlu bir düzeltme örneği sunmaktadır. Ham gri düzey profilde (panel a) küresel Otsu eşiği ($T = 143$) koyu sağ yarıdaki kâğıt parlaklığının üzerinde kaldığından, düzeltmesiz Otsu çıktısında (panel d) sayfanın gölgeli yarısı siyaha dönmüş ve tam sayfa CER %46,31 olmuştur. Gauss aydınlatma düzeltmesi sonrasında (panel b) arka plan incelenen yatay kesitte düzleşmiş ve normalize $[0, 255]$ ölçeğindeki yeni Otsu eşiği ($T = 109$; ham ölçekle doğrudan karşılaştırılamaz) bu kesitte harf–kâğıt ayrımını sağlamış; S03’ün tam sayfa CER’i %0,23’e inmiştir. Bu tek kesit, tüm sayfalardaki mekanizmayı kanıtlamaz.
 
-![Belirgin yarı sayfa gölgesi altındaki S03 test sayfası için nitel örnek: (a) ham gri ölçekte 1B parlaklık profili ve küresel Otsu eşiği ($T = 143$), (b) Gauss aydınlatma düzeltmesi sonrası normalize $[0, 255]$ ölçekteki profil ve yeni Otsu eşiği ($T = 109$; iki ölçek doğrudan karşılaştırılamaz), (c–e) aynı kesitte ham gri düzey, düzeltmesiz Otsu ve Gauss AD + Otsu çıktıları ile tam sayfa tekil çekim CER değerleri. (a–b) profiller, kırpılmış görüntüde 910. satır çevresindeki 5 satırın ortalamasıdır (908–912. satırlar; $x = 480\text{–}2360$ piksel).](figures_kisa/fig3_nitel_s03_tr.png){#fig-nitel width=96%}
+![Belirgin yarı sayfa gölgesi altındaki S03 test sayfası için nitel örnek: (a) ham gri ölçekte 1B parlaklık profili ve küresel Otsu eşiği ($T = 143$), (b) Gauss aydınlatma düzeltmesi sonrası normalize $[0, 255]$ ölçekteki profil ve yeni Otsu eşiği ($T = 109$; iki ölçek doğrudan karşılaştırılamaz), (c–e) aynı kesitte ham gri düzey, düzeltmesiz Otsu ve Gauss AD + Otsu çıktıları ile tam sayfa tekil çekim CER değerleri. (a–b) profiller, kırpılmış görüntüde 910. satır çevresindeki 5 satırın ortalamasıdır (908–912. satırlar; $x = 480\text{–}2360$ piksel). Panel etiketleri ön eğim düzeltmesi öncesi ham kırpılmış S03 kesitine aittir.](figures_kisa/fig3_nitel_s03_tr.png){#fig-nitel width=96%}
 
 
 # Tartışma
