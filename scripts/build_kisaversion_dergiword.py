@@ -411,14 +411,17 @@ def build_docx():
             "The primary research question is whether a pipeline combining Gaussian illumination "
             "correction (IC) with global Otsu reduces dictionary-disabled Tesseract 5.4.0 character error "
             "rate (CER) in shadowed smartphone photographs relative to a direct-grayscale pipeline. "
-            "Because deskewing and thresholding occur in different orders, the primary comparison "
+            "Because deskewing and thresholding occur in different orders, this comparison "
             "evaluates the total performance difference between the complete pipelines, not the "
-            "isolated effect of illumination correction. In the secondary, exploratory comparison, "
-            "the Gaussian-corrected Otsu pipeline is compared with uncorrected Otsu while retaining "
-            "the same external-thresholding order."
+            "isolated effect of illumination correction."
         )
         b.body_p(
-            "To examine these questions, a single-image evaluation pipeline operating directly on "
+            "The secondary, exploratory objective is to compare Gaussian-corrected Otsu with "
+            "uncorrected Otsu while retaining the same external-thresholding order and to characterize "
+            "sensitivity to different lighting conditions."
+        )
+        b.body_p(
+            "To address these primary and secondary questions, a single-image evaluation pipeline operating directly on "
             "raw shadowed photographs was used at test time without pixel-level reference masks or "
             "image registration. CER was calculated from the original printed source texts, while "
             "reference masks were used only to select parameters on development pages. No novel "
@@ -487,8 +490,10 @@ def build_docx():
             "Photographs were captured with an **iPhone 11** smartphone (3024 × 4032 px, *f*/1.8, "
             "flash off) mounted perpendicularly in a fixed rig. Auto-exposure and auto-white-balance "
             "remained enabled (Exchangeable image file format [EXIF] `ExposureMode = 0`, "
-            "`WhiteBalance = 0`) to reflect typical mobile "
-            "capture. Each page was photographed under three setups (10 × 3 = 30 images): **(1) Balanced "
+            "`WhiteBalance = 0`) to reflect typical mobile capture."
+        )
+        b.body_p(
+            "Each page was photographed under three setups (10 × 3 = 30 images): **(1) Balanced "
             "Light** (ISO 50–64, 1/100 s), **(2) Soft / Gradient Shadow** (dimmed ambient light; ISO "
             "800–1000, 1/17–1/20 s), and **(3) Sharp Half-Page Shadow** (ISO 80–125, 1/50 s). The "
             "single desk lamp remained approximately 50 cm above the page in all three setups. "
@@ -496,7 +501,10 @@ def build_docx():
             "of the lamp. For soft shadow, no separate shadow-casting object was used; ambient light "
             "around the page was reduced while the illumination from the lamp retained a natural "
             "brightness gradient. This setup did not have the fixed sharp boundary of the sharp-shadow "
-            "condition; the background range in Table 1 quantifies that gradient. Because "
+            "condition; the background range in Table 1 quantifies that gradient."
+        )
+        b.body_p(
+            "Because "
             "dimmed lighting drove ISO up 12.5–20× and exposure time up 5–6×, *in addition to the "
             "shadow gradient, low-light and high-ISO image noise may also have influenced results "
             "under this setup; these effects were not measured separately*. Original HEIC images "
@@ -505,11 +513,16 @@ def build_docx():
         )
         b.body_p(
             "Pages S01 and S02 served strictly for development (parameter selection), while S03–S10 "
-            "formed the test set. Table 1 summarizes EXIF settings and luminance statistics across "
+            "formed the test set."
+        )
+        b.body_p(
+            "Table 1 summarizes EXIF settings and luminance statistics across "
             "the three setups. For the central part of each raw frame (10–90% of the width and "
             "14–84% of the height; 2419 × 2822 px), it reports the mean gray level at quarter scale "
-            "and the background brightness range estimated with a Gaussian filter (σ = 31). In "
-            "Figure 1, the raw S03 captures (a–c) are the inputs to the "
+            "and the background brightness range estimated with a Gaussian filter (σ = 31)."
+        )
+        b.body_p(
+            "Figure 1 summarizes the processing sequence. The raw S03 captures (a–c) are the inputs to the "
             "pipeline. Cropping, deskewing, and OCR are applied to every input; illumination "
             "correction appears only in the Gaussian and morphological IC + Otsu inputs, and the "
             "global Otsu step is skipped for direct grayscale. For binarized inputs, rotation "
@@ -611,9 +624,9 @@ def build_docx():
             label="6. Sauvola Thresholding:",
         )
         b.body_p(
-            "Local mean and Sauvola parameters were fixed and, unlike *σ* and *r*, were not "
-            "selected on the development pages; the comparison between methods is therefore not "
-            "on an equal tuning footing."
+            "Parameter selection covered only the Gaussian and morphological background estimators. "
+            "Local mean and Sauvola parameters were fixed rather than selected on the development "
+            "pages; the comparison between methods is therefore not on an equal tuning footing."
         )
         b.h2("Parameter Selection")
         b.body_p(
@@ -762,18 +775,20 @@ def build_docx():
         )
         b.body_p(
             "Under sharp half-page shadow, mean whole-page CER for direct grayscale was "
-            "**44.92 ± 1.47%**. Under this condition, the direct-grayscale OCR output was only "
-            "54.5–59.5% as long as the source text on the eight pages, and at least 96% of the edit "
-            "operations were deletions; most of the error therefore stems from text that was not "
-            "read at all. This aggregate CER does not locate errors within the page; the "
-            "S03 qualitative example is merely consistent with a thresholding problem in the "
-            "shadowed region. **Under sharp shadow, the Gaussian IC + Otsu pipeline produced "
+            "**44.92 ± 1.47%**. **The Gaussian IC + Otsu pipeline produced "
             "lower whole-page CER than the direct-grayscale pipeline on all eight test pages.** "
             "Mean CER was 44.92% for direct grayscale and **2.50 ± 3.28%** for Gaussian IC + Otsu "
             "(median 0.77%; mean diff. **−42.42 pp**, HL = −43.13 pp, 95% CI [−44.85, −39.39], "
             "unadjusted *p* = **0.0078** < 0.025). This difference was also statistically significant at the Bonferroni-adjusted threshold. In both primary comparisons, the difference had "
             "the same direction on all eight pages, and the mean differences (−55.97 and −42.42 pp) "
             "correspond to 94–97% of the mean direct-grayscale CER."
+        )
+        b.body_p(
+            "Under this condition, the direct-grayscale OCR output was only 54.5–59.5% as long as "
+            "the source text on the eight pages, and at least 96% of the edit operations were "
+            "deletions; most of the error therefore stems from text that was not read at all. This "
+            "aggregate CER does not locate errors within the page; the S03 qualitative example is "
+            "merely consistent with a thresholding problem in the shadowed region."
         )
         b.body_p(
             "Local-thresholding results were presented only as secondary, exploratory descriptive "
@@ -853,7 +868,7 @@ def build_docx():
             font_pt=8.5,
         )
 
-        b.h2("Balanced-Light Control and Qualitative Example")
+        b.h2("Balanced-Light Control")
         b.body_p(
             "In the **balanced-light single-image control** (S03–S10; no added shadow), mean CER was **6.13 ± 6.00%** "
             "(median 3.91%) for direct grayscale, **6.01 ± 8.56%** (median 1.41%) for global Otsu, "
@@ -870,6 +885,7 @@ def build_docx():
             "and page-level values are sensitive to the image-processing pipeline (see "
             "Limitations)."
         )
+        b.h2("Qualitative Example Under Sharp Shadow")
         b.body_p(
             "Figure 3 provides a qualitative correction example consistent with the result on "
             "sharp-shadow test page S03. On the raw grayscale profile (panel a), global Otsu "
@@ -901,43 +917,46 @@ def build_docx():
         b.body_p(
             "In the primary comparison, Gaussian IC + Otsu reduced CER relative to direct grayscale "
             "by approximately 56 percentage points under soft shadow and 42 percentage points under "
-            "sharp shadow. The intensity profiles of the S03 example in Figure 3 show "
-            "that, before correction, the gray levels of the shadowed paper overlap with those of "
-            "illuminated text. After Gaussian correction, ink–background separation improved in the "
-            "inspected section, but the contribution of this local change to the full-page CER "
-            "reduction was not measured. The morphological IC + Otsu pipeline separately yielded "
-            "low mean CER under soft and sharp shadow (2.98% and 3.16%, respectively), but those "
-            "values do not show that the same thresholding mechanism operated. "
-            "In the primary comparison, deskew rotation occurred after external binarization in "
+            "sharp shadow. This is the total performance difference between two complete pipelines "
+            "and does not identify which preprocessing step caused the change."
+        )
+        b.body_p(
+            "The intensity profiles of the S03 example in Figure 3 show that, before correction, "
+            "the gray levels of the shadowed paper overlap with those of illuminated text. After "
+            "Gaussian correction, ink–background separation improved in the inspected section, but "
+            "the contribution of this local change to the full-page CER reduction was not measured. "
+            "The morphological IC + Otsu pipeline also yielded low mean CER under shadow, but that "
+            "result does not show that the same thresholding mechanism operated."
+        )
+        b.body_p(
+            "According to the Tesseract User Manual, the engine's default internal binarizer is "
+            "global Otsu (Tesseract OCR Contributors, n.d.). Since Tesseract 4, this binary image is "
+            "used for line and block segmentation rather than for character recognition, which "
+            "operates on the grayscale image (Sachunsky, 2020). That the direct-grayscale output "
+            "under sharp shadow was only 54.5–59.5% as long as the source text is consistent with "
+            "lines in the shadowed region being missed during segmentation; however, because the "
+            "engine's intermediate mask was not exported, this mechanism was not directly verified."
+        )
+        b.body_p(
+            "A further limitation on causal interpretation is operation order. In the primary "
+            "comparison, deskew rotation occurred after external binarization in "
             "the Gaussian IC + Otsu pipeline but before Tesseract's internal binarization in the "
             "direct-grayscale pipeline. Thus, the measured CER difference belongs to the complete "
             "pipelines and the contribution of operation order is not isolated. The secondary "
             "comparison between Gaussian IC + Otsu and uncorrected external Otsu keeps the external "
             "thresholding order the same and therefore provides supporting but exploratory "
             "evidence for the combined contribution of the illumination-correction steps; the "
-            "separate contributions of division and min–max scaling were not measured. According "
-            "to the Tesseract User Manual, the engine's default internal binarizer is global Otsu "
-            "(Tesseract OCR Contributors, n.d.). Since Tesseract 4, this binary image is used for "
-            "line and block segmentation rather than for character recognition, which operates on "
-            "the grayscale image (Sachunsky, 2020). That the direct-grayscale output under sharp "
-            "shadow was only 54.5–59.5% as long as the source text is consistent with text lines "
-            "in the shadowed region being missed during segmentation; however, because the "
-            "engine's intermediate mask was not exported, this mechanism was not directly verified."
+            "separate contributions of division and min–max scaling were not measured."
         )
         b.body_p(
-            "Local mean and Sauvola also produced low mean CER under shadow (Table 2). Under soft "
-            "shadow, mean CER was 1.96%, 2.85%, and 3.69% for Gaussian IC + Otsu, local mean, and "
-            "Sauvola, respectively; under sharp shadow, the corresponding values were 2.50%, 2.57%, "
-            "and 2.98%. These small descriptive differences do not establish superiority or equivalence."
+            "Local mean and Sauvola also produced low mean CER under shadow (Table 2). Thus, the "
+            "Gaussian correction is not the only preprocessing option to consider; the small "
+            "descriptive differences do not establish superiority or equivalence."
         )
         b.body_p(
-            "In the balanced-light control, mean CER of Gaussian IC + Otsu (1.74%) was lower than "
-            "that of uncorrected Otsu (6.01%), but uncorrected Otsu was better on S09 and S10. The "
-            "difference depends largely on a few pages and is sensitive to the image-processing "
-            "pipeline. Because the background is not fully uniform either, the observed Otsu "
-            "errors cannot be considered independent of illumination. This descriptive control is "
-            "therefore insufficient to show that illumination correction is beneficial, or always "
-            "harmless, when no shadow is added."
+            "The balanced-light differences depend on a few pages and on the image-processing "
+            "pipeline. This descriptive control is therefore insufficient to show that illumination "
+            "correction is beneficial, or always harmless, when no shadow is added."
         )
 
         b.h2("Comparison with Previous Studies")
@@ -947,7 +966,10 @@ def build_docx():
             "threshold after Gaussian illumination correction produced low CER under both shadows. "
             "On 176 "
             "such photographs of *Lorem ipsum* text, Michalak and Okarma (2020) reported OCR "
-            "F-measures with Tesseract 4 of 0.68 for global Otsu and 0.94 for Sauvola. On the same "
+            "F-measures with Tesseract 4 of 0.68 for global Otsu and 0.94 for Sauvola."
+        )
+        b.body_p(
+            "On the same "
             "WEZUT dataset, Bloechle et al. (2024) reported character F-scores with Google Vision "
             "OCR of 73.48% for global Otsu, 99.86% for Sauvola, and 99.93% for their adaptive "
             "ZigZag method. In the present study, CER under shadow was likewise far higher for "
@@ -959,20 +981,22 @@ def build_docx():
         b.body_p(
             "The similarly high CER from direct grayscale input and uncorrected Otsu indicates that "
             "preprocessing shadowed smartphone images warrants consideration before direct Tesseract "
-            "input. Because adaptive methods perform well in the literature and local "
-            "methods produced CER close to Gaussian correction here, our contribution is not the "
-            "superiority of a particular method but a measurement of the OCR effect of a pipeline "
-            "that processes each test photograph without a reference image, on matched smartphone "
-            "captures. During parameter selection, reference masks were generated from "
-            "balanced-light development images; during testing, source texts were used to compute "
-            "CER. Compared with broad assessments of binarization methods for "
-            "photographed documents across multiple mobile devices, quality, time, and memory "
-            "(Chaves et al., 2025), the present results are limited to one device and eight test "
-            "pages."
+            "input. This application-level interpretation is limited to the tested images and OCR setup."
+        )
+        b.body_p(
+            "Our contribution is not the superiority of a particular method but a measurement of "
+            "the OCR effect of a pipeline that processes each test photograph without a reference "
+            "image, using matched smartphone captures. The similar performance of local methods does "
+            "not support a claim that the Gaussian pipeline is the best method."
+        )
+        b.body_p(
+            "Compared with broad assessments across multiple mobile devices, quality, time, and "
+            "memory (Chaves et al., 2025), the present results are limited to one device, a fixed "
+            "setup, and eight test pages."
         )
 
         b.h2("Limitations")
-        b.body_p("Nine limitations frame the interpretation of these results:")
+        b.body_p("Ten limitations frame the interpretation of these results:")
         b.list_item(
             "All captures used one iPhone 11, one printer, plain white A4 paper, and a fixed "
             "perpendicular rig; free-angle handheld perspective distortion and curved book pages were "
@@ -994,8 +1018,7 @@ def build_docx():
         )
         b.list_item(
             "Only dictionary-disabled Tesseract 5.4.0 was evaluated; other OCR engines or "
-            "dictionary-assisted pipelines may behave differently. The direct grayscale condition "
-            "represents the default internal binarization setting.",
+            "dictionary-assisted pipelines may behave differently.",
             label="• Single OCR engine:",
         )
         b.list_item(
@@ -1010,11 +1033,9 @@ def build_docx():
             label="• Non-randomized capture order:",
         )
         b.list_item(
-            "Parameters *σ* = 100 and *r* = 20 were selected on development pages (S01–S02) using "
-            "mean ROI pixel F1 against an automatically generated balanced-light reference mask "
-            "rather than direct OCR CER (*σ* ∈ {25, 35, 45, 60, 80, 100, 130}; "
-            "*r* ∈ {15, 20, 25, 30, 40, 50}). The reference masks were generated automatically; "
-            "therefore F1 is a proxy metric and does not directly measure true error boundaries.",
+            "The parameters *σ* = 100 and *r* = 20 were selected on two development pages using "
+            "proxy ROI pixel F1 against an automatically generated reference mask; this selection "
+            "does not represent true OCR error boundaries or a broader parameter space.",
             label="• Hyperparameter tuning:",
         )
         b.list_item(
@@ -1027,11 +1048,16 @@ def build_docx():
             "Under balanced light, mean CER across all eight pages differs between pipelines: 10.16% "
             "and 2.26% for Otsu and Gaussian IC + Otsu, respectively, in the aligned-image pipeline, "
             "versus 6.01% and 1.74% in the single-image pipeline. Excluding S05 changes the ranking "
-            "between pipelines, and the pipelines also differ in registration, cropping, and deskew "
-            "processing (Section 3.4); stepwise ablation therefore cannot identify the responsible "
-            "preprocessing step. The mean advantage of Gaussian IC + Otsu over direct grayscale "
-            "under shadow was retained in both pipelines.",
+            "between pipelines. Thus, balanced-light conclusions depend on the selected processing "
+            "pipeline.",
             label="• Sensitivity to the image pipeline:",
+        )
+        b.list_item(
+            "The two processing pipelines differ in registration, cropping, and deskew estimation, "
+            "but a stepwise ablation was not performed. The shadow-condition mean advantage was "
+            "retained in both pipelines, whereas the preprocessing step responsible for the "
+            "balanced-light ranking difference remains unidentified.",
+            label="• No pipeline ablation:",
         )
 
         # =====================================================================
@@ -1049,10 +1075,9 @@ def build_docx():
             "steps were not isolated."
         )
         b.body_p(
-            "The reduction relative to uncorrected Otsu and the local-thresholding results were "
-            "secondary and exploratory. Because balanced-light "
-            "page-level results are sensitive to the image-processing pipeline, no firm conclusion "
-            "about the benefit of correction can be drawn under that condition."
+            "Secondary-method results were exploratory. Because balanced-light rankings changed "
+            "with the processing pipeline, no firm improvement claim can be made for shadow-free "
+            "images."
         )
         b.body_p(
             "The results should be interpreted within the limits of one device, a fixed capture "
