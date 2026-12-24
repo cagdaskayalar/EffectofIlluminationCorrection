@@ -320,26 +320,24 @@ def build_docx():
             "erodes thin illuminated strokes (Gonzalez & Woods, 2018)."
         )
         b.body_p(
-            "This study addresses one primary and one secondary research question. The *primary "
-            "question* asks whether a pipeline combining Gaussian illumination correction with "
-            "global Otsu reduces dictionary-disabled Tesseract 5.4.0 Character Error Rate (CER) in "
-            "shadowed smartphone photographs relative to the direct-grayscale pipeline. Because "
-            "deskewing and thresholding occur in a different order in the two pipelines, this "
-            "comparison evaluates the complete pipelines. The *secondary, exploratory question* "
-            "examines the contribution of illumination correction relative to an uncorrected Otsu "
-            "pipeline that uses the same external-thresholding order. To answer these questions "
-            "without relying on pixel-level reference masks or image registration, "
-            "we use a **reference-free single-image** evaluation pipeline directly on raw shadowed "
-            "photographs. By anchoring measurement directly to the original printed source text, "
-            "this design eliminates dependence on reference-mask quality during evaluation; "
-            "reference masks were used solely for parameter selection on development pages."
+            "The primary research question is whether a pipeline combining Gaussian illumination "
+            "correction with global Otsu reduces dictionary-disabled Tesseract 5.4.0 Character Error "
+            "Rate (CER) in shadowed smartphone photographs relative to a direct-grayscale pipeline. "
+            "Because deskewing and thresholding occur in different orders, the primary comparison "
+            "evaluates the total performance difference between the complete pipelines, not the "
+            "isolated effect of illumination correction. In the secondary, exploratory comparison, "
+            "the Gaussian-corrected Otsu pipeline is compared with uncorrected Otsu while retaining "
+            "the same external-thresholding order."
         )
         b.body_p(
-            "No novel algorithm is claimed here. The core contribution is a transparent, open-data, "
-            "reproducible exploratory experiment quantifying the OCR impact of classical "
-            "illumination-corrected Otsu across matched smartphone captures of identical printed pages "
-            "under balanced light and two shadow setups. All data and scripts are openly "
-            "archived in the accompanying repository."
+            "To examine these questions, a single-image evaluation pipeline operating directly on "
+            "raw shadowed photographs was used at test time without pixel-level reference masks or "
+            "image registration. CER was calculated from the original printed source texts, while "
+            "reference masks were used only to select parameters on development pages. No novel "
+            "algorithm is claimed. The main contribution is a quantitative comparison of the OCR "
+            "performance of two pipelines across matched smartphone captures of identical printed "
+            "pages under different lighting conditions. All data and scripts are openly archived "
+            "in the accompanying repository."
         )
 
         # =====================================================================
