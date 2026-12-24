@@ -5,7 +5,7 @@ Reproducible manuscript, data, figures, and analysis scripts for:
 **Effect of Illumination Correction on OCR Character Error Rate in Shadowed Smartphone Photographs: An Exploratory Experiment**  
 *(Turkish edition: Gölgeli Telefon Fotoğraflarında Aydınlatma Düzeltmesinin OCR Karakter Hata Oranına Etkisi: Keşfedici Bir Deney)*
 
-The primary reproducible Turkish manuscript source is `makale_kisa.qmd` (rendered to `makale_kisa.pdf`). The English journal-submission Word manuscript is `kısaversiondergiword.docx`.
+The primary reproducible Turkish manuscript source is `makale_kisa.qmd` (rendered to `makale_kisa.pdf`). The English journal-submission Word manuscript is `Kayalarliogullari_Akbas_Illumination_Correction_OCR.docx`.
 
 ## Contents
 
@@ -17,7 +17,7 @@ The primary reproducible Turkish manuscript source is `makale_kisa.qmd` (rendere
 - `scripts/`: alignment, reference-mask, parameter-grid, extended OCR, statistics, figure, and Word generation scripts
 - `test_sayfalari/`: Typst source and PDFs of the printed test pages
 - `makale_kisa.pdf`: rendered Turkish PDF manuscript
-- `kısaversiondergiword.docx`: English journal-format Word manuscript (*Scientific Research Communications* template)
+- `Kayalarliogullari_Akbas_Illumination_Correction_OCR.docx`: English journal-format Word manuscript (*Scientific Research Communications* template)
 
 ## Requirements
 
