@@ -40,8 +40,8 @@ DATA_DIR = ROOT / "data"
 TEMPLATE_DOCX = Path(os.environ.get("SRC_TEMPLATE_DOCX", bd.TEMPLATE_DOCX))
 
 # ORCID iDs (e.g. "0000-0002-1825-0097"); an empty value omits the ORCID icon.
-ORCID_KAYALARLIOGULLARI = ""
-ORCID_AKBAS = ""
+ORCID_KAYALARLIOGULLARI = "0009-0000-2793-7328"
+ORCID_AKBAS = "0009-0003-3225-1947"
 
 # SRC template: captions Book Antiqua 11 (before 0, after 6); table text Book Antiqua 10.
 CAPTION_PT = 11

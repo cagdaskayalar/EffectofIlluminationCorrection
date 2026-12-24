@@ -49,7 +49,10 @@ format:
 
 ```{=typst}
 #align(center)[
-  #text(size: 10pt)[Mehmet Çağdaş Kayalarlıoğulları#super[1\*], Furkan Akbaş#super[1]]
+  #text(size: 10pt)[
+    Mehmet Çağdaş Kayalarlıoğulları#super[1\* #link("https://orcid.org/0009-0000-2793-7328")[#text(fill: rgb("#A6CE39"))[ORCID]]],
+    Furkan Akbaş#super[1 #link("https://orcid.org/0009-0003-3225-1947")[#text(fill: rgb("#A6CE39"))[ORCID]]]
+  ]
   #v(0.2em)
   #text(size: 8.8pt)[#super[1]İzmir Kâtip Çelebi Üniversitesi, Fen Bilimleri Enstitüsü, Yazılım Mühendisliği Anabilim Dalı, 35620, İzmir, Türkiye]
   #v(0.15em)

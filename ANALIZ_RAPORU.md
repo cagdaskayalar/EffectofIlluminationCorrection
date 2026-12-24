@@ -20,7 +20,7 @@
 | Word (İngilizce) ↔ Quarto (Türkçe) senkronu | ✅ | Temel sayılar, özet ve beyanlar eşleşiyor. |
 | Teslim öncesi düzeltme gerektiren noktalar | ⚠️ | Bkz. Bölüm 6 (çoğu küçük; bir adet yeniden üretilebilirlik açığı). |
 
-**Genel değerlendirme:** Çalışma metodolojik olarak dürüst ve ihtiyatlı bir dille yazılmış; birincil/ikincil hipotez ayrımı, Bonferroni düzeltmesi, kesin Wilcoxon testi, Hodges–Lehmann ve bootstrap GA kullanımı küçük örneklem (n = 8) için uygundur. Sınırlılıklar kapsamlı biçimde açıklanmıştır. Bulgular verilerle tutarlıdır. Teslim öncesi yalnızca küçük biçimsel düzeltmeler, README'deki bir yeniden üretilebilirlik eksiği ve dergiye özgü gereksinimlerin (özet uzunluğu, ORCID vb.) tamamlanması gerekmektedir.
+**Genel değerlendirme:** Çalışma metodolojik olarak dürüst ve ihtiyatlı bir dille yazılmış; birincil/ikincil hipotez ayrımı, Bonferroni düzeltmesi, kesin Wilcoxon testi, Hodges–Lehmann ve bootstrap GA kullanımı küçük örneklem (n = 8) için uygundur. Sınırlılıklar kapsamlı biçimde açıklanmıştır. Bulgular verilerle tutarlıdır. ORCID bağlantıları ve şablon biçimlendirmesi de tamamlanmıştır.
 
 ---
 
@@ -153,7 +153,7 @@ Bu bölümdeki tüm maddeler düzeltilmiştir.
 | Özet TR + EN (SRC: tek paragraf, 150–300 kelime) | ✅ (TR 259, EN 283 kelime) |
 | Anahtar kelimeler (5) | ✅ |
 | Yazar bilgileri ve kurum | ✅ |
-| ORCID numaraları | ⏳ Yazarlar ORCID aldıktan sonra eklenecek |
+| ORCID numaraları | ✅ Word ikonları ve PDF tıklanabilir bağlantıları doğrulandı |
 | Etik, finansman, çıkar çatışması beyanları | ✅ |
 | Yazar katkıları | ✅ (dergi CRediT istiyorsa uyarlanmalı) |
 | Veri ve kod erişilebilirliği | ✅ (GitHub deposu) |
@@ -180,14 +180,13 @@ Hedef dergi: **Scientific Research Communications (SRC)** — şablon `SRC Manus
 | 5 | `tesseract2024` için erişim tarihi (TR: "Geliş tarihi", EN: "Retrieved") | ✅ |
 | 6 | Word çıktısı SRC şablonuna göre: başlık ve özet yerleşimi, şekil/tablo başlıkları 11 pt (önce 0, sonra 6 pt), tablo metni 10 pt, kaynakça 11 pt ve 1,3 cm asılı girinti | ✅ |
 | 7 | Arka bölüm başlıkları şablon sırasına göre: Authorship Contribution Statement, Conflict of Interest, Ethical Statement, Acknowledgments, Data Availability, Declaration of Generative AI Use | ✅ |
-| 8 | ORCID: betikte yapılandırılabilir; boşken simge gösterilmiyor (yazarlar ORCID aldıktan sonra eklenecek) | ✅ |
+| 8 | Her iki ORCID Word'de şablon ikonlarıyla, PDF'de tıklanabilir bağlantılarla eklendi; hedef URL'ler doğrulandı | ✅ |
 | 9 | Şekil 3'te kesik görünen lejant metinleri düzeltildi (TR ve EN) | ✅ |
 | 10 | README: `run_ocr_eval.py` adımı, `py -3.12`, şablon yolu ve CSV–betik eşleşme tablosu | ✅ |
 | 11 | Kısa makalede kullanılmayan ve üreticisi olmayan 8 CSV depodan kaldırıldı | ✅ |
 
 ### Teslimden Önce Kalan İşler
 
-- Yazarların ORCID numaralarını `scripts/build_kisaversion_dergiword.py` başındaki `ORCID_*` değişkenlerine girip Word çıktısını yeniden üretmek.
 - iThenticate benzerlik kontrolü (dergi sıfır tolerans uyguluyor).
 
 ---
