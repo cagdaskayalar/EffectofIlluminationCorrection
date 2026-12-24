@@ -944,9 +944,9 @@ print(
 
     f"Eğim döndürmesinin kırpılmış gri düzey görüntü üzerinde tüm ikilileştirme yöntemlerinden önce bir kez uygulanması "
 
-    f"işlem sırası karıştırıcısını ortadan kaldırmış ve Gauss AD + Otsu ortalama CER’ini her iki gölge koşulunda daha da "
+    f"işlem sırası karıştırıcısını ortadan kaldırmış ve Gauss AD + Otsu ortalama CER’ini her iki gölge koşulunda düşük "
 
-    f"düşürmüştür (yumuşak %{tr_num(s_ic_s['mean'])}, belirgin %{tr_num(s_ic_b['mean'])}). Ayrıca zamanlama ölçümleri, "
+    f"düzeyde tutmuştur (yumuşak %{tr_num(s_ic_s['mean'])}, belirgin %{tr_num(s_ic_b['mean'])}). Ayrıca zamanlama ölçümleri, "
 
     f"$601 \times 601$ Gauss çekirdeği sayfa başına {tr_num(rt_g['prep_mean_ms'], 1)} ms ön işleme yükü eklese de "
 
