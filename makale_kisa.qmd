@@ -58,7 +58,7 @@ format:
 ]
 
 #block(fill: rgb("#F6F7F9"), inset: 9pt, radius: 3pt, stroke: 0.5pt + rgb("#D0D5DD"))[
-  #set text(size: 8.8pt, lang: "tr")
+  #set text(size: 8.0pt, lang: "tr")
   #set par(leading: 0.48em, justify: true)
   #align(center)[#text(size: 10pt, weight: "bold")[Özet]]
   #v(0.25em)
@@ -71,7 +71,7 @@ format:
 #v(0.55em)
 
 #block(fill: rgb("#F6F7F9"), inset: 9pt, radius: 3pt, stroke: 0.5pt + rgb("#D0D5DD"))[
-  #set text(size: 8.8pt, lang: "en")
+  #set text(size: 8.0pt, lang: "en")
   #set par(leading: 0.48em, justify: true)
   #align(center)[#text(size: 9.8pt, weight: "bold")[Effect of Illumination Correction on OCR Character Error Rate in Shadowed Smartphone Photographs: An Exploratory Experiment]]
   #v(0.2em)
