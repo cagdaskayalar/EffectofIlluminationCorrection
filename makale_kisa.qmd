@@ -650,97 +650,51 @@ plt.show()
 #| output: asis
 
 r_o_s = stat_row("hafif", "gauss_otsu", "otsu")
-
 r_o_b = stat_row("belirgin", "gauss_otsu", "otsu")
-
 r_ts_s = stat_row("hafif", "gauss_otsu", "tess_sauvola")
-
 r_ts_b = stat_row("belirgin", "gauss_otsu", "tess_sauvola")
-
 s_tlo_s = cell_stats(ext_df, "hafif", "tess_leptonica_otsu")
-
 s_tlo_b = cell_stats(ext_df, "belirgin", "tess_leptonica_otsu")
-
 s_tlo_d = cell_stats(ext_df, "dengeli", "tess_leptonica_otsu")
-
 s_ts_b = cell_stats(ext_df, "belirgin", "tess_sauvola")
-
 s_ic_b = cell_stats(ext_df, "belirgin", "gauss_otsu")
-
 s_m_s = cell_stats(ext_df, "hafif", "morph_otsu")
-
 s_m_b = cell_stats(ext_df, "belirgin", "morph_otsu")
 
-
-
 rt_g = runtime_df[runtime_df["method"] == "gauss_otsu"].iloc[0]
-
 rt_m = runtime_df[runtime_df["method"] == "morph_otsu"].iloc[0]
-
 rt_o = runtime_df[runtime_df["method"] == "otsu"].iloc[0]
-
 rt_y = runtime_df[runtime_df["method"] == "yerel"].iloc[0]
-
 rt_sv = runtime_df[runtime_df["method"] == "sauvola"].iloc[0]
-
 rt_gr = runtime_df[runtime_df["method"] == "grayscale"].iloc[0]
-
 rt_ts = runtime_df[runtime_df["method"] == "tess_sauvola"].iloc[0]
-
 rt_tlo = runtime_df[runtime_df["method"] == "tess_leptonica_otsu"].iloc[0]
 
-
-
 print(
-
     f"@tbl-istatistik, Gauss AD + Otsu hattını harici düzeltmesiz Otsu ve Tesseract 5.4.0’ın yerleşik uyarlamalı ikilileştirme "
-
     f"modlarıyla karşılaştırmaktadır. Harici küresel Otsu’ya kıyasla Gauss AD + Otsu ortalama CER’i yumuşak gölgede "
-
     f"{fmt_signed(r_o_s['mean_diff'])} yp ({int(r_o_s['n_improved'])}/8 sayfa, _p_ = {tr_num(r_o_s['exact_wilcoxon_p'], 4)}) ve "
-
     f"belirgin gölgede {fmt_signed(r_o_b['mean_diff'])} yp ({int(r_o_b['n_improved'])}/8 sayfa, _p_ = {tr_num(r_o_b['exact_wilcoxon_p'], 4)}) "
-
     f"düşürmüştür. Tesseract’ın yerleşik Sauvola moduna (`thresholding_method=2`) kıyasla Gauss AD + Otsu ortalama CER’i yumuşak gölgede "
-
     f"{fmt_signed(r_ts_s['mean_diff'])} yp ({int(r_ts_s['n_improved'])}/8 sayfa, _p_ = {tr_num(r_ts_s['exact_wilcoxon_p'], 4)}) ve belirgin gölgede "
-
     f"{fmt_signed(r_ts_b['mean_diff'])} yp ({int(r_ts_b['n_improved'])}/8 sayfa, _p_ = {tr_num(r_ts_b['exact_wilcoxon_p'], 4)}; "
-
     f"%{tr_num(s_ic_b['mean'])}’a karşı %{tr_num(s_ts_b['mean'])}) azaltmıştır. Tesseract’ın yerleşik Leptonica uyarlamalı Otsu modu "
-
     f"(`thresholding_method=1`) yoğun arka plan gürültüsü kaynaklı karakter eklemeleri nedeniyle üç koşulun tamamında ağır başarısızlık "
-
     f"göstermiştir (yumuşak %{tr_num(s_tlo_s['mean'])}, belirgin %{tr_num(s_tlo_b['mean'])}, dengeli %{tr_num(s_tlo_d['mean'])}).\n"
-
 )
-
-
 
 print(
-
     f"Gauss yumuşatma yerine **morfolojik kapanma** kullanmak gölge azaltma örüntüsünü yinelemiştir: morfolojik AD + Otsu ortalama CER’i "
-
     f"**%{tr_num(s_m_s['mean'])} ± {tr_num(s_m_s['sd'])}** (yumuşak) ve **%{tr_num(s_m_b['mean'])} ± {tr_num(s_m_b['sd'])}** (belirgin) düzeyine "
-
     f"indirerek hem gri düzey hem harici Otsu’ya göre **8/8 sayfada** iyileşme sağlamıştır (_p_ = 0,0078). Tüm 24 test görüntüsünde "
-
     f"(2820 × 2935 piksel) sayfa başına ortalama ön işleme süresi harici Otsu için **{tr_num(rt_o['prep_mean_ms'], 1)} ± {tr_num(rt_o['prep_sd_ms'], 1)} ms**, "
-
     f"yerel ortalama için **{tr_num(rt_y['prep_mean_ms'], 1)} ± {tr_num(rt_y['prep_sd_ms'], 1)} ms**, morfolojik AD + Otsu için "
-
     f"**{tr_num(rt_m['prep_mean_ms'], 1)} ± {tr_num(rt_m['prep_sd_ms'], 1)} ms**, harici Sauvola için **{tr_num(rt_sv['prep_mean_ms'], 1)} ± {tr_num(rt_sv['prep_sd_ms'], 1)} ms** "
-
     f"ve Gauss AD + Otsu için **{tr_num(rt_g['prep_mean_ms'], 1)} ± {tr_num(rt_g['prep_sd_ms'], 1)} ms** (ortanca {tr_num(rt_g['prep_median_ms'], 1)} ms, "
-
     f"IQR {tr_num(rt_g['prep_iqr_ms'], 1)} ms) olarak ölçülmüştür. Ortalama OCR süresi Gauss AD + Otsu için {tr_num(rt_g['ocr_mean_ms'], 1)} ms ve "
-
     f"morfolojik AD + Otsu için {tr_num(rt_m['ocr_mean_ms'], 1)} ms iken, doğrudan gri düzeyde {tr_num(rt_gr['ocr_mean_ms'], 1)} ms, "
-
     f"yerleşik Sauvola’da {tr_num(rt_ts['ocr_mean_ms'], 1)} ms ve yerleşik uyarlamalı Otsu’da {tr_num(rt_tlo['ocr_mean_ms'], 1)} ms olmuştur.\n"
-
 )
-
 ```
 
 ```{python}
@@ -749,28 +703,17 @@ print(
 #| tbl-colwidths: [9, 39, 7, 8, 8, 8, 14, 7]
 #| output: asis
 
-
-
 role_tr = {"birincil": "Birincil", "ikincil": "İkincil"}
-
 print("| Tür | Karşılaştırma (CER Farkı) | İyileşme | Ort. (yp) | Ortanca | HL | %95 GA (ortalama fark) | _p_ |")
-
 print("|:---:|:--------------------------|:--------:|:---------:|:------:|:--:|:------:|:---:|")
 
 for _, r in ext_stats_df.iterrows():
-
     ci_s = f"[{fmt_signed(r['boot_ci_low'], 2)}; {fmt_signed(r['boot_ci_high'], 2)}]"
-
     imp_s = f"{int(r['n_improved'])}/8"
-
     print(
-
         f"| {role_tr[r['role']]} | {r['comparison']} | {imp_s} | {fmt_signed(r['mean_diff'], 2)} "
-
         f"| {fmt_signed(r['median_diff'], 2)} | {fmt_signed(r['hl_estimate'], 2)} | {ci_s} | {tr_num(r['exact_wilcoxon_p'], 4)} |"
-
     )
-
 ```
 
 ## Dengeli Işık Kontrolü ve Hizalanmış Duyarlılık Kontrolü
@@ -779,69 +722,37 @@ for _, r in ext_stats_df.iterrows():
 #| output: asis
 
 b_g = cell_stats(ext_df, "dengeli", "grayscale")
-
 b_o = cell_stats(ext_df, "dengeli", "otsu")
-
 b_ic = cell_stats(ext_df, "dengeli", "gauss_otsu")
-
 b_m = cell_stats(ext_df, "dengeli", "morph_otsu")
-
 b_y = cell_stats(ext_df, "dengeli", "yerel")
-
 b_sv = cell_stats(ext_df, "dengeli", "sauvola")
-
 b_ts = cell_stats(ext_df, "dengeli", "tess_sauvola")
-
 r_d_g = stat_row("dengeli", "gauss_otsu", "grayscale")
-
 r_d_o = stat_row("dengeli", "gauss_otsu", "otsu")
 
-
-
 al_b_o = aligned_test[(aligned_test["condition"] == "dengeli") & (aligned_test["method"] == "otsu")]["cer_pct"].mean()
-
 al_b_ic = aligned_test[(aligned_test["condition"] == "dengeli") & (aligned_test["method"] == "gauss_otsu")]["cer_pct"].mean()
-
 al_s_g = aligned_test[(aligned_test["condition"] == "hafif") & (aligned_test["method"] == "grayscale")]["cer_pct"].mean()
-
 al_s_ic = aligned_test[(aligned_test["condition"] == "hafif") & (aligned_test["method"] == "gauss_otsu")]["cer_pct"].mean()
-
 al_k_g = aligned_test[(aligned_test["condition"] == "belirgin") & (aligned_test["method"] == "grayscale")]["cer_pct"].mean()
-
 al_k_ic = aligned_test[(aligned_test["condition"] == "belirgin") & (aligned_test["method"] == "gauss_otsu")]["cer_pct"].mean()
 
-
-
 print(
-
     f"Eklenmiş gölge bulunmayan **dengeli ışık tek görüntü kontrolünde** (S03–S10) ortalama CER doğrudan gri düzeyde "
-
     f"**%{tr_num(b_g['mean'])} ± {tr_num(b_g['sd'])}** (ortanca %{tr_num(b_g['med'])}, IQR %{tr_num(b_g['iqr'])}), "
-
     f"harici küresel Otsu’da **%{tr_num(b_o['mean'])} ± {tr_num(b_o['sd'])}** (ortanca %{tr_num(b_o['med'])}, IQR %{tr_num(b_o['iqr'])}), "
-
     f"Gauss AD + Otsu’da **%{tr_num(b_ic['mean'])} ± {tr_num(b_ic['sd'])}** (ortanca %{tr_num(b_ic['med'])}, IQR %{tr_num(b_ic['iqr'])}), "
-
     f"morfolojik AD + Otsu’da **%{tr_num(b_m['mean'])} ± {tr_num(b_m['sd'])}** (ortanca %{tr_num(b_m['med'])}, IQR %{tr_num(b_m['iqr'])}), "
-
     f"yerel ortalamada **%{tr_num(b_y['mean'])} ± {tr_num(b_y['sd'])}**, harici Sauvola’da **%{tr_num(b_sv['mean'])} ± {tr_num(b_sv['sd'])}** "
-
     f"ve Tesseract’ın yerleşik Sauvola modunda **%{tr_num(b_ts['mean'])} ± {tr_num(b_ts['sd'])}** olmuştur (@tbl-ocr-ozet). "
-
     f"Gauss AD + Otsu ile doğrudan gri düzey ({fmt_signed(r_d_g['mean_diff'])} yp, {int(r_d_g['n_improved'])}/8 sayfa, _p_ = {tr_num(r_d_g['exact_wilcoxon_p'], 4)}) "
-
     f"veya harici Otsu ({fmt_signed(r_d_o['mean_diff'])} yp, {int(r_d_o['n_improved'])}/8 sayfa, _p_ = {tr_num(r_d_o['exact_wilcoxon_p'], 4)}) "
-
     f"arasındaki eşleştirilmiş farklar istatistiksel olarak anlamlı değildir (@tbl-istatistik). "
-
     f"İkincil **hizalanmış görüntü duyarlılık kontrolünde** (`data/ocr_results.csv`) dengeli ışıkta ortalama CER küresel Otsu için "
-
     f"%{tr_num(al_b_o)}, Gauss AD + Otsu için %{tr_num(al_b_ic)} olurken, gölgeli koşullarda Gauss AD + Otsu’nun doğrudan "
-
     f"gri düzeye göre büyük avantajı korunmuştur (yumuşak gölgede %{tr_num(al_s_ic)}’e karşı %{tr_num(al_s_g)}; "
-
     f"belirgin gölgede %{tr_num(al_k_ic)}’a karşı %{tr_num(al_k_g)}).\n"
-
 )
 
 ```
@@ -861,151 +772,78 @@ print(
 #| output: asis
 
 r_soft = stat_row("hafif", "gauss_otsu", "grayscale")
-
 r_sharp = stat_row("belirgin", "gauss_otsu", "grayscale")
-
 s_ts_s = cell_stats(ext_df, "hafif", "tess_sauvola")
-
 s_ts_b = cell_stats(ext_df, "belirgin", "tess_sauvola")
-
 s_ts_d = cell_stats(ext_df, "dengeli", "tess_sauvola")
-
 s_ic_s = cell_stats(ext_df, "hafif", "gauss_otsu")
-
 s_ic_b = cell_stats(ext_df, "belirgin", "gauss_otsu")
-
 rt_g = runtime_df[runtime_df["method"] == "gauss_otsu"].iloc[0]
-
 rt_m = runtime_df[runtime_df["method"] == "morph_otsu"].iloc[0]
-
 rt_gr = runtime_df[runtime_df["method"] == "grayscale"].iloc[0]
-
 rt_tlo = runtime_df[runtime_df["method"] == "tess_leptonica_otsu"].iloc[0]
-
 tot_g = (rt_g["prep_mean_ms"] + rt_g["ocr_mean_ms"]) / 1000.0
-
 tot_gr = rt_gr["ocr_mean_ms"] / 1000.0
-
 tot_m = (rt_m["prep_mean_ms"] + rt_m["ocr_mean_ms"]) / 1000.0
 
-
-
 print(
-
     f"Ortak ikilileştirme öncesi eğim düzeltmesiyle yürütülen birincil karşılaştırmada Gauss AD + Otsu, doğrudan gri düzeye "
-
     f"göre ortalama CER’i yumuşak gölgede (düşük ışık gradyanı) {tr_num(abs(r_soft['mean_diff']))} yüzde puanı ve belirgin gölgede "
-
     f"{tr_num(abs(r_sharp['mean_diff']))} yüzde puanı düşürerek her iki koşulda sekiz test sayfasının tamamında iyileşme sağlamıştır.\n"
-
 )
 
-
-
 print(
-
     "@fig-nitel’te sunulan S03 örneğinin parlaklık profilleri, düzeltme öncesinde gölgeli bölgedeki kâğıt gri düzeyleri ile "
-
     "aydınlık bölgedeki harf gri düzeylerinin örtüştüğünü göstermektedir. Gauss düzeltmesi sonrasında incelenen kesitte harf–arka "
-
     "plan ayrımı belirgin biçimde iyileşmiş olsa da bu yerel değişimin tam sayfa CER düşüşüne katkısı ayrıca ölçülmemiştir. "
-
     "Morfolojik AD + Otsu hattı da gölgeli koşullarda düşük CER üretmiştir; ancak bu sonuç iki hattın aynı mekanizmayla çalıştığını göstermez.\n"
-
 )
 
-
-
 print(
-
     f"Tesseract kılavuzuna göre motorun varsayılan dahili ikilileştirmesi küresel Otsu’dur [@tesseractmanual]; Tesseract 4 ve "
-
     f"sonraki sürümlerde bu ikili görüntü karakter tanımada değil, satır ve blok bölütlemesinde kullanılırken tanıma gri düzey "
-
     f"görüntü üzerinde yapılır [@sachunsky2020]. Tesseract 5.4.0’ın yerleşik uyarlamalı modlarının test edilmesi önemli bir "
-
     f"pratik bulgu ortaya koymuştur: yerleşik Sauvola yumuşak gölgede (%{tr_num(s_ts_s['mean'])}) ve dengeli ışıkta "
-
     f"(%{tr_num(s_ts_d['mean'])}) hatayı belirgin biçimde düşürmüş, ancak belirgin yarı sayfa gölgesinde hâlâ %{tr_num(s_ts_b['mean'])} "
-
     f"ortalama CER üretmiştir (Gauss AD + Otsu’da %{tr_num(s_ic_b['mean'])}); yerleşik Leptonica uyarlamalı Otsu ise ince kâğıt "
-
     f"dokusunu sahte karakter eklemelerine dönüştürerek ağır biçimde başarısız olmuştur (>%170 CER ve sayfa başına "
-
     f"{tr_num(rt_tlo['ocr_mean_ms']/1000.0)} s OCR süresi). Dolayısıyla incelenen düzenekte yalnızca Tesseract’ın yerleşik "
-
     f"uyarlamalı bayraklarını açmak belirgin telefon gölgelerinde yeterli olmamıştır.\n"
-
 )
-
-
 
 print(
-
     f"Eğim döndürmesinin kırpılmış gri düzey görüntü üzerinde tüm ikilileştirme yöntemlerinden önce bir kez uygulanması "
-
     f"işlem sırası karıştırıcısını ortadan kaldırmış ve Gauss AD + Otsu ortalama CER’ini her iki gölge koşulunda düşük "
-
     f"düzeyde tutmuştur (yumuşak %{tr_num(s_ic_s['mean'])}, belirgin %{tr_num(s_ic_b['mean'])}). Ayrıca zamanlama ölçümleri, "
-
     f"$601 \times 601$ Gauss çekirdeği sayfa başına {tr_num(rt_g['prep_mean_ms'], 1)} ms ön işleme yükü eklese de "
-
     f"sonraki OCR aşamasının hızlanmasıyla ({tr_num(rt_g['ocr_mean_ms'], 1)} ms’ye karşı doğrudan gri düzeyde "
-
     f"{tr_num(rt_gr['ocr_mean_ms'], 1)} ms) toplam işlem süresinin yakın kaldığını ({tr_num(tot_g)} s’ye karşı {tr_num(tot_gr)} s), "
-
     f"morfolojik AD + Otsu’nun ise benzer gölge dayanıklılığıyla daha düşük toplam gecikmeye ({tr_num(tot_m)} s/sayfa) "
-
     f"ulaştığını göstermektedir.\n"
-
 )
-
-
 
 ic_sub = ext_df[ext_df["method"] == "gauss_otsu"]
-
 def pval(pid, cond):
-
     return ic_sub[(ic_sub["page_id"] == pid) & (ic_sub["condition"] == cond)]["cer_pct"].iloc[0]
 
-
-
 print(
-
     f"Gauss AD + Otsu sonrasında sayfa bazlı artık hatalar başlıca iki sıkışık aralıklı düzende yoğunlaşmıştır: "
-
     f"S04 (dengeli %{tr_num(pval('S04','dengeli'))}, yumuşak %{tr_num(pval('S04','hafif'))}, belirgin %{tr_num(pval('S04','belirgin'))}) "
-
     f"ve S07 (dengeli %{tr_num(pval('S07','dengeli'))}, yumuşak %{tr_num(pval('S07','hafif'))}, belirgin %{tr_num(pval('S07','belirgin'))}). "
-
     f"Buna karşılık ikili döndürme merdivenlenmesi ortadan kalktığında başlıklı S09 (belirgin %{tr_num(pval('S09','belirgin'))}, "
-
     f"yumuşak %{tr_num(pval('S09','hafif'))}) ve karma puntolu S10 (belirgin %{tr_num(pval('S10','belirgin'))}, "
-
     f"yumuşak %{tr_num(pval('S10','hafif'))}, dengeli %{tr_num(pval('S10','dengeli'))}) düşük CER değerlerine ulaşmıştır. "
-
     f"`--psm 6` tek düzgün metin bloğu varsaydığından S04/S07’deki sıkışık satır aralıkları bölütleme ve eşiklemeyle "
-
     f"etkileşime girebilmektedir. Harici yerel ortalama ve Sauvola yöntemleri de üç koşulun tamamında düşük betimleyici CER "
-
     f"üretmiştir (@tbl-ocr-ozet); bu durum klasik bölme tabanlı aydınlatma düzeltmesinin evrensel olarak kanıtlanmış tek en iyi "
-
     f"yöntem değil, güçlü bir ön işlem seçeneği olduğunu doğrulamaktadır.\n"
-
 )
-
-
 
 print(
-
     "Dengeli ışıkta Gauss AD + Otsu, harici Otsu ve doğrudan gri düzey arasındaki farklar küçük, istatistiksel olarak "
-
     "anlamsız (_p_ ≥ 0,1094) ve işlem hattına duyarlıdır. Bu nedenle betimleyici kontrol, gölge bulunmadığında aydınlatma "
-
     "düzeltmesinin her koşulda gerekli olduğunu göstermemektedir.\n"
-
 )
-
 ```
 
 ## Literatürle Karşılaştırma
@@ -1054,7 +892,7 @@ Sonuçlar tek cihaz, sabit çekim düzeni, yapay metin sayfaları, tek OCR motor
 
 **Veri ve Kod Erişilebilirliği:** Veri seti, kaynak metinler, geliştirme referans maskeleri, hizalama ve maske üretimi ile OCR, çalışma süresi ve istatistik betikleri ve CSV çıktıları şu depoda sunulmaktadır: [https://github.com/cagdaskayalar/EffectofIlluminationCorrection](https://github.com/cagdaskayalar/EffectofIlluminationCorrection).
 
-**Yapay Zekâ Kullanım Beyanı:** Yazarlar bu çalışmanın hazırlanmasında üretken yapay zekâ destekli araçlardan (Google Antigravity/Gemini ve GitHub Copilot); metnin taslak oluşturma, dil düzenleme ve Türkçe–İngilizce uyumu, analiz ve belge üretim betiklerinin yazımı ile sayısal tutarlılık denetimi için yararlanmıştır. İki yazar da tüm içeriği okuyup doğrulamış, son sürümü onaylamış ve yayının sorumluluğunu tümüyle üstlenmiştir.
+**Yapay Zekâ Kullanım Beyanı:** Bu çalışmanın hazırlanması sürecinde yazarlar, dil düzenleme, anlaşılırlığı ve Türkçe–İngilizce tutarlılığını artırma ile analiz ve biçimlendirme betiklerine yardımcı olmak amacıyla üretken yapay zekâ araçlarından (Google Gemini ve GitHub Copilot) yararlanmıştır. Bu araçların kullanımının ardından yazarlar tüm içeriği gözden geçirip doğrulamış, gerekli düzenlemeleri yapmış olup yayının tüm sorumluluğunu üstlenmektedir.
 
 ```{=typst}
 #v(0.4em)
